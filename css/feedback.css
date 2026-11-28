@@ -104,7 +104,7 @@
 .publicReviewCard p { overflow-wrap: anywhere; }
 .publicReviewScore { color: var(--menu-ambar); }
 .publicReviewCard small { display: block; margin-top: 3px; color: var(--menu-muted); }
-#publicReviewStatus, #reviewStatus, #shareStatus { color: var(--menu-muted); overflow-wrap: anywhere; }
+#publicReviewStatus, #shareStatus { color: var(--menu-muted); overflow-wrap: anywhere; }
 #shareStatus a { color: var(--menu-ambar); }
 #publicReviewStatus:empty, #reviewStatus:empty, #shareStatus:empty { display: none; }
 #morePublicReviews { margin-top: 6px; }
@@ -125,11 +125,31 @@
 .feedbackDialog .input {
   width: 100%;
   border-color: var(--menu-borda);
-  color: var(--menu-texto);
+  color: var(--menu-texto) !important;
+  caret-color: var(--menu-texto) !important;
+  -webkit-text-fill-color: var(--menu-texto) !important;
+  color-scheme: dark !important;
   background: var(--menu-petroleo);
   font-size: 16px;
 }
-.feedbackDialog .input::placeholder { color: var(--menu-muted); }
+.feedbackDialog .input::placeholder {
+  color: var(--menu-muted) !important;
+  -webkit-text-fill-color: var(--menu-muted) !important;
+}
+.feedbackDialog .input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px var(--menu-petroleo) !important;
+}
+#reviewStatus {
+  padding: 10px 12px;
+  border: 1px solid var(--menu-borda);
+  border-radius: 8px;
+  color: var(--menu-texto);
+  background: var(--menu-raised);
+}
+#reviewStatus[data-error] {
+  border-color: var(--menu-ambar);
+  color: var(--menu-ambar);
+}
 .feedbackDialog fieldset { border: 0; margin: 8px 0; padding: 0; }
 .feedbackDialog legend { font-weight: 700; }
 .feedbackStars { display: flex; flex-wrap: wrap; gap: 4px; }
