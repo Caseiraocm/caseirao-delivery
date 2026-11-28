@@ -49,10 +49,7 @@
   .menuSocial svg { width: 14px; height: 14px; }
 }
 
-.menuFeedback { padding-top: 12px; }
-.menuFeedback h2, .feedbackDialog h2 { margin: 0; font-size: 1.125rem; }
-.menuFeedback h2 { margin-bottom: 8px; font-size: .9375rem; }
-.menuFeedback p { margin: 6px 0; }
+.feedbackDialog h2 { margin: 0; font-size: 1.125rem; }
 .menuFeedbackActions, .feedbackDialogHeader {
   display: flex;
   align-items: center;
@@ -83,25 +80,49 @@
 }
 .feedbackButton:hover { text-decoration: underline; }
 .feedbackButton:disabled { opacity: .55; cursor: default; }
-.menuFeedback[hidden], .menuFeedback [hidden], .feedbackDialog [hidden] { display: none !important; }
+.publicReviewsTrigger[hidden], .feedbackDialog [hidden] { display: none !important; }
+.feedbackButton.publicReviewsTrigger {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: .875rem;
+  text-align: left;
+}
+.publicReviewsStar, .publicReviewsArrow { color: var(--menu-ambar); }
+.publicReviewsArrow { margin-inline-start: auto; font-size: 1.25rem; }
+.publicReviewsDialog { overscroll-behavior: contain; }
 #publicReviewList {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(240px, 86%);
   gap: 8px;
-  padding: 2px 0 6px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
+  margin-top: 12px;
 }
 .publicReviewCard {
   min-width: 0;
-  scroll-snap-align: start;
   border: 1px solid rgb(98 133 123 / 60%);
   border-radius: 12px;
   padding: 10px 12px;
-  background: var(--menu-panel);
+  background: var(--menu-raised);
 }
-.publicReviewCard p { overflow-wrap: anywhere; }
+.feedbackDialog .publicReviewCard p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.publicReviewByline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.publicReviewByline time {
+  color: var(--menu-muted);
+  font-size: .8125rem;
+}
 .publicReviewScore { color: var(--menu-ambar); }
 .publicReviewCard small { display: block; margin-top: 3px; color: var(--menu-muted); }
 #publicReviewStatus, #shareStatus { color: var(--menu-muted); overflow-wrap: anywhere; }
