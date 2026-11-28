@@ -10,7 +10,8 @@
 <script defer src="./js/order-assistant.js?v=20261122-chat-fechamento-v3"></script>
 <script defer src="./js/customer-support.js?v=20261124-chat-v2"></script>
 <script defer src="./js/fidelidade.js?v=20261126-clube-carrossel"></script>
-<script defer src="./js/app.js?v=20261126-clube-carrossel"></script>
+<script defer src="./js/feedback.js?v=20261128-avaliacoes"></script>
+<script defer src="./js/app.js?v=20261128-avaliacoes"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261117-estoque-v1"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261120-combo-refrigerantes-v1">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=balcao-v1">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=balcao-mobile-v3">
@@ -18,6 +19,26 @@
 <link rel="stylesheet" href="./css/cardapio-petroleo.css?v=20261126-clube-carrossel">
 <link rel="stylesheet" href="./css/fidelidade.css?v=20261124-brindes-v1">
 <link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261126-v2">
+<link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes">
+<style>
+.caseiraoInstagramLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid #c0d2cd;
+  border-radius: 12px;
+  background: #fff;
+  color: #164e44;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.caseiraoInstagramLink:hover { text-decoration: underline; }
+.caseiraoInstagramLink:focus-visible { outline: 2px solid #164e44; outline-offset: 2px; }
+</style>
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span aria-hidden="true">⌖</span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -32,6 +53,25 @@
 <section id="banner" class="balcao-hero" aria-label="Destaques do Caseirão" hidden></section>
 </div>
 <section class="quick"><button id="repeatBtn"><span class="quickIcon" aria-hidden="true">↻</span><span>Pedir de novo</span></button><button id="promoBtn"><span class="quickIcon" aria-hidden="true">%</span><span>Promoções</span></button><button id="loyaltyBtn"><span class="quickIcon" aria-hidden="true">✧</span><span>Clube Pontos</span></button><button id="cashbackBtn"><span class="quickIcon" aria-hidden="true">＋</span><span>Cashback</span></button><button type="button" id="caseiraoCardHome"><span class="quickIcon" aria-hidden="true">▣</span><span>Meu Cartão Caseirão</span></button><button id="installBtn" class="hidden">⬇ Instalar</button></section>
+<a class="caseiraoInstagramLink" href="https://www.instagram.com/ocaseiraocm/" target="_blank" rel="noopener noreferrer">Seguir o Caseirão no Instagram <span aria-hidden="true">↗</span></a>
+<section class="menuFeedback" aria-labelledby="menuFeedbackTitle">
+  <div class="menuFeedbackHeader">
+    <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
+    <button type="button" id="openCustomerReview" class="feedbackButton accent">Avaliar meu pedido</button>
+  </div>
+  <p id="publicReviewStatus" role="status">Carregando avaliações…</p>
+  <div id="publicReviewList" tabindex="0" aria-label="Avaliações publicadas"></div>
+  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
+</section>
+<section class="menuFeedback" aria-labelledby="menuShareTitle">
+  <h2 id="menuShareTitle">Compartilhar cardápio</h2>
+  <div class="menuFeedbackActions">
+    <a id="shareMenuWhatsApp" class="feedbackButton" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button type="button" id="shareMenuInstagram" class="feedbackButton" aria-haspopup="dialog">Instagram</button>
+    <button type="button" class="feedbackButton" data-copy-menu>Copiar link</button>
+  </div>
+  <p id="menuShareStatus" role="status"></p>
+</section>
 <div class="balcaoCatalog">
 <div class="searchShell"><span aria-hidden="true">⌕</span><input id="search" class="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></div>
 <nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
@@ -39,6 +79,53 @@
 <section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
 </div>
 <footer class="siteFooter"><a href="./privacidade.html">Privacidade</a></footer></main>
+<dialog id="reviewDialog" class="feedbackDialog" aria-labelledby="reviewTitle">
+  <div class="feedbackDialogHeader">
+    <h2 id="reviewTitle">Avaliar meu pedido</h2>
+    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar avaliação">×</button>
+  </div>
+  <form id="reviewForm">
+    <div id="reviewCredentials">
+      <p>Avalie depois que seu pedido for entregue ou retirado.</p>
+      <label class="field">Código do pedido<input type="text" name="tracking_code" class="input" maxlength="64" autocomplete="off" data-review-step="verify" required></label>
+      <label class="field">WhatsApp usado na compra<input type="tel" name="phone" class="input" maxlength="24" autocomplete="tel" data-review-step="verify" required></label>
+    </div>
+    <div id="reviewRatings" hidden>
+      <fieldset><legend>Produtos</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_products" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
+      <fieldset><legend>Qualidade do lanche</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_quality" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
+      <fieldset><legend>Atendimento</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_service" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
+      <label class="field">Tipo de feedback
+        <select name="category" class="input" data-review-step="submit">
+          <option value="">Selecione se quiser</option>
+          <option value="elogio">Elogio</option>
+          <option value="sugestao">Sugestão</option>
+          <option value="problema">Problema</option>
+        </select>
+      </label>
+      <label class="field">Comentário opcional
+        <textarea name="comment" class="input" rows="3" maxlength="500" data-review-step="submit" placeholder="Conte como foi, sem incluir telefone ou endereço"></textarea>
+      </label>
+      <label class="feedbackConsent">
+        <input type="checkbox" name="allow_public" data-review-step="submit">
+        <span>Autorizo publicar minhas notas e meu comentário no cardápio, sem meu nome.</span>
+      </label>
+    </div>
+    <p id="reviewStatus" role="status"></p>
+    <button type="submit" class="feedbackButton accent">Consultar meu pedido</button>
+  </form>
+</dialog>
+<dialog id="instagramShareDialog" class="feedbackDialog" aria-labelledby="instagramShareTitle">
+  <div class="feedbackDialogHeader">
+    <h2 id="instagramShareTitle">Compartilhar no Instagram</h2>
+    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar compartilhamento">×</button>
+  </div>
+  <p>Baixe a arte, abra os Stories e cole o link do cardápio na figurinha Link.</p>
+  <div class="menuFeedbackActions">
+    <a class="feedbackButton accent" href="./assets/caseirao-cardapio-story.png" download>Baixar arte para Stories</a>
+    <button type="button" class="feedbackButton" data-copy-menu>Copiar link</button>
+  </div>
+  <p id="shareStatus" role="status"></p>
+</dialog>
 <div id="modal"></div>
 <dialog id="customerSupportDialog" aria-labelledby="customerSupportTitle">
   <header>
