@@ -127,7 +127,7 @@
 .publicReviewCard small { display: block; margin-top: 3px; color: var(--menu-muted); }
 #publicReviewStatus, #shareStatus { color: var(--menu-muted); overflow-wrap: anywhere; }
 #shareStatus a { color: var(--menu-ambar); }
-#publicReviewStatus:empty, #reviewStatus:empty, #shareStatus:empty { display: none; }
+#publicReviewStatus:empty, #reviewStatus:empty, #shareStatus:empty, .feedbackStatus:empty { display: none; }
 #morePublicReviews { margin-top: 6px; }
 .feedbackDialog {
   width: min(440px, calc(100% - 24px));
@@ -160,14 +160,14 @@
 .feedbackDialog .input:is(:autofill, :-webkit-autofill) {
   box-shadow: inset 0 0 0 1000px var(--menu-petroleo) !important;
 }
-#reviewStatus {
+#reviewStatus, .feedbackStatus {
   padding: 10px 12px;
   border: 1px solid var(--menu-borda);
   border-radius: 8px;
   color: var(--menu-texto);
   background: var(--menu-raised);
 }
-#reviewStatus[data-error] {
+#reviewStatus[data-error], .feedbackStatus[data-error] {
   border-color: var(--menu-ambar);
   color: var(--menu-ambar);
 }
@@ -192,3 +192,33 @@
 .menuShareStories { margin-top: 12px; border-top: 1px solid rgb(98 133 123 / 45%); }
 .menuShareStories summary { padding-block: 12px; cursor: pointer; color: var(--menu-texto); font-weight: 600; }
 .menuShareStories p { color: var(--menu-muted); }
+
+#menuReviewDialog .field {
+  margin: 10px 0;
+  color: var(--menu-texto);
+}
+#menuReviewDialog .input {
+  box-sizing: border-box;
+  border: 1px solid var(--menu-borda);
+  border-radius: 9px;
+  background: var(--menu-petroleo) !important;
+  padding: 9px 11px;
+}
+#menuReviewDialog textarea { resize: vertical; min-height: 76px; }
+#menuReviewDialog .input:focus-visible {
+  outline: 2px solid var(--menu-ambar);
+  outline-offset: 2px;
+}
+#menuReviewDialog .accent { width: 100%; }
+.menuReviewNotice {
+  color: var(--menu-muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+.feedbackHoneypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
