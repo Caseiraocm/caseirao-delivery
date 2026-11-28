@@ -1,0 +1,91 @@
+.menuFeedback {
+  margin: 12px 0 20px;
+  padding: 16px;
+  border: 1px solid #dce8e3;
+  border-radius: 18px;
+  background: #fff;
+  color: #14392f;
+}
+.menuFeedback h2, .feedbackDialog h2 { margin: 0; font-size: 1.2rem; }
+.menuFeedback p { margin: 6px 0; }
+.menuFeedbackHeader, .menuFeedbackActions, .feedbackDialogHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.menuFeedbackActions { justify-content: flex-start; margin-top: 12px; }
+.feedbackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid #bed4cb;
+  border-radius: 10px;
+  background: #fff;
+  color: #153e34;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.feedbackButton.accent { background: #155747; color: #fff; border-color: #155747; }
+.feedbackButton:hover { text-decoration: underline; }
+.feedbackButton:focus-visible { outline: 2px solid #155747; outline-offset: 2px; }
+.feedbackButton:disabled { opacity: .55; cursor: default; }
+.menuFeedback [hidden], .feedbackDialog [hidden] { display: none !important; }
+#publicReviewList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(240px, 86%);
+  gap: 9px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.publicReviewCard {
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 1px solid #dce8e3;
+  border-radius: 12px;
+  padding: 10px;
+  background: #f5faf8;
+}
+.publicReviewCard p { overflow-wrap: anywhere; }
+.publicReviewScore { color: #8a4704; }
+.publicReviewCard small { display: block; margin-top: 3px; }
+#publicReviewStatus:empty, #menuShareStatus:empty, #reviewStatus:empty, #shareStatus:empty { display: none; }
+#morePublicReviews { margin-top: 8px; }
+.feedbackDialog {
+  width: min(470px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border: 0;
+  border-radius: 16px;
+  overflow: auto;
+  color: #14392f;
+  background: #fff;
+}
+.feedbackDialog::backdrop { background: rgb(10 32 26 / 65%); }
+.feedbackDialog p { margin: 8px 0 12px; }
+.feedbackDialog .field { display: grid; gap: 6px; margin: 12px 0; }
+.feedbackDialog fieldset { border: 0; margin: 8px 0; padding: 0; }
+.feedbackDialog legend { font-weight: 700; }
+.feedbackStars { display: flex; flex-wrap: wrap; gap: 4px; }
+.feedbackStars label {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.feedbackStars input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.feedbackStars span { padding: 8px; border: 1px solid #dce8e3; border-radius: 8px; }
+.feedbackStars input:focus-visible + span { outline: 2px solid #155747; }
+.feedbackStars input:checked + span { color: #fff; background: #155747; }
+.feedbackConsent { display: flex; align-items: start; gap: 6px; margin: 12px 0; }
+.feedbackConsent input { flex: 0 0 auto; }
