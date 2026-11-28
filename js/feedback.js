@@ -20,16 +20,30 @@
   let reviewSession = 0;
 
   async function request(action, data = {}) {
-    const response = action
-      ? await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, ...data })
-      })
-      : await fetch(endpoint + '?page=' + page);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Não foi possível acessar as avaliações.');
-    return result;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const url = action ? endpoint : endpoint + '?page=' + page;
+      const options = { signal: controller.signal };
+      if (action) {
+        options.method = 'POST';
+        options.headers = { 'Content-Type': 'application/json' };
+        options.body = JSON.stringify({ action, ...data });
+      }
+      const response = await fetch(url, options).catch(() => {
+        throw new Error('Sem resposta do sistema. Confira sua conexão e tente novamente.');
+      });
+      const result = await response.json().catch(() => {
+        throw new Error('O sistema de avaliações está indisponível. Tente novamente.');
+      });
+      if (action === 'verify' && response.status === 409) {
+        throw new Error('Este pedido ainda está em andamento. Volte quando estiver marcado como entregue ou retirado.');
+      }
+      if (!response.ok) throw new Error(result.error || 'Não foi possível acessar as avaliações.');
+      return result;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   function note(tag, text, className = '') {
@@ -81,6 +95,11 @@
     }
   }
 
+  function showStatus(message, isError = false) {
+    reviewStatus.textContent = message;
+    reviewStatus.toggleAttribute('data-error', isError);
+  }
+
   function showStep(next, message = '') {
     step = next;
     credentials.hidden = next !== 'verify';
@@ -88,7 +107,7 @@
     for (const field of form.querySelectorAll('[data-review-step]')) {
       field.disabled = field.dataset.reviewStep !== next;
     }
-    reviewStatus.textContent = message;
+    showStatus(message);
     submit.hidden = next === 'done';
     submit.textContent = next === 'verify' ? 'Consultar meu pedido' : 'Enviar avaliação';
   }
@@ -124,7 +143,7 @@
       data.allow_public = fields.has('allow_public');
     }
     submit.disabled = true;
-    reviewStatus.textContent = step === 'verify' ? 'Consultando pedido…' : 'Enviando avaliação…';
+    showStatus(step === 'verify' ? 'Consultando pedido…' : 'Enviando avaliação…');
     try {
       const result = await request(step, data);
       if (currentSession !== reviewSession || !reviewDialog.open) return;
@@ -133,10 +152,10 @@
         showStep('submit');
         form.querySelector('[name="rating_products"]').focus();
       } else {
-        showStep('done', 'Avaliação recebida. Obrigado pelo feedback!');
+        showStep('done', 'Avaliação enviada ao Caseirão Burger. Obrigado pelo feedback!');
       }
     } catch (error) {
-      if (currentSession === reviewSession && reviewDialog.open) reviewStatus.textContent = error.message;
+      if (currentSession === reviewSession && reviewDialog.open) showStatus(error.message, true);
     } finally {
       if (currentSession === reviewSession) submit.disabled = false;
     }
