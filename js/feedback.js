@@ -10,6 +10,7 @@
   const ratings = document.querySelector('#reviewRatings');
   const reviewStatus = document.querySelector('#reviewStatus');
   const submit = form.querySelector('[type="submit"]');
+  const publicReviews = document.querySelector('#publicReviews');
   const reviewList = document.querySelector('#publicReviewList');
   const publicStatus = document.querySelector('#publicReviewStatus');
   const more = document.querySelector('#morePublicReviews');
@@ -62,11 +63,15 @@
     try {
       const result = await request(null);
       result.feedback.forEach(appendReview);
-      publicStatus.textContent = reviewList.childElementCount ? '' : 'Ainda não há avaliações publicadas.';
+      const hasReviews = reviewList.childElementCount > 0;
+      reviewList.hidden = !hasReviews;
+      publicReviews.hidden = !hasReviews;
+      publicStatus.textContent = '';
       more.hidden = !result.has_more;
       more.textContent = 'Ver mais avaliações';
       page++;
     } catch {
+      publicReviews.hidden = false;
       publicStatus.textContent = 'Não foi possível carregar as avaliações.';
       more.hidden = false;
       more.textContent = 'Tentar novamente';
@@ -137,26 +142,21 @@
     }
   });
 
-  const shareDialog = document.querySelector('#instagramShareDialog');
+  const shareDialog = document.querySelector('#menuShareDialog');
   const shareStatus = document.querySelector('#shareStatus');
   const shareText = 'Olha o cardápio do Caseirão Burger 🍔\n' + menuUrl;
   document.querySelector('#shareMenuWhatsApp').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
-  for (const button of document.querySelectorAll('[data-copy-menu]')) {
-    button.addEventListener('click', async () => {
-      const status = button.closest('dialog') ? shareStatus : document.querySelector('#menuShareStatus');
-      try {
-        await navigator.clipboard.writeText(menuUrl);
-        status.textContent = 'Link do cardápio copiado.';
-      } catch {
-        status.replaceChildren(note('span', 'Link do cardápio '));
-        const link = document.createElement('a');
-        link.href = menuUrl;
-        link.textContent = menuUrl;
-        status.append(link);
-      }
-    });
-  }
-  document.querySelector('#shareMenuInstagram').addEventListener('click', () => {
+  shareDialog.querySelector('[data-copy-menu]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(menuUrl);
+      shareStatus.textContent = 'Link do cardápio copiado.';
+    } catch {
+      const link = note('a', menuUrl);
+      link.href = menuUrl;
+      shareStatus.replaceChildren(link);
+    }
+  });
+  document.querySelector('#openMenuShare').addEventListener('click', () => {
     shareStatus.textContent = '';
     shareDialog.showModal();
   });
