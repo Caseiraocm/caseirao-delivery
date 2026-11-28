@@ -1,0 +1,13 @@
+CASEIRÃO BURGER — AJUSTE VISUAL DO CARDÁPIO
+
+No repositório Caseiraocm/caseirao-delivery, publique estes quatro arquivos
+juntos na branch main, nos mesmos caminhos:
+
+  index.html
+  sw.js
+  css/feedback.css
+  js/feedback.js
+
+Use as pastas css e js que já existem. A arte dos Stories continua em
+assets/caseirao-cardapio-story.png, instalada com o pacote de feedback.
+Depois da publicação, feche e reabra o cardápio para atualizar o cache.

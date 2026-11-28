@@ -10,7 +10,7 @@
 <script defer src="./js/order-assistant.js?v=20261122-chat-fechamento-v3"></script>
 <script defer src="./js/customer-support.js?v=20261124-chat-v2"></script>
 <script defer src="./js/fidelidade.js?v=20261126-clube-carrossel"></script>
-<script defer src="./js/feedback.js?v=20261128-avaliacoes"></script>
+<script defer src="./js/feedback.js?v=20261128-avaliacoes-mobile-v2"></script>
 <script defer src="./js/app.js?v=20261128-avaliacoes"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261117-estoque-v1"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261120-combo-refrigerantes-v1">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=balcao-v1">
@@ -19,26 +19,7 @@
 <link rel="stylesheet" href="./css/cardapio-petroleo.css?v=20261126-clube-carrossel">
 <link rel="stylesheet" href="./css/fidelidade.css?v=20261124-brindes-v1">
 <link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261126-v2">
-<link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes">
-<style>
-.caseiraoInstagramLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 6px;
-  margin-bottom: 12px;
-  padding: 8px 12px;
-  border: 1px solid #c0d2cd;
-  border-radius: 12px;
-  background: #fff;
-  color: #164e44;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.caseiraoInstagramLink:hover { text-decoration: underline; }
-.caseiraoInstagramLink:focus-visible { outline: 2px solid #164e44; outline-offset: 2px; }
-</style>
+<link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-mobile-v2">
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span aria-hidden="true">⌖</span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -53,28 +34,31 @@
 <section id="banner" class="balcao-hero" aria-label="Destaques do Caseirão" hidden></section>
 </div>
 <section class="quick"><button id="repeatBtn"><span class="quickIcon" aria-hidden="true">↻</span><span>Pedir de novo</span></button><button id="promoBtn"><span class="quickIcon" aria-hidden="true">%</span><span>Promoções</span></button><button id="loyaltyBtn"><span class="quickIcon" aria-hidden="true">✧</span><span>Clube Pontos</span></button><button id="cashbackBtn"><span class="quickIcon" aria-hidden="true">＋</span><span>Cashback</span></button><button type="button" id="caseiraoCardHome"><span class="quickIcon" aria-hidden="true">▣</span><span>Meu Cartão Caseirão</span></button><button id="installBtn" class="hidden">⬇ Instalar</button></section>
-<a class="caseiraoInstagramLink" href="https://www.instagram.com/ocaseiraocm/" target="_blank" rel="noopener noreferrer">Seguir o Caseirão no Instagram <span aria-hidden="true">↗</span></a>
-<section class="menuFeedback" aria-labelledby="menuFeedbackTitle">
-  <div class="menuFeedbackHeader">
-    <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
-    <button type="button" id="openCustomerReview" class="feedbackButton accent">Avaliar meu pedido</button>
-  </div>
-  <p id="publicReviewStatus" role="status">Carregando avaliações…</p>
-  <div id="publicReviewList" tabindex="0" aria-label="Avaliações publicadas"></div>
-  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
-</section>
-<section class="menuFeedback" aria-labelledby="menuShareTitle">
-  <h2 id="menuShareTitle">Compartilhar cardápio</h2>
-  <div class="menuFeedbackActions">
-    <a id="shareMenuWhatsApp" class="feedbackButton" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <button type="button" id="shareMenuInstagram" class="feedbackButton" aria-haspopup="dialog">Instagram</button>
-    <button type="button" class="feedbackButton" data-copy-menu>Copiar link</button>
-  </div>
-  <p id="menuShareStatus" role="status"></p>
-</section>
 <div class="balcaoCatalog">
 <div class="searchShell"><span aria-hidden="true">⌕</span><input id="search" class="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></div>
 <nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
+<div class="menuSocialArea">
+<nav class="menuSocial" aria-label="Instagram, avaliações e compartilhamento">
+  <a href="https://www.instagram.com/ocaseiraocm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Caseirão Burger">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+    Instagram
+  </a>
+  <button type="button" id="openCustomerReview" aria-haspopup="dialog" aria-controls="reviewDialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg>
+    Avaliar pedido
+  </button>
+  <button type="button" id="openMenuShare" aria-haspopup="dialog" aria-controls="menuShareDialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M6 12H5a1 1 0 0 0-1 1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a1 1 0 0 0-1-1h-1"/></svg>
+    Compartilhar
+  </button>
+</nav>
+<section class="menuFeedback" id="publicReviews" aria-labelledby="menuFeedbackTitle" hidden>
+  <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
+  <div id="publicReviewList" tabindex="0" aria-label="Avaliações publicadas" hidden></div>
+  <p id="publicReviewStatus" role="status"></p>
+  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
+</section>
+</div>
 <div class="menuHeading" id="menuHeading"><h2>Cardápio</h2></div>
 <section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
 </div>
@@ -114,17 +98,21 @@
     <button type="submit" class="feedbackButton accent">Consultar meu pedido</button>
   </form>
 </dialog>
-<dialog id="instagramShareDialog" class="feedbackDialog" aria-labelledby="instagramShareTitle">
+<dialog id="menuShareDialog" class="feedbackDialog" aria-labelledby="menuShareTitle">
   <div class="feedbackDialogHeader">
-    <h2 id="instagramShareTitle">Compartilhar no Instagram</h2>
+    <h2 id="menuShareTitle">Compartilhar cardápio</h2>
     <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar compartilhamento">×</button>
   </div>
-  <p>Baixe a arte, abra os Stories e cole o link do cardápio na figurinha Link.</p>
   <div class="menuFeedbackActions">
-    <a class="feedbackButton accent" href="./assets/caseirao-cardapio-story.png" download>Baixar arte para Stories</a>
+    <a id="shareMenuWhatsApp" class="feedbackButton accent" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     <button type="button" class="feedbackButton" data-copy-menu>Copiar link</button>
   </div>
   <p id="shareStatus" role="status"></p>
+  <details class="menuShareStories">
+    <summary>Instagram Stories</summary>
+    <p>Baixe a arte e use a figurinha Link dos Stories para colar o endereço do cardápio.</p>
+    <a class="feedbackButton" href="./assets/caseirao-cardapio-story.png" download>Baixar arte para Stories</a>
+  </details>
 </dialog>
 <div id="modal"></div>
 <dialog id="customerSupportDialog" aria-labelledby="customerSupportTitle">
