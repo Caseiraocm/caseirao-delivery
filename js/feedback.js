@@ -4,6 +4,14 @@
   const endpoint = 'https://jhvtjhjzlljqfzdccrxc.supabase.co/functions/v1/caseirao-feedback';
   const menuUrl = new URL(window.location.pathname, window.location.origin).href;
   const categoryLabels = { elogio: 'Elogio', sugestao: 'Sugestão', problema: 'Problema' };
+  const dateFormat = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Fortaleza',
+    dateStyle: 'short'
+  });
+  const timeFormat = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Fortaleza',
+    timeStyle: 'short'
+  });
   const reviewDialog = document.querySelector('#reviewDialog');
   const form = document.querySelector('#reviewForm');
   const credentials = document.querySelector('#reviewCredentials');
@@ -11,6 +19,7 @@
   const reviewStatus = document.querySelector('#reviewStatus');
   const submit = form.querySelector('[type="submit"]');
   const publicReviews = document.querySelector('#publicReviews');
+  const openPublicReviews = document.querySelector('#openPublicReviews');
   const reviewList = document.querySelector('#publicReviewList');
   const publicStatus = document.querySelector('#publicReviewStatus');
   const more = document.querySelector('#morePublicReviews');
@@ -63,6 +72,16 @@
       note('strong', '★ ' + score + ' de 5', 'publicReviewScore'),
       note('small', 'Compra verificada', 'publicReviewVerified')
     );
+    const byline = document.createElement('div');
+    byline.className = 'publicReviewByline';
+    byline.append(note('strong', review.public_name || 'Cliente anônimo'));
+    const submittedAt = new Date(review.created_at || NaN);
+    if (Number.isFinite(submittedAt.getTime())) {
+      const timestamp = note('time', dateFormat.format(submittedAt) + ' às ' + timeFormat.format(submittedAt));
+      timestamp.dateTime = submittedAt.toISOString();
+      byline.append(timestamp);
+    }
+    card.prepend(byline);
     const category = categoryLabels[review.category];
     if (category) card.append(note('small', category));
     if (review.comment) card.append(note('p', review.comment));
@@ -79,13 +98,13 @@
       result.feedback.forEach(appendReview);
       const hasReviews = reviewList.childElementCount > 0;
       reviewList.hidden = !hasReviews;
-      publicReviews.hidden = !hasReviews;
+      openPublicReviews.hidden = !hasReviews;
       publicStatus.textContent = '';
       more.hidden = !result.has_more;
       more.textContent = 'Ver mais avaliações';
       page++;
     } catch {
-      publicReviews.hidden = false;
+      openPublicReviews.hidden = false;
       publicStatus.textContent = 'Não foi possível carregar as avaliações.';
       more.hidden = false;
       more.textContent = 'Tentar novamente';
@@ -141,6 +160,7 @@
       data.category = fields.get('category') || '';
       data.comment = fields.get('comment');
       data.allow_public = fields.has('allow_public');
+      if (data.allow_public) data.public_name = fields.get('public_name');
     }
     submit.disabled = true;
     showStatus(step === 'verify' ? 'Consultando pedido…' : 'Enviando avaliação…');
@@ -183,6 +203,7 @@
     button.addEventListener('click', () => button.closest('dialog').close());
   }
   document.querySelector('#openCustomerReview').addEventListener('click', () => openReview());
+  openPublicReviews.addEventListener('click', () => publicReviews.showModal());
   more.addEventListener('click', loadReviews);
   window.caseiraoFeedback = { openReview };
   loadReviews();
