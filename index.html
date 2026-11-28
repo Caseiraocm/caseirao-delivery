@@ -10,7 +10,7 @@
 <script defer src="./js/order-assistant.js?v=20261122-chat-fechamento-v3"></script>
 <script defer src="./js/customer-support.js?v=20261124-chat-v2"></script>
 <script defer src="./js/fidelidade.js?v=20261126-clube-carrossel"></script>
-<script defer src="./js/feedback.js?v=20261128-avaliacoes-mobile-v3"></script>
+<script defer src="./js/feedback.js?v=20261128-avaliacoes-detalhes"></script>
 <script defer src="./js/app.js?v=20261128-avaliacoes"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261117-estoque-v1"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261120-combo-refrigerantes-v1">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=balcao-v1">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="./css/cardapio-petroleo.css?v=20261126-clube-carrossel">
 <link rel="stylesheet" href="./css/fidelidade.css?v=20261124-brindes-v1">
 <link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261126-v2">
-<link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-mobile-v3">
+<link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-detalhes">
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span aria-hidden="true">⌖</span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -52,17 +52,25 @@
     Compartilhar
   </button>
 </nav>
-<section class="menuFeedback" id="publicReviews" aria-labelledby="menuFeedbackTitle" hidden>
-  <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
-  <div id="publicReviewList" tabindex="0" aria-label="Avaliações publicadas" hidden></div>
-  <p id="publicReviewStatus" role="status"></p>
-  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
-</section>
+<button type="button" id="openPublicReviews" class="feedbackButton publicReviewsTrigger" aria-haspopup="dialog" aria-controls="publicReviews" hidden>
+  <span class="publicReviewsStar" aria-hidden="true">★</span>
+  <span>Ver avaliações dos clientes</span>
+  <span class="publicReviewsArrow" aria-hidden="true">›</span>
+</button>
 </div>
 <div class="menuHeading" id="menuHeading"><h2>Cardápio</h2></div>
 <section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
 </div>
 <footer class="siteFooter"><a href="./privacidade.html">Privacidade</a></footer></main>
+<dialog class="feedbackDialog publicReviewsDialog" id="publicReviews" aria-labelledby="menuFeedbackTitle">
+  <div class="feedbackDialogHeader">
+    <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
+    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar avaliações" autofocus>×</button>
+  </div>
+  <div id="publicReviewList" hidden></div>
+  <p id="publicReviewStatus" role="status"></p>
+  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
+</dialog>
 <dialog id="reviewDialog" class="feedbackDialog" aria-labelledby="reviewTitle">
   <div class="feedbackDialogHeader">
     <h2 id="reviewTitle">Avaliar meu pedido</h2>
@@ -89,9 +97,12 @@
       <label class="field">Comentário opcional
         <textarea name="comment" class="input" rows="3" maxlength="500" data-review-step="submit" placeholder="Conte como foi, sem incluir telefone ou endereço"></textarea>
       </label>
+      <label class="field">Primeiro nome ou apelido (opcional)
+        <input type="text" name="public_name" class="input" maxlength="40" autocomplete="off" data-review-step="submit" placeholder="Deixe em branco para ficar anônimo">
+      </label>
       <label class="feedbackConsent">
         <input type="checkbox" name="allow_public" data-review-step="submit">
-        <span>Autorizo publicar minhas notas e meu comentário no cardápio, sem meu nome.</span>
+        <span>Autorizo publicar minhas notas, meu comentário, a data e a hora da avaliação e o nome que informei acima, se tiver preenchido.</span>
       </label>
     </div>
     <p id="reviewStatus" role="status"></p>
