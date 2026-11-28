@@ -32,7 +32,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
-      const url = action ? endpoint : endpoint + '?page=' + page;
+      const url = action ? endpoint : endpoint + '?include_menu=1&page=' + page;
       const options = { signal: controller.signal };
       if (action) {
         options.method = 'POST';
@@ -65,13 +65,12 @@
   function appendReview(review) {
     const card = document.createElement('article');
     card.className = 'publicReviewCard';
-    const average = ([review.rating_products, review.rating_quality, review.rating_service]
-      .reduce((total, rating) => total + Number(rating), 0) / 3);
+    const isMenuReview = review.source === 'menu';
+    const average = isMenuReview ? review.rating
+      : (review.rating_products + review.rating_quality + review.rating_service) / 3;
     const score = average.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
-    card.append(
-      note('strong', '★ ' + score + ' de 5', 'publicReviewScore'),
-      note('small', 'Compra verificada', 'publicReviewVerified')
-    );
+    card.append(note('strong', '★ ' + score + ' de 5', 'publicReviewScore'));
+    if (!isMenuReview) card.append(note('small', 'Compra verificada', 'publicReviewVerified'));
     const byline = document.createElement('div');
     byline.className = 'publicReviewByline';
     byline.append(note('strong', review.public_name || 'Cliente anônimo'));
@@ -85,6 +84,7 @@
     const category = categoryLabels[review.category];
     if (category) card.append(note('small', category));
     if (review.comment) card.append(note('p', review.comment));
+    card.append(window.caseiraoReviewThread(review, request));
     reviewList.append(card);
   }
 
@@ -181,6 +181,49 @@
     }
   });
 
+  const menuReview = document.querySelector('#menuReviewDialog');
+  const menuForm = document.querySelector('#menuReviewForm');
+  const menuStatus = document.querySelector('#menuReviewStatus');
+  const sendMenuReview = menuForm.querySelector('[type="submit"]');
+  let menuRequestId = '';
+
+  document.querySelector('#openCustomerReview').addEventListener('click', () => {
+    menuForm.hidden = false;
+    menuStatus.textContent = '';
+    menuStatus.removeAttribute('data-error');
+    menuReview.showModal();
+  });
+
+  menuForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sendMenuReview.disabled) return;
+
+    const fields = new FormData(menuForm);
+    menuRequestId ||= crypto.randomUUID();
+    sendMenuReview.disabled = true;
+    menuStatus.removeAttribute('data-error');
+    menuStatus.textContent = 'Enviando avaliação…';
+    try {
+      await request('submit_menu', {
+        request_id: menuRequestId,
+        rating: Number(fields.get('rating')),
+        comment: fields.get('comment'),
+        public_name: fields.get('public_name'),
+        website: fields.get('website')
+      });
+      menuForm.reset();
+      menuRequestId = '';
+      menuForm.hidden = true;
+      menuStatus.textContent = 'Avaliação enviada! Ela será revisada pela equipe do Caseirão.';
+      if (menuReview.open) menuReview.querySelector('[data-close-feedback-dialog]').focus();
+    } catch (error) {
+      menuStatus.textContent = error.message;
+      menuStatus.setAttribute('data-error', '');
+    } finally {
+      sendMenuReview.disabled = false;
+    }
+  });
+
   const shareDialog = document.querySelector('#menuShareDialog');
   const shareStatus = document.querySelector('#shareStatus');
   const shareText = 'Olha o cardápio do Caseirão Burger 🍔\n' + menuUrl;
@@ -202,7 +245,6 @@
   for (const button of document.querySelectorAll('[data-close-feedback-dialog]')) {
     button.addEventListener('click', () => button.closest('dialog').close());
   }
-  document.querySelector('#openCustomerReview').addEventListener('click', () => openReview());
   openPublicReviews.addEventListener('click', () => publicReviews.showModal());
   more.addEventListener('click', loadReviews);
   window.caseiraoFeedback = { openReview };
