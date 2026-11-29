@@ -1,0 +1,22 @@
+CASEIRÃO BURGER | TEMA PRETO E GRAFITE
+
+Repositório: Caseiraocm/caseirao-delivery
+Ramo usado pelo GitHub Pages: main
+Versão base verificada: 271da3031610436b1e6ef628e408a223860c29a8
+
+Extraia o ZIP. Publique os cinco arquivos juntos, em um único commit.
+Use os caminhos abaixo a partir da raiz do repositório e mantenha o restante.
+Se o ramo avançou, compare as versões antes de substituir os arquivos.
+
+- index.html
+- css/cardapio-grafite.css
+- js/app.js
+- sw.js
+- manifest.webmanifest
+
+Depois do deploy de GitHub Pages, confirme o tema em:
+https://caseiraopedidos.api.br/
+
+O destaque utiliza o produto, a foto, a disponibilidade e o preço do catálogo atual.
+O teste em Chromium cobriu 320, 390, 768 e 1280 px, com dados simulados,
+incluindo busca, adicionais, carrinho, entrega, retirada, Pix, rastreio e avaliação.
