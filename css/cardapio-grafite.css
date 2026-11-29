@@ -1,0 +1,246 @@
+/* Tema do cardápio e das telas que o cliente abre a partir dele. */
+html:has(body.caseiraoPetroleo) { background: #121313 !important; }
+body.caseiraoPetroleo {
+  --menu-petroleo: #121313;
+  --menu-fundo: #151616;
+  --menu-panel: #202222;
+  --menu-raised: #2d2e2b;
+  --menu-borda: #5e5e55;
+  --menu-texto: #f7f2e8;
+  --menu-muted: #cdc8bd;
+  --menu-ambar: #dabb80;
+  --menu-gold-ink: #151616;
+  --field-bg: #fbfaf5;
+  --field-ink: #24231f;
+  --field-placeholder: #575149;
+  --field-border: #8b8273;
+  accent-color: var(--menu-ambar);
+}
+.caseiraoPetroleo .caseiraoPetroleoLogo { filter: grayscale(1) sepia(.25); }
+body.caseiraoPetroleo #cartTotal { background: #15161616 !important; }
+.caseiraoPetroleo #modal .overlay { background: #080909df !important; }
+.caseiraoPetroleo .sheet :is(.detailDivider, .productQtyControl, .cartQty) { border-color: var(--menu-borda) !important; }
+.caseiraoPetroleo #modal .sheet .premiumAddon:has(input:checked) { background: #383225 !important; }
+.caseiraoPetroleo #modal .sheet :is(button, #send):disabled,
+.caseiraoPetroleo :is(.bestAdd, #products .primary):disabled {
+  background: #393a36 !important;
+  color: #e2dcd0 !important;
+  border-color: #727167 !important;
+}
+
+.graphiteHighlight {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: clamp(250px, 34vw, 420px);
+  overflow: hidden;
+  margin: 0 0 14px;
+  border: 1px solid #5e5748;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 68% 55%, #39362e, #252521 52%, #171818 80%);
+  padding: clamp(18px, 3.4vw, 42px);
+}
+.graphiteHighlight[hidden] { display: none; }
+.graphiteHighlightCopy, .graphiteHighlightFooter { z-index: 1; min-width: 0; }
+.graphiteHighlightCopy { grid-area: 1 / 1; align-self: end; }
+.graphiteHighlightCopy p {
+  margin: 0 0 6px;
+  color: var(--menu-ambar);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.graphiteHighlightCopy h2 {
+  margin: 0;
+  color: var(--menu-texto);
+  font-size: clamp(2.15rem, 6.6vw, 5.5rem);
+  font-weight: 900;
+  line-height: .94;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.graphiteHighlightPhoto {
+  grid-area: 1 / 2 / 3 / 3;
+  aspect-ratio: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #222322;
+}
+.graphiteHighlightPhoto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.graphiteHighlightFooter {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  align-self: start;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-top: 18px;
+  padding-right: 12px;
+}
+.graphiteHighlightPrices {
+  display: flex;
+  flex-direction: column;
+  color: var(--menu-texto);
+  font-variant-numeric: tabular-nums;
+}
+.graphiteHighlightPrices del { color: var(--menu-muted); font-size: .85rem; }
+.graphiteHighlightPrices strong { font-size: clamp(1.15rem, 2.8vw, 1.6rem); white-space: nowrap; }
+.graphiteHighlight .primary {
+  width: auto;
+  min-height: 44px;
+  color: var(--menu-gold-ink);
+  background: var(--menu-ambar);
+  cursor: pointer;
+}
+.graphiteHighlight .primary:disabled { opacity: 1; color: #f0ece4; background: #46463e; cursor: default; }
+@media (max-width: 700px) {
+  .graphiteHighlight {
+    grid-template: "heading" auto "photo" auto "footer" auto / minmax(0, 1fr);
+    padding: 16px;
+  }
+  .graphiteHighlightCopy { grid-area: heading; padding-bottom: 12px; }
+  .graphiteHighlightCopy h2 { font-size: clamp(2rem, 11vw, 4rem); }
+  .graphiteHighlightPhoto { grid-area: photo; aspect-ratio: 1.55; border-radius: 15px; }
+  .graphiteHighlightFooter {
+    grid-area: footer;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--menu-borda);
+  }
+}
+
+.caseiraoPetroleo .balcao-hero-slide { --balcao-banner: #252522; }
+.caseiraoPetroleo .balcao-hero-dots [aria-current=true] span { background: var(--menu-ambar); }
+.caseiraoPetroleo .balcao-hero-prev::before,
+.caseiraoPetroleo .balcao-hero-next::before { background: var(--menu-panel); }
+.caseiraoPetroleo .bestCard.bestPointsCard {
+  color: var(--menu-texto) !important;
+  background: var(--menu-panel) !important;
+  border-color: var(--menu-borda) !important;
+}
+.caseiraoPetroleo :is(.bestPointsLabel, .bestPointsMark) { color: var(--menu-ambar); }
+.caseiraoPetroleo .bestPointsButton { background: var(--menu-ambar); color: var(--menu-gold-ink); }
+.caseiraoPetroleo .menuSocial,
+.caseiraoPetroleo .publicReviewCard { border-color: var(--menu-borda); }
+.caseiraoPetroleo :is(.feedbackDialog, .caseiraoCardDialog, .caseiraoPoints, .caseiraoPointsReceipt, #customerSupportDialog)::backdrop {
+  background: #090a0ac7;
+}
+.caseiraoPetroleo .caseiraoCardDialog {
+  --card-ink: var(--menu-texto);
+  --card-gold: var(--menu-ambar);
+  --card-petrol: var(--menu-texto);
+}
+.caseiraoPetroleo .caseiraoCardDialog,
+.caseiraoPetroleo .caseiraoPoints,
+.caseiraoPetroleo .caseiraoPointsReceipt,
+.caseiraoPetroleo #customerSupportDialog {
+  background: var(--menu-panel);
+  color: var(--menu-texto);
+  border-color: var(--menu-borda);
+}
+.caseiraoPetroleo :is(.caseiraoCardHeader, .caseiraoCardMini, .caseiraoCardAccount p, .caseiraoCardPilotNotice,
+  .pointsReceiptBalance, .pointsTrackingNote, .pointsCheckout, .pointsCheckoutCard, .customerQueue) {
+  color: var(--menu-texto);
+  background: var(--menu-raised);
+  border-color: var(--menu-borda);
+}
+.caseiraoPetroleo :is(.caseiraoCardDialog .caseiraoCardPilotNotice p, .caseiraoPointsReceipt p,
+  .pointsReceiptBalance span, .customerQueue p, .pointsTrackingNote small) { color: var(--menu-muted); }
+.caseiraoPetroleo :is(.caseiraoCardDialog .caseiraoCardAccess, .caseiraoPointsReceipt form button) {
+  background: var(--menu-ambar);
+  color: var(--menu-gold-ink);
+}
+.caseiraoPetroleo :is(.caseiraoCardDialog .caseiraoCardSignout, .caseiraoCardDialog .caseiraoCardContact) {
+  background: var(--menu-raised);
+  color: var(--menu-texto);
+  border-color: var(--menu-borda);
+}
+.caseiraoPetroleo .pointsTrackingNote button { color: var(--menu-ambar); }
+.caseiraoPetroleo #customerSupportDialog {
+  --chat-bg: var(--menu-panel);
+  --chat-panel: var(--menu-raised);
+  --chat-text: var(--menu-texto);
+  --chat-muted: var(--menu-muted);
+  --chat-line: var(--menu-borda);
+  --chat-accent: var(--menu-ambar);
+}
+.caseiraoPetroleo #menuSupport,
+.caseiraoPetroleo #customerSupportDialog :is(.supportMode, .supportModeIcon, .supportBubble, .supportMenuMark) {
+  color: var(--menu-texto);
+  background: var(--menu-raised);
+  border-color: var(--menu-borda);
+}
+.caseiraoPetroleo #customerSupportDialog :is(.supportMode small, .supportEmpty, .supportBubble strong) {
+  color: var(--menu-muted);
+}
+.caseiraoPetroleo #customerSupportDialog :is(.supportModeAssistant .supportModeIcon, form button, .supportQuick) {
+  color: var(--menu-gold-ink);
+  background: var(--menu-ambar);
+}
+.caseiraoPetroleo #customerSupportDialog [role=status] { color: var(--menu-muted); }
+
+/* Campos claros, inclusive autofill e selects nativos, em qualquer etapa. */
+.caseiraoPetroleo :is(#modal .sheet, main, dialog)
+:is(input:not([type=checkbox], [type=radio], [type=hidden], [type=range], [type=file], [type=button], [type=submit]), textarea, select) {
+  color-scheme: light !important;
+  background: var(--field-bg) !important;
+  border-color: var(--field-border) !important;
+  color: var(--field-ink) !important;
+  -webkit-text-fill-color: var(--field-ink) !important;
+  caret-color: var(--field-ink) !important;
+  font-size: max(1rem, 16px) !important;
+}
+.caseiraoPetroleo :is(#modal .sheet, main, dialog) :is(input, textarea)::placeholder {
+  color: var(--field-placeholder) !important;
+  -webkit-text-fill-color: var(--field-placeholder) !important;
+  opacity: 1 !important;
+}
+.caseiraoPetroleo :is(#modal .sheet, dialog) select option {
+  background: var(--field-bg) !important;
+  color: var(--field-ink) !important;
+}
+.caseiraoPetroleo :is(#modal .sheet, main, dialog) :is(input, textarea):autofill {
+  box-shadow: 0 0 0 1000px var(--field-bg) inset !important;
+  -webkit-text-fill-color: var(--field-ink) !important;
+}
+.caseiraoPetroleo :is(#modal .sheet, main, dialog) :is(input, textarea):focus-visible {
+  outline: 2px solid var(--menu-ambar) !important;
+  outline-offset: 2px;
+}
+.caseiraoPetroleo .searchShell .search { border-radius: 10px; }
+.caseiraoPetroleo #modal .sheet :is(.pixQrCard, .pixQrCard img, .pixCopyField) { background: #fff !important; }
+.caseiraoPetroleo #modal .sheet :is(.pixQrCard, .pixCopyField label) { color: var(--field-ink) !important; }
+
+.caseiraoPetroleo .caseiraoPoints {
+  --points-bg: var(--menu-panel);
+  --points-card: var(--menu-raised);
+  --points-text: var(--menu-texto);
+  --points-muted: var(--menu-muted);
+  --points-gold: var(--menu-ambar);
+  --points-edge: var(--menu-borda);
+}
+.caseiraoPetroleo .caseiraoPoints :is(.pointsNotice, .pointsBalance, .pointsHeader button) {
+  background: var(--menu-raised);
+  border-color: var(--menu-borda);
+}
+.caseiraoPetroleo .caseiraoPoints :is(.pointsFooter, .pointsHeader) { border-color: var(--menu-borda); }
+.caseiraoPetroleo .caseiraoPoints .pointsProgress progress { background: var(--menu-borda); }
+.caseiraoPetroleo .caseiraoPoints .pointsProgress progress::-webkit-progress-bar { background: var(--menu-borda); }
+.caseiraoPetroleo .caseiraoPoints .pointsProgress progress::-webkit-progress-value { background: var(--menu-ambar); }
+.caseiraoPetroleo .caseiraoPoints .pointsProgress progress::-moz-progress-bar { background: var(--menu-ambar); }
+.caseiraoPetroleo .caseiraoCardDialog :is(#caseiraoCardAccessHint, .caseiraoCardFeedback) { color: var(--menu-muted); }
+.caseiraoPetroleo .caseiraoCardDialog .caseiraoCardAccess:hover { background: #ecd09a; }
+.caseiraoPetroleo .caseiraoCardDialog :is(.caseiraoCardSignout, .caseiraoCardContact):hover { background: #393a35; }
+.caseiraoPetroleo .feedbackDialog .input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px var(--field-bg) !important;
+}
+.caseiraoPetroleo #modal .sheet .comboDrinkGroup {
+  color: var(--menu-texto);
+  background: var(--menu-panel);
+  border-color: var(--menu-borda);
+}
