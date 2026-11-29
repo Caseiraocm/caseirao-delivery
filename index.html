@@ -12,7 +12,7 @@
 <script defer src="./js/fidelidade.js?v=20261126-clube-carrossel"></script>
 <script defer src="./js/feedback-thread.js?v=20261128-avaliacoes-abertas"></script>
 <script defer src="./js/feedback.js?v=20261128-avaliacoes-abertas"></script>
-<script defer src="./js/app.js?v=20261129-grafite"></script>
+<script defer src="./js/app.js?v=20261129-grafite-destaques"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261117-estoque-v1"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261120-combo-refrigerantes-v1">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=balcao-v1">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=balcao-mobile-v3">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261126-v2">
 <link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-abertas">
 <link rel="stylesheet" href="./css/feedback-thread.css?v=20261128-avaliacoes-abertas">
-<link rel="stylesheet" href="./css/cardapio-grafite.css?v=20261129-grafite">
+<link rel="stylesheet" href="./css/cardapio-grafite.css?v=20261129-grafite-destaques">
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span aria-hidden="true">⌖</span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -32,17 +32,6 @@
 <div class="storeTicker" role="region" aria-label="Localização e contato"><div class="locationBar"><button type="button" id="storeLocationBtn" class="locationTrigger" aria-haspopup="dialog"><span aria-hidden="true">⌖</span><span><strong>Av. Monsenhor Matheus, 340 · Flores</strong><small>Campo Maior · Veja como chegar e fale com a gente</small></span><span class="locationArrow" aria-hidden="true">›</span></button><a class="contactLink" href="https://wa.me/5586995653888" target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div></div>
 <section id="automaticStoreNotice" class="automaticStoreNotice hidden" role="status" aria-live="polite"></section>
 <main>
-<section id="graphiteHighlight" class="graphiteHighlight" aria-labelledby="graphiteHighlightTitle" hidden>
-  <div class="graphiteHighlightCopy">
-    <p>Hambúrguer da casa</p>
-    <h2 id="graphiteHighlightTitle"></h2>
-  </div>
-  <div class="graphiteHighlightPhoto"><img alt="" decoding="async" fetchpriority="high"></div>
-  <div class="graphiteHighlightFooter">
-    <div class="graphiteHighlightPrices"><del hidden></del><strong></strong></div>
-    <button class="primary" type="button">Montar lanche</button>
-  </div>
-</section>
 <section id="bestSection" class="best hidden" aria-label="Destaques do cardápio"><div class="bestHead"><div><b id="bestTitle">⭐ Destaques do Caseirão</b><small id="bestSubtitle">Escolhidos para chamar sua atenção</small></div><span id="bestCash"></span></div><div id="bestTrack" class="bestTrack"></div><div id="bestDots" class="bestDots" aria-hidden="true"></div></section>
 <div hidden inert style="display:none!important">
 <section id="banner" class="balcao-hero" aria-label="Destaques do Caseirão" hidden></section>
