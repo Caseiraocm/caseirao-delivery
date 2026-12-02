@@ -293,8 +293,31 @@ dialog.caseiraoCardDialog {
 .caseiraoCardDialog [data-refresh][hidden] { display: none; }
 .caseiraoCardDialog [role="status"] a { color: inherit; text-decoration: underline; }
 
-.caseiraoCardRequestAddress { grid-column: 1 / -1; }
-.caseiraoCardRequestAddress textarea { resize: vertical; }
+.caseiraoCardRequestDialog fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid #e5ded2;
+  border-radius: 12px;
+  background: #fcfaf6;
+}
+.caseiraoCardRequestDialog legend {
+  padding: 0 5px;
+  color: #58431e;
+  font-size: 13px;
+  font-weight: 750;
+}
+.caseiraoCardRequestDialog .caseiraoCardFeedback {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7f1e6;
+  font-size: 14px;
+}
+.caseiraoCardRequestWide { grid-column: 1 / -1; }
+.caseiraoCardRequestDialog :is(input, textarea) { min-width: 0; box-sizing: border-box; }
+.caseiraoCardRequestDialog textarea { resize: vertical; }
+.caseiraoCardRequestDialog small { line-height: 1.45; }
+.caseiraoCardRequestDialog small a { color: inherit; text-decoration: underline; }
 
 /* Face do Caseirão Black, com os dados preenchidos pela sessão do cartão. */
 .caseiraoBlackFigure { margin: 0; min-width: 0; }
