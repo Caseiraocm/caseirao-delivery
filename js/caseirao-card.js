@@ -7,6 +7,11 @@
   const due = value => value.split('-').reverse().join('/');
   const tokenPattern = /^[a-f0-9]{64}$/;
   const shortCodePattern = /^\d{8,10}$/;
+  function formatCpf(value){
+    return value.replace(/\D/g,'').slice(0,11)
+      .replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3}\.\d{3})(\d)/,'$1.$2')
+      .replace(/^(\d{3}\.\d{3}\.\d{3})(\d)/,'$1-$2');
+  }
   let token = '';
   try { token = sessionStorage.getItem(marker)||''; } catch {}
   function remember(value){
@@ -425,30 +430,44 @@
     </div>`;
 
   const requestDialog=document.createElement('dialog');
-  requestDialog.className='caseiraoCardDialog';
+  requestDialog.className='caseiraoCardDialog caseiraoCardRequestDialog';
   requestDialog.setAttribute('aria-labelledby','caseiraoCardRequestTitle');
   requestDialog.innerHTML=`
     <header class="caseiraoCardHeader">
-      <div class="caseiraoCardHeaderCopy"><h2 id="caseiraoCardRequestTitle">Solicitar Cartão Caseirão</h2></div>
+      <div class="caseiraoCardHeaderCopy"><span class="caseiraoCardBrand">Caseirão Burger</span><h2 id="caseiraoCardRequestTitle">Solicitar Cartão Caseirão</h2></div>
       <button type="button" class="caseiraoCardClose" data-close aria-label="Fechar">×</button>
     </header>
     <div class="caseiraoCardBody">
       <p class="caseiraoCardFeedback" role="status"></p>
       <form hidden>
-        <div class="caseiraoCardFields">
-          <label>Nome completo<input name="name" autocomplete="name" minlength="2" maxlength="150" required></label>
+        <fieldset class="caseiraoCardFields">
+          <legend>Dados pessoais</legend>
+          <label class="caseiraoCardRequestWide">Nome completo<input name="name" autocomplete="name" minlength="2" maxlength="150" required></label>
+          <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required></label>
           <label>WhatsApp com DDD<input name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
-          <label class="caseiraoCardRequestAddress">Endereço completo<textarea name="address" autocomplete="street-address" minlength="5" maxlength="350" rows="2" placeholder="Rua, número, bairro, cidade e complemento" required></textarea></label>
+        </fieldset>
+        <fieldset class="caseiraoCardFields">
+          <legend>Endereço residencial</legend>
+          <label class="caseiraoCardRequestWide">Rua, número e bairro<textarea name="address" autocomplete="street-address" minlength="5" maxlength="350" rows="2" placeholder="Inclua o complemento, se houver" required></textarea></label>
+          <label class="caseiraoCardRequestWide">Cidade<input name="city" autocomplete="address-level2" minlength="2" maxlength="100" placeholder="Ex.: Campo Maior" required></label>
+        </fieldset>
+        <fieldset class="caseiraoCardFields">
+          <legend>Dados profissionais</legend>
           <label>Profissão ou ocupação<input name="occupation" autocomplete="organization-title" minlength="2" maxlength="100" required></label>
           <label>Renda mensal (R$)<input name="income" inputmode="decimal" maxlength="15" placeholder="Ex.: 1.500,00" required></label>
-        </div>
-        <small>O Caseirão usa esses dados para analisar a solicitação e entrar em contato sobre o cartão.</small>
+        </fieldset>
+        <small>O Caseirão usa esses dados para analisar a solicitação e entrar em contato sobre o cartão. <a href="./privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></small>
         <button type="submit" class="caseiraoCardAccess">Enviar solicitação</button>
       </form>
       <button type="button" class="caseiraoCardContact" data-refresh hidden>Atualizar andamento</button>
     </div>`;
   document.body.append(requestDialog);
   const requestForm=requestDialog.querySelector('form');
+  requestForm.elements.cpf.addEventListener('input',event=>{
+    const input=event.currentTarget;
+    const formatted=formatCpf(input.value);
+    if(formatted!==input.value)input.value=formatted;
+  });
   const requestFeedback=requestDialog.querySelector('[role="status"]');
   const requestSubmit=requestForm.querySelector('button');
   const requestRefresh=requestDialog.querySelector('[data-refresh]');
@@ -545,13 +564,18 @@
       requestFeedback.textContent='Confira o nome e o WhatsApp com DDD.';
       return;
     }
-    const address=fields.address.trim(),occupation=fields.occupation.trim();
+    const cpf=fields.cpf.replace(/\D/g,'');
+    if(!/^\d{11}$/.test(cpf)){
+      requestFeedback.textContent='Informe os 11 dígitos do CPF.';
+      return;
+    }
+    const address=fields.address.trim(),city=fields.city.trim(),occupation=fields.occupation.trim();
     const income=fields.income.trim();
     const monthly_income=/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(income)
       ? Math.round(Number(income.replaceAll('.','').replace(',','.'))*100)
       : /^\d+(?:[,.]\d{1,2})?$/.test(income) ? Math.round(Number(income.replace(',','.'))*100) : NaN;
-    if(address.length<5||occupation.length<2||!Number.isSafeInteger(monthly_income)||monthly_income>1000000000){
-      requestFeedback.textContent='Confira o endereço, a profissão e a renda mensal.';
+    if(address.length<5||city.length<2||occupation.length<2||!Number.isSafeInteger(monthly_income)||monthly_income>1000000000){
+      requestFeedback.textContent='Confira o endereço, a cidade, a profissão e a renda mensal.';
       return;
     }
     if(!receipt){
@@ -561,7 +585,7 @@
     requestBusy=requestSubmit.disabled=true;
     requestFeedback.textContent='Enviando solicitação…';
     try{
-      const {result,card}=await requestCard({action:'submit_request',payload:{name,phone,address,occupation,monthly_income,receipt}});
+      const {result,card}=await requestCard({action:'submit_request_v2',payload:{name,phone,cpf,address,city,occupation,monthly_income,receipt}});
       if(!result.ok)throw new Error(card.error||'Não foi possível enviar a solicitação. Tente novamente.');
       renderRequestStatus(card);
       if(!card.status){
