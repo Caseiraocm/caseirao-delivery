@@ -38,55 +38,58 @@
     history.replaceState(history.state,'',location.pathname+location.search);
   }
 
+  const pixNotice='Após a confirmação do pagamento, seu limite será liberado automaticamente para novas compras.';
+
   function addPixButton(row,bill,refresh,dialog){
     const start=document.createElement('button');
     start.type='button';
     start.className='caseiraoCardAccess caseiraoCardPixAction';
     start.textContent='Pagar com Pix';
+    start.setAttribute('aria-expanded','false');
     const panel=document.createElement('div');
     panel.className='caseiraoCardPixPanel';
     panel.hidden=true;
     row.append(start,panel);
     start.onclick=()=>{
       panel.hidden=!panel.hidden;
-      if(panel.childElementCount)return;
+      start.setAttribute('aria-expanded',String(!panel.hidden));
+      if(panel.childElementCount){
+        if(!panel.hidden)panel.querySelector('[data-caseirao-pix-check]')?.click();
+        return;
+      }
+
       const form=document.createElement('form');
       form.innerHTML='<label>E-mail para gerar o Pix<input required name="email" type="email" autocomplete="email" maxlength="254"></label><button class="caseiraoCardAccess" type="submit">Gerar Pix</button>';
       const status=document.createElement('p');
       status.setAttribute('role','status');
       const codePanel=document.createElement('div');
       const quote=document.createElement('p');
-      panel.append(quote,form,codePanel,status);
+      const statusCheck=document.createElement('button');
+      statusCheck.type='button';
+      statusCheck.className='caseiraoCardSignout';
+      statusCheck.dataset.caseiraoPixCheck='';
+      statusCheck.textContent='Verificar pagamento';
+      statusCheck.hidden=true;
+      panel.append(quote,form,codePanel,status,statusCheck);
+
       const submit=form.querySelector('button');
       const email=form.elements.namedItem('email');
       const session=token;
       let timer;
       let checking=false;
+      let watchedId='';
+      let shownCode='';
 
-      async function pixRequest(action,fields){
+      async function pixRequest(action,fields={}){
         const {result,card}=await requestCard({action,payload:{token:session,due:bill.due,...fields}});
         if(!result.ok)throw new Error(card.error||'Não foi possível consultar o Pix agora.');
         return card;
       }
-      function showState(state){
-        if(state==='pending'){
-          status.textContent='Aguardando a confirmação do Mercado Pago.';
-          return;
-        }
-        clearTimeout(timer);
-        codePanel.replaceChildren();
-        form.hidden=state!=='closed';
-        status.textContent=state==='paid'?'Pix confirmado. Fatura paga.':state==='closed'?
-          'Este Pix encerrou. Gere um novo código para pagar a fatura.':
-          'Pagamento em conferência. Fale com o Caseirão antes de pagar novamente.';
-        if(state==='paid')refresh();
-      }
+
       function showCode(pix){
+        if(!pix.qr_code||pix.qr_code===shownCode)return;
+        shownCode=pix.qr_code;
         codePanel.replaceChildren();
-        quote.textContent='';
-        const amount=document.createElement('p');
-        amount.textContent='Valor do Pix: '+money(pix.amount);
-        codePanel.append(amount);
         if(pix.qr_code_base64&&/^[A-Za-z0-9+/=]+$/.test(pix.qr_code_base64)){
           const qr=document.createElement('img');
           qr.src='data:image/png;base64,'+pix.qr_code_base64;
@@ -107,72 +110,82 @@
           try{await navigator.clipboard.writeText(copyField.value);copy.textContent='Código copiado';}
           catch{copyField.select();copy.textContent='Copie o código selecionado';}
         };
-        const check=document.createElement('button');
-        check.type='button';
-        check.className='caseiraoCardSignout';
-        check.textContent='Verificar pagamento';
         const instructions=document.createElement('p');
-        instructions.textContent='Cole o código na opção Pix Copia e Cola do app do seu banco ou escaneie o QR Code.';
-        codePanel.append(copyField,copy,instructions,check);
-        const poll=async()=>{
-          clearTimeout(timer);
-          if(checking||!dialog.open||!check.isConnected||token!==session)return;
-          checking=true;
-          check.disabled=true;
-          try{
-            const next=await pixRequest('customer_pix_status',{id:pix.id});
-            if(!check.isConnected||token!==session)return;
-            showState(next.state);
-            if(next.state!=='pending')return;
-          }catch{
-            status.textContent='A confirmação ainda não está disponível. Vamos tentar novamente.';
-          }finally{
-            checking=false;
-            check.disabled=false;
-          }
-          timer=setTimeout(poll,15000);
-        };
-        check.onclick=poll;
-        timer=setTimeout(poll,15000);
+        instructions.textContent='Cole o código no app do seu banco ou escaneie o QR Code.';
+        codePanel.append(copyField,copy,instructions);
       }
 
+      function showPix(pix){
+        clearTimeout(timer);
+        if(pix.state==='pending'&&pix.id){
+          watchedId=pix.id;
+          if(Number.isSafeInteger(pix.amount))quote.textContent='Valor do Pix: '+money(pix.amount);
+          form.hidden=true;
+          statusCheck.hidden=false;
+          showCode(pix);
+          status.textContent=shownCode?'Aguardando a confirmação do Mercado Pago.':'O Mercado Pago está preparando o Pix.';
+          timer=setTimeout(poll,15000);
+          return;
+        }
+        watchedId=shownCode='';
+        statusCheck.hidden=true;
+        codePanel.replaceChildren();
+        form.hidden=true;
+        if(pix.state==='paid'){
+          status.textContent='Pix confirmado. Atualizando seu limite…';
+          refresh();
+          return;
+        }
+        if(pix.state==='review'){
+          status.textContent='Pagamento em conferência. Fale com o Caseirão antes de pagar novamente.';
+          return;
+        }
+        if(pix.state==='closed'&&pix.ready===undefined){
+          quote.textContent='';
+          status.textContent='Este Pix encerrou. Gere um novo código para pagar a fatura.';
+          form.hidden=false;
+          return;
+        }
+        if(!pix.ready||pix.amount<=0){
+          status.textContent='Esta fatura estará disponível para pagamento quando os pedidos estiverem finalizados.';
+          return;
+        }
+        status.textContent='';
+        quote.textContent='Valor para pagar hoje: '+money(pix.amount);
+        form.hidden=false;
+        if(!panel.hidden)email.focus();
+      }
+
+      async function poll(){
+        if(checking||!watchedId||!dialog.open||!panel.isConnected||token!==session)return;
+        clearTimeout(timer);
+        checking=statusCheck.disabled=true;
+        try{
+          const pix=await pixRequest('customer_pix_status',{id:watchedId});
+          if(panel.isConnected&&token===session)showPix(pix.state==='pending'?{...pix,id:watchedId}:pix);
+        }catch{
+          status.textContent='A confirmação ainda não está disponível. Vamos tentar novamente.';
+          timer=setTimeout(poll,15000);
+        }finally{checking=statusCheck.disabled=false;}
+      }
+
+      statusCheck.onclick=poll;
       form.onsubmit=async event=>{
         event.preventDefault();
+        if(submit.disabled)return;
         submit.disabled=true;
         status.textContent='Consultando o Mercado Pago…';
         try{
           const pix=await pixRequest('customer_pix',{email:email.value.trim()});
-          if(!form.isConnected||token!==session)return;
-          showState(pix.state);
-          if(pix.state==='pending'&&!pix.qr_code){
-            status.textContent='Pix em processamento. Tente consultar daqui a pouco.';
-          }else if(pix.state==='pending'){
-            form.hidden=true;
-            showCode(pix);
-          }
+          if(panel.isConnected&&token===session)showPix(pix);
         }catch(error){status.textContent=error.message;}
         finally{submit.disabled=false;}
       };
       form.hidden=true;
       status.textContent='Consultando o valor da fatura…';
-      pixRequest('customer_pix_quote',{}).then(estimate=>{
-        if(!panel.isConnected||token!==session)return;
-        if(estimate.state==='review'){
-          status.textContent='Pagamento em conferência. Fale com o Caseirão antes de pagar novamente.';
-          return;
-        }
-        if(!estimate.ready||estimate.amount<=0){
-          status.textContent='Esta fatura estará disponível para pagamento quando os pedidos estiverem finalizados.';
-          return;
-        }
-        status.textContent='';
-        quote.textContent='Valor para pagar agora: '+money(estimate.amount);
-        form.hidden=false;
-        if(!panel.hidden)email.focus();
-      }).catch(error=>{
-        status.textContent=error.message;
-        form.hidden=false;
-      });
+      pixRequest('customer_pix_quote').then(pix=>{
+        if(panel.isConnected&&token===session)showPix(pix);
+      }).catch(error=>{status.textContent=error.message;form.hidden=false;});
     };
   }
 
@@ -199,7 +212,7 @@
     }
 
     let pending=false;
-    async function load(code,phoneNumber=''){
+    async function load(code,phoneNumber='',pixPaid=false){
       if(pending)return;
       const usingCode=Boolean(phoneNumber);
       const payload=usingCode?{action:'customer_access_code',payload:{phone:phoneNumber,code}}:
@@ -232,9 +245,26 @@
         content.replaceChildren();
         const heading=document.createElement('h3');
         heading.textContent=card.name;
-        const info=document.createElement('p');
-        info.textContent=`Limite disponível ${money(card.available)} de ${money(card.credit_limit)}`;
+        const currentDebt=card.charges.reduce((total,charge)=>charge.cancelled_at||charge.payment_id
+          ?total:total+charge.principal+charge.interest,0);
+        const info=document.createElement('dl');
+        info.className='caseiraoCardBalance';
+        for(const [label,amount] of [['Limite disponível',card.available],['Em aberto no vencimento',currentDebt]]){
+          const section=document.createElement('div');
+          const term=document.createElement('dt');
+          const value=document.createElement('dd');
+          term.textContent=label;
+          value.textContent=money(amount);
+          section.append(term,value);
+          info.append(section);
+        }
         content.append(heading,info);
+        if(currentDebt>0){
+          const note=document.createElement('p');
+          note.className='caseiraoCardPixNotice';
+          note.textContent=pixNotice+' O valor para pagar hoje aparece ao abrir o Pix da fatura.';
+          content.append(note);
+        }
         if(!card.can_shop){
           const blocked=document.createElement('p');
           blocked.textContent='Cartão indisponível para novas compras. Consulte as faturas ou fale com a loja.';
@@ -261,7 +291,7 @@
           const estimate=!paid&&bill.due>card.today?' no vencimento':'';
           summary.textContent=`${status} · ${due(bill.due)} · ${money(total)}${estimate} (juros ${money(interest)}) · pedidos ${bill.orders.join(', ')}`;
           row.append(summary);
-          if(!paid)addPixButton(row,bill,()=>load(credential),dialog);
+          if(!paid)addPixButton(row,bill,()=>load(credential,'',true),dialog);
           content.append(row);
           if(bill.due===requestedDue)requestAnimationFrame(()=>row.scrollIntoView({block:'nearest'}));
         }
@@ -272,7 +302,9 @@
         if(cancelled.length){
           const item=document.createElement('p');item.textContent='Compras estornadas · '+cancelled.map(charge=>'#'+charge.order_number).join(', ');content.append(item);
         }
-        feedback.textContent='Você pode pagar por Pix antes, no dia ou depois do vencimento.';
+        feedback.textContent=pixPaid?
+          `Pix confirmado. Limite disponível atualizado: ${money(card.available)}.`:
+          'Você pode pagar por Pix antes, no dia ou depois do vencimento.';
       }catch(error){
         if(!form.hidden)pilotNotice.hidden=false;
         feedback.textContent=error.message;
@@ -312,6 +344,12 @@
       feedback.textContent='';
       input.focus();
     };
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden||!dialog.open||!token)return;
+      const checks=content.querySelectorAll('[data-caseirao-pix-check]:not([hidden])');
+      if(checks.length)checks.forEach(check=>check.click());
+      else if(!content.querySelector(".caseiraoCardPixPanel:not([hidden])"))load(token);
+    });
     return ()=>{if(token)load(token);};
   }
 
