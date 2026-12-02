@@ -185,6 +185,19 @@
     const phone=form.elements.namedItem('phone');
     const submit=form.querySelector('button');
     const signout=dialog.querySelector('[data-card-signout]');
+    const cardHolder=dialog.querySelector('[data-black-holder]');
+    const cardLimit=dialog.querySelector('[data-black-limit]');
+    const sampleCaption=dialog.querySelector('[data-black-sample]');
+    const sample={name:cardHolder.textContent,limit:cardLimit.textContent};
+
+    function renderBlackCard(account){
+      cardHolder.textContent=account?account.name:sample.name;
+      cardLimit.textContent=account
+        ? (Number.isSafeInteger(account.credit_limit)?money(account.credit_limit):'—')
+        : sample.limit;
+      sampleCaption.hidden=Boolean(account);
+    }
+
     let pending=false;
     async function load(code,phoneNumber=''){
       if(pending)return;
@@ -199,6 +212,7 @@
         if(!result.ok){
           if(result.status===401&&!usingCode&&token===code){
             remember('');
+            renderBlackCard(null);
             form.hidden=false;
             content.replaceChildren();
             signout.hidden=true;
@@ -209,6 +223,7 @@
         const credential=usingCode?card.session_token:code;
         if(!tokenPattern.test(credential))throw new Error('Não foi possível abrir o cartão agora.');
         remember(credential);
+        renderBlackCard(card);
         input.value='';
         phone.value='';
         form.hidden=true;
@@ -287,6 +302,7 @@
     };
     signout.onclick=()=>{
       remember('');
+      renderBlackCard(null);
       form.hidden=false;
       pilotNotice.hidden=false;
       signout.hidden=true;
@@ -309,10 +325,20 @@
       <span class="caseiraoCardBrand">O Caseirão Burger</span>
       <h2 id="caseiraoCardHeading">Meu Cartão Caseirão</h2>
     </div>
-    <span class="caseiraoCardEmblem" aria-hidden="true"><i></i><b>CB</b></span>
     <button type="button" class="caseiraoCardClose" data-card-close aria-label="Fechar">×</button>
   </header>
   <div class="caseiraoCardBody">
+    <figure class="caseiraoBlackFigure">
+      <div class="caseiraoBlackCard">
+        <div class="caseiraoBlackIdentity"><strong>Caseirão</strong><span>Black</span></div>
+        <i class="caseiraoBlackChip" aria-hidden="true"></i>
+        <div class="caseiraoBlackDetails">
+          <span class="caseiraoBlackHolder" data-black-holder>Romário Caseirão</span>
+          <span class="caseiraoBlackLimit"><small>Limite</small><strong data-black-limit>R$ 300,00</strong></span>
+        </div>
+      </div>
+      <figcaption data-black-sample>Modelo ilustrativo</figcaption>
+    </figure>
     <form aria-labelledby="caseiraoCardAccessTitle">
       <h3 id="caseiraoCardAccessTitle">Acesse seu cartão</h3>
       <div class="caseiraoCardFields">
