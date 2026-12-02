@@ -392,7 +392,7 @@
     <section class="caseiraoCardPilotNotice" data-card-pilot-notice aria-labelledby="caseiraoCardPilotTitle">
       <h3 id="caseiraoCardPilotTitle">Quer solicitar seu cartão?</h3>
       <p>Compre no Caseirão e pague em até 10 dias, mediante análise da administração.</p>
-      <button type="button" class="caseiraoCardContact" data-card-request>Solicitar cartão</button>
+      <button type="button" class="caseiraoCardContact" data-card-request>Solicite seu Cartão Caseirão</button>
     </section>
   </div>`;
   document.body.append(dialog);
@@ -420,7 +420,7 @@
       <p>Compre no Caseirão e pague em até 10 dias, mediante análise da administração.</p>
     </div>
     <div class="caseiraoCardInvitationActions">
-      <button type="button" data-start>Solicitar cartão</button>
+      <button type="button" data-start>Solicite seu Cartão Caseirão</button>
       <button type="button" data-dismiss>Agora não</button>
     </div>`;
 
