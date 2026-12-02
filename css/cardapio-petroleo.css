@@ -522,7 +522,7 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
 .caseiraoPetroleo #modal .sheet .trackCard .trackStep { color: var(--menu-muted); }
 .caseiraoPetroleo #modal .sheet .productDetail .productClose,
 .caseiraoPetroleo #modal .sheet .cartQty button { color: var(--menu-ambar) !important; }
-.caseiraoPetroleo :is(#menuSupport, .feedbackDialog .primary, .caseiraoCardDialog .caseiraoCardAccess,
+.caseiraoPetroleo :is(#menuSupport, .feedbackDialog .primary,
   .caseiraoPointsReceipt form button, .caseiraoPoints .pointsInvite, .cb-wheel .cb-wheel-main) {
   background: var(--menu-ambar);
   border-color: var(--menu-ambar);
