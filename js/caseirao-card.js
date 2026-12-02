@@ -327,10 +327,8 @@
     <button type="button" class="caseiraoCardSignout" data-card-signout hidden>Sair do cartão</button>
     <section class="caseiraoCardPilotNotice" data-card-pilot-notice aria-labelledby="caseiraoCardPilotTitle">
       <h3 id="caseiraoCardPilotTitle">Quer solicitar seu cartão?</h3>
-      <p>O Cartão Caseirão está em fase de adaptação. A liberação depende da análise e aprovação da administração.</p>
-      <a class="caseiraoCardContact" href="${whatsAppLink}" target="_blank" rel="noopener noreferrer">
-        Solicitar análise pelo WhatsApp <span aria-hidden="true">↗</span>
-      </a>
+      <p>Compre no Caseirão e pague em até 10 dias, mediante análise da administração.</p>
+      <button type="button" class="caseiraoCardContact" data-card-request>Solicitar cartão</button>
     </section>
   </div>`;
   document.body.append(dialog);
@@ -339,6 +337,183 @@
   const show=()=>{if(!dialog.open){dialog.showModal();refreshAccount();}};
   document.getElementById('caseiraoCardHome')?.addEventListener('click',show);
   if(openedByLink)show();
+
+  const noticeKey='caseirao_card_request_notice_v1';
+  const receiptKey='caseirao_card_request_receipt_v1';
+  const readLocal=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+  const writeLocal=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
+  let receipt=readLocal(receiptKey)||'';
+  if(!tokenPattern.test(receipt))receipt='';
+  const requestEntry=dialog.querySelector('[data-card-request]');
+  if(receipt)requestEntry.textContent='Acompanhar solicitação';
+
+  const invitation=document.createElement('section');
+  invitation.className='caseiraoCardInvitation';
+  invitation.setAttribute('aria-labelledby','caseiraoCardInvitationTitle');
+  invitation.innerHTML=`
+    <div>
+      <h2 id="caseiraoCardInvitationTitle">Quer ter um Cartão Caseirão?</h2>
+      <p>Compre no Caseirão e pague em até 10 dias, mediante análise da administração.</p>
+    </div>
+    <div class="caseiraoCardInvitationActions">
+      <button type="button" data-start>Solicitar cartão</button>
+      <button type="button" data-dismiss>Agora não</button>
+    </div>`;
+
+  const requestDialog=document.createElement('dialog');
+  requestDialog.className='caseiraoCardDialog';
+  requestDialog.setAttribute('aria-labelledby','caseiraoCardRequestTitle');
+  requestDialog.innerHTML=`
+    <header class="caseiraoCardHeader">
+      <div class="caseiraoCardHeaderCopy"><h2 id="caseiraoCardRequestTitle">Solicitar Cartão Caseirão</h2></div>
+      <button type="button" class="caseiraoCardClose" data-close aria-label="Fechar">×</button>
+    </header>
+    <div class="caseiraoCardBody">
+      <p class="caseiraoCardFeedback" role="status"></p>
+      <form hidden>
+        <div class="caseiraoCardFields">
+          <label>Nome completo<input name="name" autocomplete="name" minlength="2" maxlength="150" required></label>
+          <label>WhatsApp com DDD<input name="phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+          <label class="caseiraoCardRequestAddress">Endereço completo<textarea name="address" autocomplete="street-address" minlength="5" maxlength="350" rows="2" placeholder="Rua, número, bairro, cidade e complemento" required></textarea></label>
+          <label>Profissão ou ocupação<input name="occupation" autocomplete="organization-title" minlength="2" maxlength="100" required></label>
+          <label>Renda mensal (R$)<input name="income" inputmode="decimal" maxlength="15" placeholder="Ex.: 1.500,00" required></label>
+        </div>
+        <small>O Caseirão usa esses dados para analisar a solicitação e entrar em contato sobre o cartão.</small>
+        <button type="submit" class="caseiraoCardAccess">Enviar solicitação</button>
+      </form>
+      <button type="button" class="caseiraoCardContact" data-refresh hidden>Atualizar andamento</button>
+    </div>`;
+  document.body.append(requestDialog);
+  const requestForm=requestDialog.querySelector('form');
+  const requestFeedback=requestDialog.querySelector('[role="status"]');
+  const requestSubmit=requestForm.querySelector('button');
+  const requestRefresh=requestDialog.querySelector('[data-refresh]');
+  const statusText={
+    pending:'Solicitação recebida. Seu pedido está em análise.',
+    approved:'Seu cartão foi aprovado. Aguarde o link privado do Caseirão pelo WhatsApp.',
+    declined:'A administração analisou sua solicitação e o cartão não foi aprovado neste momento.'
+  };
+  let returnFocus=null;
+  let requestBusy=false;
+  let requestStatus=null;
+  let requestTimer;
+
+  function dismissInvitation(){
+    writeLocal(noticeKey,'1');
+    invitation.remove();
+  }
+
+  function scheduleRequestRefresh(){
+    clearTimeout(requestTimer);
+    if(requestDialog.open&&requestStatus==='pending'&&!document.hidden){
+      requestTimer=setTimeout(()=>refreshRequest(true),5000);
+    }
+  }
+
+  function renderRequestStatus(card){
+    const {status,approved_limit:limit}=card;
+    requestStatus=status;
+    const message=status==='approved'&&Number.isSafeInteger(limit)&&limit>0
+      ?`Seu Cartão Caseirão foi aprovado com limite de ${money(limit)}. Aguarde o link privado pelo WhatsApp.`
+      :statusText[status]||'';
+    requestForm.hidden=Boolean(message);
+    requestRefresh.hidden=status!=='pending';
+    if(requestFeedback.textContent!==message)requestFeedback.textContent=message;
+    if(message)requestEntry.textContent='Acompanhar solicitação';
+    scheduleRequestRefresh();
+  }
+
+  async function refreshRequest(automatic=false){
+    if(requestBusy||!requestDialog.open)return;
+    clearTimeout(requestTimer);
+    requestBusy=requestRefresh.disabled=true;
+    requestForm.hidden=true;
+    if(!automatic)requestFeedback.textContent='Consultando solicitação…';
+    try{
+      const {result,card}=await requestCard({action:'request_status',payload:{receipt}});
+      if(!result.ok)throw new Error();
+      renderRequestStatus(card);
+    }catch{
+      if(!automatic)requestFeedback.textContent='Não foi possível consultar a solicitação.';
+      requestRefresh.hidden=false;
+      scheduleRequestRefresh();
+    }finally{requestBusy=requestRefresh.disabled=false;}
+  }
+
+  function openRequest(trigger){
+    const fromAccount=dialog.open;
+    if(fromAccount)dialog.close();
+    returnFocus=fromAccount||invitation.contains(trigger)?document.getElementById('caseiraoCardHome'):trigger;
+    dismissInvitation();
+    requestDialog.showModal();
+    if(requestBusy)return;
+    if(receipt)refreshRequest();
+    else renderRequestStatus({status:null});
+  }
+
+  requestDialog.querySelector('[data-close]').onclick=()=>requestDialog.close();
+  requestDialog.addEventListener('close',()=>{
+    clearTimeout(requestTimer);
+    returnFocus?.focus();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(requestTimer);
+    if(!document.hidden&&requestStatus==='pending')refreshRequest(true);
+  });
+  requestRefresh.onclick=()=>refreshRequest();
+  requestEntry.onclick=()=>openRequest(requestEntry);
+  invitation.querySelector('[data-start]').onclick=event=>openRequest(event.currentTarget);
+  invitation.querySelector('[data-dismiss]').onclick=()=>{
+    dismissInvitation();
+    document.getElementById('caseiraoCardHome')?.focus({preventScroll:true});
+  };
+  if(!openedByLink&&!token&&!receipt&&!readLocal(noticeKey)){
+    document.querySelector('main')?.prepend(invitation);
+    writeLocal(noticeKey,'1');
+  }
+
+  requestForm.onsubmit=async event=>{
+    event.preventDefault();
+    if(requestBusy)return;
+    const fields=Object.fromEntries(new FormData(requestForm));
+    const name=fields.name.trim(),phone=fields.phone.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
+    if(name.length<2||!/^\d{10,11}$/.test(phone)){
+      requestFeedback.textContent='Confira o nome e o WhatsApp com DDD.';
+      return;
+    }
+    const address=fields.address.trim(),occupation=fields.occupation.trim();
+    const income=fields.income.trim();
+    const monthly_income=/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(income)
+      ? Math.round(Number(income.replaceAll('.','').replace(',','.'))*100)
+      : /^\d+(?:[,.]\d{1,2})?$/.test(income) ? Math.round(Number(income.replace(',','.'))*100) : NaN;
+    if(address.length<5||occupation.length<2||!Number.isSafeInteger(monthly_income)||monthly_income>1000000000){
+      requestFeedback.textContent='Confira o endereço, a profissão e a renda mensal.';
+      return;
+    }
+    if(!receipt){
+      receipt=Array.from(crypto.getRandomValues(new Uint8Array(32)),part=>part.toString(16).padStart(2,'0')).join('');
+      writeLocal(receiptKey,receipt);
+    }
+    requestBusy=requestSubmit.disabled=true;
+    requestFeedback.textContent='Enviando solicitação…';
+    try{
+      const {result,card}=await requestCard({action:'submit_request',payload:{name,phone,address,occupation,monthly_income,receipt}});
+      if(!result.ok)throw new Error(card.error||'Não foi possível enviar a solicitação. Tente novamente.');
+      renderRequestStatus(card);
+      if(!card.status){
+        requestForm.hidden=true;
+        requestFeedback.textContent='Se já houver solicitação ou cartão para esse WhatsApp, fale com o Caseirão para acompanhar.';
+        const contact=document.createElement('a');
+        contact.href=whatsAppLink;
+        contact.target='_blank';
+        contact.rel='noopener noreferrer';
+        contact.textContent=' Falar no WhatsApp';
+        requestFeedback.append(contact);
+      }else requestForm.reset();
+    }catch(error){
+      requestFeedback.textContent=error instanceof TypeError?'Não foi possível enviar a solicitação. Tente novamente.':error.message;
+    }finally{requestBusy=requestSubmit.disabled=false;}
+  };
 
   function describe(quote,breakdown,panel){
     const ratio=quote.total/quote.principal;
