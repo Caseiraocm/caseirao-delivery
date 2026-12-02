@@ -7,14 +7,15 @@ body.caseiraoPetroleo {
   --menu-petroleo: #ffffff;
   --menu-fundo: #ffffff;
   --menu-panel: #ffffff;
-  --menu-raised: #eef6f1;
-  --menu-borda: #d6e1da;
-  --menu-texto: #1f221e;
-  --menu-muted: #4f564e;
-  --menu-ambar: #175345;
+  --menu-raised: #fbf1e7;
+  --menu-borda: #e4dcd4;
+  --menu-texto: #27221e;
+  --menu-muted: #595047;
+  --menu-ambar: #913c21;
   --menu-gold-ink: #ffffff;
+  --menu-terracota-escuro: #762e18;
   --menu-error: #802f29;
-  --field-border: #828a80;
+  --field-border: #8e8278;
   color: var(--menu-texto) !important;
   background: var(--menu-fundo) !important;
 }
@@ -54,12 +55,12 @@ body.caseiraoPetroleo :focus-visible {
   font-size: 12px !important;
   line-height: 1.3;
 }
-.caseiraoPetroleo .top #storeStatus.open { color: #175345 !important; }
+.caseiraoPetroleo .top #storeStatus.open { color: #913c21 !important; }
 .caseiraoPetroleo .top #storeStatus.closed { color: #714412 !important; }
 .caseiraoPetroleo .top #trackBtn,
 .caseiraoPetroleo .quick button,
 .caseiraoPetroleo .cats .chip {
-  color: var(--menu-ambar) !important;
+  color: var(--menu-texto) !important;
   background: var(--menu-panel) !important;
   border: 1px solid var(--menu-borda) !important;
 }
@@ -111,7 +112,7 @@ body.caseiraoPetroleo :focus-visible {
   color: var(--menu-muted) !important;
 }
 .caseiraoPetroleo #products .card .price,
-.caseiraoPetroleo :is(.bestPrice, .bestCash) { color: var(--menu-ambar) !important; }
+.caseiraoPetroleo .bestPrice { color: var(--menu-terracota-escuro) !important; }
 .caseiraoPetroleo #products .card .old,
 .caseiraoPetroleo .bestPrice .old { color: var(--menu-muted) !important; }
 .caseiraoPetroleo #products .card > .pic,
@@ -120,11 +121,6 @@ body.caseiraoPetroleo :focus-visible {
   background: var(--menu-raised) !important;
 }
 .caseiraoPetroleo .searchShell > span { color: var(--menu-ambar) !important; }
-.caseiraoPetroleo #bestCash {
-  color: var(--menu-ambar) !important;
-  background: var(--menu-raised) !important;
-  border-color: var(--menu-borda) !important;
-}
 .caseiraoPetroleo #products :is(.loading, .empty) {
   color: var(--menu-muted) !important;
   background: var(--menu-fundo) !important;
@@ -149,7 +145,7 @@ body.caseiraoPetroleo #cartLabel::before { color: var(--menu-gold-ink) !importan
 body.caseiraoPetroleo #cartTotal { background: #ffffff24 !important; }
 body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
 
-.caseiraoPetroleo #modal .overlay { background: #15292285 !important; }
+.caseiraoPetroleo #modal .overlay { background: #27221e85 !important; }
 .caseiraoPetroleo #modal .sheet {
   color: var(--menu-texto) !important;
   background: var(--menu-fundo) !important;
@@ -352,7 +348,7 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
 }
 .caseiraoPetroleo #modal .sheet .success,
 .caseiraoPetroleo #modal .sheet .success b {
-  color: #175345 !important;
+  color: #913c21 !important;
   background: #e7f4eb !important;
   border-color: #76a28f !important;
 }
@@ -378,7 +374,7 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
   border-color: #b08a50 !important;
 }
 .caseiraoPetroleo #modal .sheet .pixStatusCard.confirmed {
-  color: #175345 !important;
+  color: #913c21 !important;
   background: #e7f4eb !important;
   border-color: #76a28f !important;
 }
@@ -391,9 +387,9 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
 }
 .caseiraoPetroleo :is(#products .primary, .bestAdd):disabled,
 .caseiraoPetroleo #modal .sheet :is(button, #send):disabled {
-  color: #4f564e !important;
-  background: #eef1ee !important;
-  border-color: #a4afa7 !important;
+  color: #595047 !important;
+  background: #f2eeea !important;
+  border-color: #a99b8e !important;
   opacity: 1 !important;
 }
 .caseiraoPetroleo #modal .sheet .cartItemBottom { flex-wrap: wrap; gap: 8px; }
@@ -458,7 +454,7 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
   padding: 15px clamp(12px, 4vw, 24px);
   background: linear-gradient(135deg, #fff8e8, #f4e5c6) !important;
   border-color: #e1c78e !important;
-  color: #0e2b28 !important;
+  color: var(--menu-texto) !important;
 }
 
 .bestPointsLabel {
@@ -498,7 +494,7 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
   padding: 6px 8px;
   border: 0;
   border-radius: 10px;
-  background: #123a34;
+  background: var(--menu-ambar);
   color: #fff8e8;
   font: inherit;
   font-size: clamp(12px, 3.15vw, 15px);
@@ -605,4 +601,118 @@ body.caseiraoPetroleo #cartLabel { white-space: normal !important; }
   color: var(--menu-error) !important;
   background: #fff0ee !important;
   border-color: #b67872 !important;
+}
+
+/* Atalhos, destaques e ações da tela inicial. */
+.caseiraoPetroleo .top #trackBtn {
+  color: var(--menu-terracota-escuro) !important;
+  border-color: #b98773 !important;
+}
+.caseiraoPetroleo .best {
+  padding-inline: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.caseiraoPetroleo .bestHead { gap: 8px; margin-inline: 0 !important; }
+.caseiraoPetroleo .bestHead b {
+  font-size: clamp(19px, 5.3vw, 26px) !important;
+  line-height: 1.15;
+}
+.caseiraoPetroleo .bestCatalogLink {
+  flex: none;
+  color: var(--menu-terracota-escuro);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 750;
+}
+.caseiraoPetroleo .bestCatalogLink span {
+  border: 0;
+  padding: 0;
+  background: none !important;
+  color: inherit !important;
+  font-size: inherit;
+}
+.caseiraoPetroleo .bestTrack { padding-inline: 0; }
+.caseiraoPetroleo .bestCard:not(.bestPointsCard) {
+  border-radius: 15px !important;
+  outline: 0;
+}
+.caseiraoPetroleo .bestCard:not(.bestPointsCard) .bestPic::after { content: none; }
+.caseiraoPetroleo .bestMeta:empty { display: none; }
+.caseiraoPetroleo .bestMeta { overflow-wrap: anywhere; }
+.caseiraoPetroleo .bestDots i { background: #cab6a9 !important; }
+.caseiraoPetroleo .bestDots i.on { background: var(--menu-ambar) !important; }
+
+.caseiraoPetroleo .quick { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.caseiraoPetroleo .quick > button:not(#installBtn) {
+  flex-direction: column !important;
+  min-height: 58px !important;
+  gap: 4px !important;
+  font-weight: 750 !important;
+}
+.caseiraoPetroleo .quickIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+.caseiraoPetroleo :is(.quickIcon, .menuActionIcon) svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.caseiraoPetroleo .quickBenefits {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+  align-items: stretch;
+  border: 1px solid #ead5c4;
+  border-radius: 11px;
+  background: var(--menu-raised);
+}
+.caseiraoPetroleo .quick .quickBenefits button {
+  grid-column: auto;
+  width: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.caseiraoPetroleo .quick .quickBenefits button + button { border-left: 1px solid #e4cdbc !important; }
+.caseiraoPetroleo .quick button:focus-visible { outline-offset: -3px; }
+.caseiraoPetroleo .searchShell { border-color: #c3b8af !important; }
+.caseiraoPetroleo .cats .chip { font-size: 12px !important; }
+@media (max-width: 700px) {
+  .caseiraoPetroleo .bestCard { flex-basis: 100%; max-width: none; }
+  .caseiraoPetroleo .quick { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .caseiraoPetroleo .quickBenefits { grid-column: 1 / -1; }
+  .caseiraoPetroleo .cats .chip { min-height: 38px !important; padding-inline: 9px !important; }
+}
+
+.caseiraoPetroleo .top #trackBtn .menuActionIcon { display: inline-flex !important; align-items: center; }
+.caseiraoPetroleo .top #trackBtn .menuActionIcon svg { width: 16px; height: 16px; }
+.caseiraoPetroleo .bestAdd:not(:disabled)::before { content: "+ "; }
+
+.caseiraoPetroleo .quickBenefits :is(#cashbackBtn, #caseiraoCardHome) { grid-column: auto; }
+.caseiraoPetroleo #menuSupport .supportEntryCopy { color: var(--menu-gold-ink) !important; }
+.caseiraoPetroleo .bestDots:empty { display: none; }
+
+.caseiraoPetroleo #products .card .catalogQuickAdd {
+  flex: 0 0 44px;
+  width: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  color: var(--menu-terracota-escuro) !important;
+  background: var(--menu-panel) !important;
+  border: 1px solid #b98773 !important;
+  border-radius: 10px;
+  font-size: 21px !important;
+  line-height: 1;
+}
+.caseiraoPetroleo #products .card .catalogQuickAdd:hover {
+  background: var(--menu-raised) !important;
 }
