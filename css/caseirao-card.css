@@ -398,3 +398,23 @@ dialog.caseiraoCardDialog {
   font-size: 12px;
   text-align: center;
 }
+
+.caseiraoCardBalance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.caseiraoCardBalance > div {
+  padding: 10px;
+  background: #f6f3ef;
+  border: 1px solid #e5ded7;
+  border-radius: 9px;
+}
+.caseiraoCardBalance dt { color: #53505a; font-size: 12px; line-height: 1.3; }
+.caseiraoCardBalance dd { color: #24252b; font-size: 17px; font-weight: 800; margin: 4px 0 0; }
+.caseiraoCardDialog .caseiraoCardAccount .caseiraoCardPixNotice {
+  background: #fbf1e7;
+  color: #573725;
+}
+.caseiraoCardPixPanel > p:empty { display: none; }
