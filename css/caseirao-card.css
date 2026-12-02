@@ -121,7 +121,7 @@ dialog.caseiraoCardDialog {
   overscroll-behavior: contain;
   box-shadow: 0 22px 70px #031b1970;
 }
-.caseiraoCardDialog::backdrop { background: #071a18a3; }
+.caseiraoCardDialog::backdrop { background: #18131199; }
 .caseiraoCardDialog [hidden], #caseiraoCardQuote[hidden] { display: none !important; }
 
 .caseiraoCardDialog .caseiraoCardHeader {
@@ -146,30 +146,6 @@ dialog.caseiraoCardDialog {
   letter-spacing: -.035em;
   line-height: 1.13;
 }
-.caseiraoCardDialog .caseiraoCardEmblem {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto 1fr;
-  flex: 0 0 auto;
-  align-items: start;
-  width: 72px;
-  height: 46px;
-  padding: 8px;
-  border: 1px solid #e6c56487;
-  border-radius: 8px;
-  background: var(--card-action);
-  color: #f7dd97;
-  transform: rotate(-8deg);
-  box-shadow: 0 6px 12px #031b1980;
-}
-.caseiraoCardEmblem i {
-  width: 13px;
-  height: 10px;
-  border: 1px solid #ffe0a580;
-  border-radius: 2px;
-  background: linear-gradient(135deg,#efd78e,#b68932);
-}
-.caseiraoCardEmblem b { grid-area: 2 / 2; align-self: end; justify-self: end; font-size: 13px; }
 .caseiraoCardDialog .caseiraoCardClose {
   position: absolute;
   top: 50%;
@@ -250,7 +226,6 @@ dialog.caseiraoCardDialog {
 
 @media (max-width: 440px) {
   .caseiraoCardDialog .caseiraoCardHeader { min-height: 62px; padding: 14px 48px 14px 14px; }
-  .caseiraoCardDialog .caseiraoCardEmblem { width: 53px; height: 37px; padding: 5px; }
   .caseiraoCardDialog .caseiraoCardBody { padding: 14px; gap: 12px; }
   .caseiraoCardDialog .caseiraoCardFields { grid-template-columns: minmax(0,1fr); gap: 8px; }
 }
@@ -320,3 +295,106 @@ dialog.caseiraoCardDialog {
 
 .caseiraoCardRequestAddress { grid-column: 1 / -1; }
 .caseiraoCardRequestAddress textarea { resize: vertical; }
+
+/* Face do Caseirão Black, com os dados preenchidos pela sessão do cartão. */
+.caseiraoBlackFigure { margin: 0; min-width: 0; }
+.caseiraoBlackCard {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: clamp(6px, 1.9vw, 12px);
+  aspect-ratio: 1.62;
+  min-height: 150px;
+  padding: clamp(11px, 4.4vw, 23px);
+  border: 1px solid #957853;
+  border-radius: clamp(11px, 4vw, 17px);
+  background:
+    repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 22% -16%, #66615b 0, #2c2a29 30%, transparent 58%),
+    linear-gradient(156deg, #242424, #101010 57%, #22211f);
+  color: #f5d5a7;
+  box-shadow: inset 0 0 0 1px #070606, inset 0 2px 1px #fff3, 0 7px 15px #1b181734;
+}
+.caseiraoBlackIdentity {
+  display: grid;
+  position: relative;
+  z-index: 1;
+  justify-items: end;
+  text-align: right;
+}
+.caseiraoBlackIdentity strong {
+  font-size: clamp(21px, 8.8vw, 52px);
+  letter-spacing: .04em;
+  font-weight: 800;
+  line-height: 1;
+}
+.caseiraoBlackIdentity span {
+  margin-top: 4px;
+  font-size: clamp(9px, 2.6vw, 14px);
+  font-weight: 750;
+  letter-spacing: .27em;
+}
+.caseiraoBlackIdentity strong, .caseiraoBlackIdentity span, .caseiraoBlackDetails {
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px #000b;
+}
+.caseiraoBlackChip {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 40%;
+  left: clamp(11px, 4.4vw, 23px);
+  width: clamp(32px, 13vw, 60px);
+  aspect-ratio: 1.4;
+  border: 1px solid #906a38;
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, transparent 30%, #614828a0 30% 32%, transparent 32% 67%, #614828a0 67% 69%, transparent 69%),
+    repeating-linear-gradient(0deg, transparent 0 22%, #72562f8c 23% 25%),
+    linear-gradient(125deg, #cba367, #fff0c8 51%, #a4753f);
+  box-shadow: inset 0 1px 1px #fff8, 0 2px 5px #0009;
+}
+.caseiraoBlackDetails {
+  display: grid;
+  position: relative;
+  grid-row: 3;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 9px;
+  padding-top: clamp(6px, 2vw, 12px);
+}
+.caseiraoBlackDetails::before {
+  content: "";
+  position: absolute;
+  inset: -9px 0 auto;
+  height: 11px;
+  background: linear-gradient(90deg, #8d6845, #e7bd88 55%, #af8254);
+  clip-path: polygon(0 90%, 43% 90%, 50% 0, 100% 0, 100% 10%, 50.5% 10%, 43.5% 100%, 0 100%);
+}
+.caseiraoBlackHolder {
+  font-size: clamp(10px, 3vw, 16px);
+  line-height: 1.15;
+  font-weight: 730;
+  letter-spacing: .055em;
+  overflow-wrap: anywhere;
+}
+.caseiraoBlackLimit { text-align: right; white-space: nowrap; }
+.caseiraoBlackLimit small {
+  display: block;
+  font-size: clamp(8px, 2.2vw, 11px);
+  letter-spacing: .15em;
+}
+.caseiraoBlackLimit strong {
+  font-size: clamp(13px, 4vw, 22px);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.caseiraoBlackFigure figcaption {
+  margin-top: 7px;
+  color: #53555b;
+  font-size: 12px;
+  text-align: center;
+}
