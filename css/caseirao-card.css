@@ -441,3 +441,27 @@ dialog.caseiraoCardDialog {
   color: #573725;
 }
 .caseiraoCardPixPanel > p:empty { display: none; }
+
+.caseiraoCardRequestDialog .caseiraoCardPhotoPreview:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.caseiraoCardPhotoPreview img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+.caseiraoCardRequestDialog .caseiraoCardPhotoPreview button {
+  padding: 8px 12px;
+  border: 1px solid #d5d7dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #222;
+}
+.caseiraoCardRequestDialog input[type="file"] {
+  font-size: .8rem;
+  max-width: 100%;
+}
