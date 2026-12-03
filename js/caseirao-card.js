@@ -456,6 +456,17 @@
           <label>Profissão ou ocupação<input name="occupation" autocomplete="organization-title" minlength="2" maxlength="100" required></label>
           <label>Renda mensal (R$)<input name="income" inputmode="decimal" maxlength="15" placeholder="Ex.: 1.500,00" required></label>
         </fieldset>
+        <fieldset class="caseiraoCardFields">
+          <legend>Foto do rosto (opcional)</legend>
+          <small class="caseiraoCardRequestWide" id="caseiraoCardPhotoHelp">Envie uma foto recente, de frente e com boa iluminação. Só a administração do Caseirão poderá vê-la para conferir sua solicitação.</small>
+          <label>Tirar selfie<input type="file" accept="image/*" capture="user" data-card-photo-input aria-describedby="caseiraoCardPhotoHelp"></label>
+          <label>Escolher foto<input type="file" accept="image/*" data-card-photo-input aria-describedby="caseiraoCardPhotoHelp"></label>
+          <div class="caseiraoCardRequestWide caseiraoCardPhotoPreview" data-card-photo-preview hidden>
+            <img alt="Prévia da sua foto">
+            <button type="button" data-card-photo-remove>Remover foto</button>
+          </div>
+          <small class="caseiraoCardRequestWide" role="status" data-card-photo-status></small>
+        </fieldset>
         <small>O Caseirão usa esses dados para analisar a solicitação e entrar em contato sobre o cartão. <a href="./privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></small>
         <button type="submit" class="caseiraoCardAccess">Enviar solicitação</button>
       </form>
@@ -469,7 +480,82 @@
     if(formatted!==input.value)input.value=formatted;
   });
   const requestFeedback=requestDialog.querySelector('[role="status"]');
-  const requestSubmit=requestForm.querySelector('button');
+  const requestSubmit=requestForm.querySelector('[type="submit"]');
+  const photoInputs=[...requestForm.querySelectorAll('[data-card-photo-input]')];
+  const photoPreview=requestForm.querySelector('[data-card-photo-preview]');
+  const photoImage=photoPreview.querySelector('img');
+  const photoStatus=requestForm.querySelector('[data-card-photo-status]');
+  const maxPhotoFileSize=12*1024*1024;
+  const maxEncodedPhotoLength=Math.ceil(256*1024/3)*4;
+  const photoPrefix='data:image/jpeg;base64,';
+  let photo='';
+  let photoSelection=0;
+  let photoBusy=false;
+
+  function clearPhoto(){
+    photoSelection++;
+    photoBusy=false;
+    photo='';
+    photoImage.removeAttribute('src');
+    photoPreview.hidden=true;
+    photoStatus.textContent='';
+    photoInputs.forEach(input=>input.value='');
+  }
+
+  async function preparePhoto(file){
+    if(file.size>maxPhotoFileSize)throw new Error('Escolha uma foto de até 12 MB.');
+    const source=URL.createObjectURL(file);
+    try{
+      const image=new Image();
+      image.src=source;
+      await image.decode().catch(()=>{throw new Error('Não foi possível abrir essa foto. Tente outra imagem.');});
+      if(!image.naturalWidth||!image.naturalHeight||image.naturalWidth*image.naturalHeight>48_000_000){
+        throw new Error('Escolha uma foto com resolução menor.');
+      }
+      const scale=Math.min(1,640/Math.max(image.naturalWidth,image.naturalHeight));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+      const context=canvas.getContext('2d');
+      context.fillStyle='#fff';
+      context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+      const photoUrl=canvas.toDataURL('image/jpeg',0.72);
+      if(!photoUrl.startsWith(photoPrefix)||photoUrl.length-photoPrefix.length>maxEncodedPhotoLength){
+        throw new Error('Escolha uma foto com resolução menor.');
+      }
+      return photoUrl;
+    }finally{URL.revokeObjectURL(source);}
+  }
+
+  requestForm.addEventListener('reset',clearPhoto);
+  photoPreview.querySelector('[data-card-photo-remove]').onclick=()=>{
+    clearPhoto();
+    photoInputs[0].focus();
+  };
+  photoInputs.forEach(input=>input.onchange=async()=>{
+    const file=input.files[0];
+    if(!file)return;
+    const selection=++photoSelection;
+    photoBusy=true;
+    photoStatus.textContent='Preparando foto…';
+    try{
+      const preview=await preparePhoto(file);
+      if(selection!==photoSelection)return;
+      photo=preview.slice(photoPrefix.length);
+      photoImage.src=preview;
+      photoPreview.hidden=false;
+      photoStatus.textContent='Foto pronta para envio.';
+    }catch(error){
+      if(selection!==photoSelection)return;
+      photoStatus.textContent=error.message||'Não foi possível preparar essa foto.';
+    }finally{
+      if(selection===photoSelection){
+        photoBusy=false;
+        photoInputs.forEach(input=>input.value='');
+      }
+    }
+  });
   const requestRefresh=requestDialog.querySelector('[data-refresh]');
   const statusText={
     pending:'Solicitação recebida. Seu pedido está em análise.',
@@ -558,6 +644,10 @@
   requestForm.onsubmit=async event=>{
     event.preventDefault();
     if(requestBusy)return;
+    if(photoBusy){
+      photoStatus.textContent='Aguarde a prévia da foto antes de enviar.';
+      return;
+    }
     const fields=Object.fromEntries(new FormData(requestForm));
     const name=fields.name.trim(),phone=fields.phone.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');
     if(name.length<2||!/^\d{10,11}$/.test(phone)){
@@ -583,9 +673,13 @@
       writeLocal(receiptKey,receipt);
     }
     requestBusy=requestSubmit.disabled=true;
+    photoInputs.forEach(input=>input.disabled=true);
+    photoPreview.querySelector('button').disabled=true;
     requestFeedback.textContent='Enviando solicitação…';
+    const payload={name,phone,cpf,address,city,occupation,monthly_income,receipt};
+    if(photo)payload.photo=photo;
     try{
-      const {result,card}=await requestCard({action:'submit_request_v2',payload:{name,phone,cpf,address,city,occupation,monthly_income,receipt}});
+      const {result,card}=await requestCard({action:photo?'submit_request_v3':'submit_request_v2',payload});
       if(!result.ok)throw new Error(card.error||'Não foi possível enviar a solicitação. Tente novamente.');
       renderRequestStatus(card);
       if(!card.status){
@@ -597,10 +691,15 @@
         contact.rel='noopener noreferrer';
         contact.textContent=' Falar no WhatsApp';
         requestFeedback.append(contact);
-      }else requestForm.reset();
+      }
+      requestForm.reset();
     }catch(error){
       requestFeedback.textContent=error instanceof TypeError?'Não foi possível enviar a solicitação. Tente novamente.':error.message;
-    }finally{requestBusy=requestSubmit.disabled=false;}
+    }finally{
+      requestBusy=requestSubmit.disabled=false;
+      photoInputs.forEach(input=>input.disabled=false);
+      photoPreview.querySelector('button').disabled=false;
+    }
   };
 
   function describe(quote,breakdown,panel){
