@@ -457,8 +457,8 @@
           <label>Renda mensal (R$)<input name="income" inputmode="decimal" maxlength="15" placeholder="Ex.: 1.500,00" required></label>
         </fieldset>
         <fieldset class="caseiraoCardFields">
-          <legend>Foto do rosto (opcional)</legend>
-          <small class="caseiraoCardRequestWide" id="caseiraoCardPhotoHelp">Envie uma foto recente, de frente e com boa iluminação. Só a administração do Caseirão poderá vê-la para conferir sua solicitação.</small>
+          <legend>Foto do rosto (obrigatória)</legend>
+          <small class="caseiraoCardRequestWide" id="caseiraoCardPhotoHelp">Tire uma selfie ou escolha uma foto recente, de frente e com boa iluminação. Só a administração do Caseirão poderá vê-la para conferir sua solicitação.</small>
           <label>Tirar selfie<input type="file" accept="image/*" capture="user" data-card-photo-input aria-describedby="caseiraoCardPhotoHelp"></label>
           <label>Escolher foto<input type="file" accept="image/*" data-card-photo-input aria-describedby="caseiraoCardPhotoHelp"></label>
           <div class="caseiraoCardRequestWide caseiraoCardPhotoPreview" data-card-photo-preview hidden>
@@ -668,6 +668,11 @@
       requestFeedback.textContent='Confira o endereço, a cidade, a profissão e a renda mensal.';
       return;
     }
+    if(!photo){
+      photoStatus.textContent='Envie uma foto do seu rosto para continuar.';
+      photoInputs[0].focus();
+      return;
+    }
     if(!receipt){
       receipt=Array.from(crypto.getRandomValues(new Uint8Array(32)),part=>part.toString(16).padStart(2,'0')).join('');
       writeLocal(receiptKey,receipt);
@@ -676,10 +681,9 @@
     photoInputs.forEach(input=>input.disabled=true);
     photoPreview.querySelector('button').disabled=true;
     requestFeedback.textContent='Enviando solicitação…';
-    const payload={name,phone,cpf,address,city,occupation,monthly_income,receipt};
-    if(photo)payload.photo=photo;
+    const payload={name,phone,cpf,address,city,occupation,monthly_income,receipt,photo};
     try{
-      const {result,card}=await requestCard({action:photo?'submit_request_v3':'submit_request_v2',payload});
+      const {result,card}=await requestCard({action:'submit_request_v3',payload});
       if(!result.ok)throw new Error(card.error||'Não foi possível enviar a solicitação. Tente novamente.');
       renderRequestStatus(card);
       if(!card.status){
