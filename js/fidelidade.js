@@ -4,6 +4,7 @@
   let selected;
   let config;
   let call;
+  let openCheckoutCart;
   const claimRequests = new Map();
   const claimLabels = { pending:'Aguardando retirada', delivered:'Entregue', cancelled:'Cancelado' };
   const historyLabels = { resgate:'Resgate no pedido', estorno:'Estorno', ajuste:'Ajuste de saldo',
@@ -100,7 +101,15 @@
     dialog.addEventListener('close', () => {
       const openRewards = dialog.returnValue === 'redeem';
       dialog.remove();
-      if (openRewards) document.querySelector('#loyaltyBtn')?.click();
+      if (!openRewards) return;
+      status().then(cfg => {
+        const available = rewards(cfg).filter(reward => canRedeem(cfg, reward));
+        const reward = available.find(item => item.kind === 'menu' && item.name === receipt.reward?.name)
+          || available.find(item => item.kind === 'menu' && item.name === 'Batata P');
+        if (!reward) return document.querySelector('#loyaltyBtn')?.click();
+        selected = { goal:reward.goal, reward:reward.id, name:reward.name };
+        openCheckoutCart();
+      }).catch(() => document.querySelector('#loyaltyBtn')?.click());
     }, { once:true });
     document.body.append(dialog);
     try { dialog.showModal(); }
@@ -174,15 +183,23 @@
         new Option(reward.name + ' · ' + points(reward.goal), reward.id)));
       choice.dataset.options = options;
     }
+    const summary = box.querySelector('[data-selected-reward]');
+    const showSelection = () => {
+      summary.hidden = !selected;
+      summary.textContent = selected ? selected.name + ' · Brinde do Clube Pontos · R$ 0,00' : '';
+    };
     choice.value = selected?.reward || '';
+    showSelection();
     choice.closest('label').hidden = eligible.length === 0;
     choice.onchange = () => {
       const reward = eligible.find(item => item.id === choice.value);
       selected = reward ? { goal:reward.goal, reward:reward.id, name:reward.name } : null;
+      showSelection();
     };
   }
 
   window.caseiraoPoints = {
+    hasSelected() { return Boolean(selected); },
     async campaignActive() {
       return (await status()).active === true;
     },
@@ -203,6 +220,7 @@
             <p data-points-hint></p>
           </div>
         </div>
+        <p data-selected-reward hidden></p>
         <label hidden>Brinde do Clube Pontos<select></select></label>`;
       const footer = send.closest('.checkoutFooter');
       if (footer) footer.prepend(box);
@@ -225,7 +243,7 @@
       remove.type = 'button';
       remove.className = 'cartRemove';
       remove.textContent = 'Remover brinde';
-      remove.onclick = () => { selected = null; row.remove(); };
+      remove.onclick = () => { selected = null; openCheckoutCart(); };
       body.append(name,detail,remove);
       row.append(body);
       list.append(row);
@@ -236,6 +254,7 @@
     },
     clear() { selected = null; },
     bind(api, openCart) {
+      openCheckoutCart = openCart;
       call = api;
       const entry = document.querySelector('#loyaltyBtn');
       if (!entry) return;
@@ -251,6 +270,10 @@
           </header>
           <div class="pointsContent">
             <p class="pointsNotice" data-message role="status">Consultando seus pontos…</p>
+            <section class="pointsBalance" aria-labelledby="pointsPickupTitle" data-next-pickups hidden>
+              <h3 id="pointsPickupTitle">Seus brindes para retirar</h3>
+              <div data-pickup-cards></div>
+            </section>
             <section class="pointsBalance" aria-labelledby="pointsBalanceTitle" hidden>
               <h3 id="pointsBalanceTitle">Seu saldo</h3>
               <p class="pointsTotal"><strong data-balance></strong> <span data-unit></span></p>
@@ -275,7 +298,7 @@
               </details>
             </template>
             <details class="pointsHistory" data-physical-claims hidden>
-              <summary>Minhas retiradas e códigos</summary><p>Apresente o código no balcão das 18h às 23h20 na data marcada. Se perder a data, fale com a equipe para reagendar.</p>
+              <summary>Retiradas anteriores</summary>
               <ul></ul>
             </details>
             <details class="pointsHistory" data-movements hidden>
@@ -284,10 +307,10 @@
               <ul></ul>
             </details>
             <details class="pointsOptions">
-              <summary>Mais opções</summary>
+              <summary>Usar meus pontos em outro aparelho</summary>
               <div class="pointsCode">
-                <label>Seu código pessoal<input type="password" spellcheck="false" autocomplete="off" maxlength="64"></label>
-                <small>Para usar seu saldo em outro aparelho, copie o código e cole no outro aparelho.</small>
+                <label>Código para transferir a carteira<input type="password" spellcheck="false" autocomplete="off" maxlength="64"></label>
+                <small>Guarde esse código em particular. Para retirar um brinde, apresente somente o código de retirada.</small>
                 <div><button type="button" data-copy>Copiar código</button><button type="button" data-load>Usar código</button></div>
               </div>
             </details>
@@ -298,6 +321,31 @@
           </footer>`;
         const find = selector => dialog.querySelector(selector);
         let submittingClaim = false;
+        function showPickups(claims) {
+          const pending = claims.filter(claim => claim.status === 'pending');
+          const section = find('[data-next-pickups]');
+          section.hidden = !pending.length;
+          find('[data-pickup-cards]').replaceChildren(...pending.map(claim => {
+            const card = document.createElement('article');
+            const title = document.createElement('h4');
+            title.textContent = claim.gift_name;
+            const when = document.createElement('p');
+            when.textContent = claim.pickup_day
+              ? 'Retirada em ' + claim.pickup_day.split('-').reverse().join('/') + ', das 18h às 23h20.'
+              : 'Aguardando confirmação da data. Fale com a equipe antes de ir.';
+            const where = document.createElement('p');
+            where.textContent = 'Balcão do Caseirão Burger · Av. Monsenhor Mateus, 340, Flores.';
+            const instruction = document.createElement('p');
+            instruction.textContent = 'Mostre este código à equipe no balcão:';
+            const ticket = document.createElement('strong');
+            ticket.className = 'pointsGoal';
+            ticket.textContent = pickupCode(claim.id);
+            const help = document.createElement('p');
+            help.textContent = 'Se precisar mudar a data, fale com a equipe para reagendar.';
+            card.append(title, when, where, instruction, ticket, help);
+            return card;
+          }));
+        }
         function show(cfg) {
           if (!dialog.open) return;
           announce(cfg.active ? '' : 'Campanha pausada. Seu saldo está guardado.');
@@ -361,13 +409,16 @@
                   });
                   request.clear();
                   if (!dialog.open || current !== code()) return;
-                  const message = (claim.pickup_day ? 'Retirada em ' + claim.pickup_day.split('-').reverse().join('/') + '. ' : 'Solicitação registrada. ') + 'Código de retirada: ' + pickupCode(claim.id) + '.';
-                  announce(message);
+                  const confirmation = { ...claim, gift_name:reward.name, status:'pending' };
+                  showPickups([confirmation, ...(cfg.claims || []).filter(item => item.id !== claim.id)]);
+                  find('[data-next-pickups]').scrollIntoView({ block:'start' });
+                  announce('Brinde resgatado!');
                   try {
-                    show(await status());
-                    announce(message);
-                    find('[data-physical-claims]').open = true;
-                  } catch { /* Keep the confirmation visible if refreshing fails. */ }
+                    const refreshed = await status();
+                    if (current !== code() || !dialog.open) return;
+                    show(refreshed);
+                    announce('Brinde resgatado!');
+                  } catch { /* Keep the pickup details visible if refreshing fails. */ }
                 } catch (error) {
                   announce(error.message);
                 } finally {
@@ -385,10 +436,10 @@
           }));
           const physical = find('[data-physical-claims]');
           const claims = cfg.claims || [];
-          physical.hidden = !claims.length;
-          physical.open = claims.some(item => item.status === 'pending');
-          if (physical.open) find('[data-message]').after(physical);
-          physical.querySelector('ul').replaceChildren(...claims.map(claim => {
+          showPickups(claims);
+          const previous = claims.filter(item => item.status !== 'pending');
+          physical.hidden = !previous.length;
+          physical.querySelector('ul').replaceChildren(...previous.map(claim => {
             const row = document.createElement('li');
             row.textContent = claim.gift_name + ' · ' + claimLabels[claim.status] + ' · ' + pickupCode(claim.id);
             return row;
