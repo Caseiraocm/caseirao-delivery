@@ -275,7 +275,7 @@
               </details>
             </template>
             <details class="pointsHistory" data-physical-claims hidden>
-              <summary>Minhas retiradas e códigos</summary>
+              <summary>Minhas retiradas e códigos</summary><p>Apresente o código no balcão das 18h às 23h20 na data marcada. Se perder a data, fale com a equipe para reagendar.</p>
               <ul></ul>
             </details>
             <details class="pointsHistory" data-movements hidden>
@@ -387,6 +387,7 @@
           const claims = cfg.claims || [];
           physical.hidden = !claims.length;
           physical.open = claims.some(item => item.status === 'pending');
+          if (physical.open) find('[data-message]').after(physical);
           physical.querySelector('ul').replaceChildren(...claims.map(claim => {
             const row = document.createElement('li');
             row.textContent = claim.gift_name + ' · ' + claimLabels[claim.status] + ' · ' + pickupCode(claim.id);
@@ -447,6 +448,12 @@
         dialog.showModal();
         refresh();
       };
+      const openClub = () => {
+        if (location.hash !== '#clube-pontos' || document.querySelector('dialog.caseiraoPoints[open]')) return;
+        entry.click();
+      };
+      window.addEventListener('hashchange',openClub);
+      if (location.hash === '#clube-pontos') setTimeout(openClub,0);
     },
   };
 })();
