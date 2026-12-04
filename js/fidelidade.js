@@ -275,7 +275,7 @@
               </details>
             </template>
             <details class="pointsHistory" data-physical-claims hidden>
-              <summary>Meus brindes solicitados</summary>
+              <summary>Minhas retiradas e códigos</summary>
               <ul></ul>
             </details>
             <details class="pointsHistory" data-movements hidden>
@@ -348,7 +348,7 @@
             section.open = eligible;
             redeem.onclick = async () => {
               if (reward.kind === 'physical') {
-                if (submittingClaim || !confirm('Usar ' + points(reward.goal) + ' para solicitar ' + reward.name + '?')) return;
+                if (submittingClaim || !confirm('Usar ' + points(reward.goal) + ' para solicitar ' + reward.name + '? A retirada será agendada para o primeiro dia livre. É um brinde por dia, exceto às terças.')) return;
                 const current = code();
                 if (!current) return;
                 const request = requestKey(current,reward.id);
@@ -361,7 +361,7 @@
                   });
                   request.clear();
                   if (!dialog.open || current !== code()) return;
-                  const message = 'Solicitação registrada. Código de retirada: ' + pickupCode(claim.id) + '.';
+                  const message = (claim.pickup_day ? 'Retirada em ' + claim.pickup_day.split('-').reverse().join('/') + '. ' : 'Solicitação registrada. ') + 'Código de retirada: ' + pickupCode(claim.id) + '.';
                   announce(message);
                   try {
                     show(await status());
@@ -386,6 +386,7 @@
           const physical = find('[data-physical-claims]');
           const claims = cfg.claims || [];
           physical.hidden = !claims.length;
+          physical.open = claims.some(item => item.status === 'pending');
           physical.querySelector('ul').replaceChildren(...claims.map(claim => {
             const row = document.createElement('li');
             row.textContent = claim.gift_name + ' · ' + claimLabels[claim.status] + ' · ' + pickupCode(claim.id);
@@ -449,5 +450,6 @@
     },
   };
 })();
+
 
 
