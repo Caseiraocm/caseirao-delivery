@@ -596,3 +596,70 @@ body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(.active, .select
   background: #18223d !important;
   color: #fff !important;
 }
+
+/* A primeira tela do celular prioriza os controles e a entrada do catálogo. */
+@media (max-width: 699px) {
+  body.cardapioBalcao.caseiraoPetroleo main > .menuHomeFilters {
+    margin-block: 6px !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick {
+    margin-block: 6px 12px !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > #bestSection {
+    margin-block: 8px !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection .bestHead {
+    margin-bottom: 6px !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestCard:not(.bestPointsCard) {
+    grid-template-columns: minmax(80px, 31%) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: center;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPic {
+    height: clamp(86px, 23vw, 115px) !important;
+    margin: 6px;
+    width: calc(100% - 12px);
+    border-radius: 10px;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestBody {
+    gap: 4px 6px;
+    padding: 8px 8px 9px 3px;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestMeta:not(:empty) {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: .75rem;
+    line-height: 1.2;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPrice {
+    font-size: clamp(.75rem, 3.5vw, 1rem);
+    white-space: nowrap;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestAdd {
+    min-height: 44px;
+    padding-inline: 4px !important;
+    font-size: clamp(.68rem, 3.2vw, .9rem) !important;
+    line-height: 1.1;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #bestSection #bestDots {
+    margin-block: 5px !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #automaticStoreNotice {
+    margin-block: 6px !important;
+    padding-block: 7px !important;
+  }
+}
