@@ -758,9 +758,9 @@ body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashb
   align-items: center !important;
   justify-content: center !important;
   padding-inline: 8px !important;
-  border-color: var(--menu-borda) !important;
-  background: var(--menu-panel) !important;
-  color: var(--menu-texto) !important;
+  border-color: var(--shortcut-border, var(--menu-borda)) !important;
+  background: var(--shortcut-bg) !important;
+  color: var(--shortcut-ink) !important;
 }
 
 body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) > span:last-child {
@@ -772,7 +772,20 @@ body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashb
 }
 
 body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) .quickIcon {
-  color: var(--menu-terracota-escuro) !important;
+  color: var(--shortcut-icon) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick #repeatBtn {
+  --shortcut-bg: #e7f4ee;
+  --shortcut-ink: #18513d;
+  --shortcut-icon: #18513d;
+  --shortcut-border: #b7d8c8;
+}
+
+@media (hover: hover) {
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick #repeatBtn:hover {
+    --shortcut-bg: #d6ede2;
+  }
 }
 
 /* Cada janela usa a cor do seu atalho e os mesmos tons de leitura do cardápio. */
@@ -1030,7 +1043,6 @@ body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteDue {
   }
 
   body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome, #repeatBtn, #cashbackBtn) {
-    display: flex !important;
     grid-column: auto;
     flex-direction: row !important;
     align-items: center !important;
@@ -1038,6 +1050,10 @@ body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteDue {
     min-height: 56px !important;
     gap: 8px !important;
     text-align: center !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome) {
+    display: flex !important;
   }
 
   body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome)::after {
