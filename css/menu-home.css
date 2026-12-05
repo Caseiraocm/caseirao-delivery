@@ -1072,3 +1072,68 @@ body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteDue {
     grid-area: social;
   }
 }
+
+/* Destaques compactos com foto acima dos dados e toque confortável. */
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack {
+  gap: 10px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestCard {
+  --highlight-width: clamp(160px, 47vw, 212px);
+  flex: 0 0 var(--highlight-width);
+  width: var(--highlight-width);
+  max-width: 100%;
+  min-block-size: var(--highlight-width);
+  border-radius: 14px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestCard:not(.bestPointsCard) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto 1fr !important;
+  align-items: stretch;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPic {
+  height: auto !important;
+  width: calc(100% - 12px);
+  aspect-ratio: 2 / 1;
+  margin: 6px 6px 0;
+  border-radius: 9px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestBody {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 6px;
+  padding: 6px 7px 8px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestName {
+  font-size: .94rem !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestMeta:not(:empty) {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-block: 0;
+  font-size: .75rem;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPrice {
+  font-size: .85rem !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestAdd {
+  margin: 0 !important;
+  padding-inline: 6px !important;
+  font-size: .73rem !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .cashTag {
+  grid-column: 1 / -1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestPointsCard {
+  min-height: var(--highlight-width) !important;
+}
