@@ -663,3 +663,107 @@ body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(.active, .select
     padding-block: 7px !important;
   }
 }
+
+/* Paleta compartilhada pela vitrine e pelas telas de pedido do cliente. */
+body.cardapioBalcao.caseiraoPetroleo {
+  --menu-petroleo: #fff;
+  --menu-fundo: #fff;
+  --menu-panel: #fff;
+  --menu-raised: #eef2ff;
+  --menu-borda: #d9e0ed;
+  --menu-texto: #171d2c;
+  --menu-muted: #46536b;
+  --menu-ambar: #254bd6;
+  --menu-gold-ink: #fff;
+  --menu-terracota-escuro: #233d9e;
+  --field-border: #74819a;
+  --delivery-warning-bg: #fff5e8;
+  --delivery-warning-text: #713811;
+  --delivery-warning-border: #b8834e;
+  accent-color: var(--menu-ambar);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(#trackBtn, .catalogQuickAdd) {
+  border-color: #a2b1d6 !important;
+  color: var(--menu-terracota-escuro) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #menuSupport {
+  background: var(--menu-ambar) !important;
+  border-color: var(--menu-ambar) !important;
+  color: #fff !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .top #storeStatus.open {
+  background: #eaf0ff !important;
+  color: var(--menu-terracota-escuro) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .top #storeStatus.closed,
+body.cardapioBalcao.caseiraoPetroleo .automaticStoreNotice:not(.hidden),
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(.notice, .operationHint, .caseiraoPixCheckoutNotice, .caseiraoPixAttention, .pixStatusCard.waiting) {
+  background: var(--delivery-warning-bg) !important;
+  color: var(--delivery-warning-text) !important;
+  border-color: var(--delivery-warning-border) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats .chip.on {
+  border-color: #18223d !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(.field, .field label, .trackForm label, .trackMetrics, .trackTimeline, #detailQtyText, #productQtyValue) {
+  color: var(--menu-texto) !important;
+  opacity: 1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(#itemNote, #notes, #payment, #address, #street, #hood, #number, #complement, #reference, #tcode, #tphone) {
+  color: var(--menu-texto) !important;
+  -webkit-text-fill-color: var(--menu-texto) !important;
+  opacity: 1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(.cartItemNote, .trackLead, .trackStep small, .productQtyTop > span, .paymentChoices button small) {
+  color: var(--menu-muted) !important;
+  opacity: 1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(.productQtyControl, .cartQty) button {
+  color: var(--menu-terracota-escuro) !important;
+  background: var(--menu-raised) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(.primary, #send, .seg button, .paymentChoices button) {
+  border-radius: 12px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet :is(button, #send):disabled {
+  color: #46536b !important;
+  -webkit-text-fill-color: #46536b !important;
+  background: #e8edf7 !important;
+  border-color: #a6b2ca !important;
+  opacity: 1 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) {
+  display: grid !important;
+  grid-template-columns: 20px minmax(0, 1fr) 20px;
+  align-content: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-inline: 8px !important;
+  border-color: var(--menu-borda) !important;
+  background: var(--menu-panel) !important;
+  color: var(--menu-texto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) > span:last-child {
+  justify-self: center;
+  max-width: 100%;
+  text-align: center !important;
+  font-size: clamp(.75rem, 3.4vw, .875rem) !important;
+  line-height: 1.15;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) .quickIcon {
+  color: var(--menu-terracota-escuro) !important;
+}
