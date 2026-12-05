@@ -569,3 +569,45 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
   }
 }
+
+.chatMediaTools {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-block: .35rem;
+}
+.chatMediaTools[hidden], .chatMediaTools [hidden] { display: none; }
+.chatMediaTools span { overflow-wrap: anywhere; }
+.chatMediaTools button, .supportBubble .chatMediaOpen {
+  width: auto;
+  min-height: 40px;
+  padding: .4rem .65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .6rem;
+  color: #182230;
+  background: #f8fafc;
+}
+.chatMediaPreview, .chatMediaTools audio { display: block; max-width: 100%; }
+.chatMediaPreview { margin-top: .35rem; border-radius: .5rem; }
+
+#customerSupportDialog .chatIdentification {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .6rem;
+  padding: 1rem;
+}
+#customerSupportDialog .chatIdentification[hidden] { display: none; }
+#customerSupportDialog .chatIdentification input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: .65rem;
+  padding-inline: .75rem;
+  font: inherit;
+}
+
+#customerSupportIdentification:not([hidden]) { display: grid; }
+#customerSupportComposer { flex-wrap: wrap; }
+#customerSupportComposer .chatMediaTools { flex-basis: 100%; }
+#customerSupportComposer .chatMediaTools span { margin: 0; min-height: 0; }
