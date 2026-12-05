@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'caseirao-delivery-20261205-premium-v2';
+const CACHE = 'caseirao-delivery-20261205-premium-v3';
 const APP_SHELL = ['./css/menu-home.css','./js/change-credit.js','./js/roleta.js','./css/roleta.css','./js/feedback-thread.js','./css/feedback-thread.css','./js/feedback.js','./css/feedback.css','./assets/caseirao-cardapio-story.png','./js/fidelidade.js','./css/fidelidade.css','./css/fidelidade-aviso.css','./css/cardapio-petroleo.css','./assets/caseirao-logo-petroleo.webp','./js/order-assistant-ai.js','./js/order-assistant.js','./js/chat-media.js','./js/customer-support.js','./css/customer-support.css','./css/balcao-carrossel.css','./css/balcao-cardapio.css','./js/balcao-carrossel.js','./js/combo-refrigerantes.js','./css/combo-refrigerantes.css','./','./index.html','./manifest.webmanifest','./icon.svg','./css/app.css','./js/app.js','./js/caseirao-card.js','./css/caseirao-card.css','./privacidade.html'];
 
 function normalizedCacheKey(request) {

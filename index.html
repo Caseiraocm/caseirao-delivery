@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-abertas">
 <link rel="stylesheet" href="./css/feedback-thread.css?v=20261128-avaliacoes-abertas">
 <link rel="stylesheet" href="./css/cardapio-petroleo.css?v=20261204-brinde-pedido">
-<link rel="stylesheet" href="./css/menu-home.css?v=20261205-premium-v2">
+<link rel="stylesheet" href="./css/menu-home.css?v=20261205-premium-v3">
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -40,12 +40,15 @@
 <div class="searchShell"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span><input id="search" class="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></div>
 <nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
 </div>
+<section class="quick"><button id="promoBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8l8 8-7 7-8-8Z"/><circle cx="8.5" cy="8.5" r=".8"/></svg></span><span>Promoções</span></button><button id="loyaltyBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z"/></svg></span><span>Clube Pontos</span></button><div class="quickBenefits"><button type="button" id="caseiraoCardHome" aria-label="Meu Cartão Caseirão"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Meu Cartão</span></button><button id="repeatBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7m-2-7V5m0 5h5"/></svg></span><span>Pedir de novo</span></button><button id="cashbackBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h14m-3-3 3 3-3 3M20 17H6m3-3-3 3 3 3"/></svg></span><span>Cashback</span></button></div><button id="installBtn" class="hidden">⬇ Instalar</button></section>
 <section id="bestSection" class="best hidden" aria-label="Destaques do cardápio"><div class="bestHead"><div><b id="bestTitle">Destaques</b></div><a class="bestCatalogLink" href="#catalogo">Ver todos <span aria-hidden="true">→</span></a></div><div id="bestTrack" class="bestTrack" tabindex="0" role="group" aria-label="Itens em destaque"></div><div id="bestDots" class="bestDots" aria-hidden="true"></div></section>
 <div hidden inert style="display:none!important">
 <section id="banner" class="balcao-hero" aria-label="Destaques do Caseirão" hidden></section>
 </div>
-<section class="quick"><button id="promoBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8l8 8-7 7-8-8Z"/><circle cx="8.5" cy="8.5" r=".8"/></svg></span><span>Promoções</span></button><button id="loyaltyBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z"/></svg></span><span>Clube Pontos</span></button><div class="quickBenefits"><button type="button" id="caseiraoCardHome" aria-label="Meu Cartão Caseirão"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Meu Cartão</span></button><button id="repeatBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7m-2-7V5m0 5h5"/></svg></span><span>Pedir de novo</span></button><button id="cashbackBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h14m-3-3 3 3-3 3M20 17H6m3-3-3 3 3 3"/></svg></span><span>Cashback</span></button></div><button id="installBtn" class="hidden">⬇ Instalar</button></section>
+
 <div class="balcaoCatalog" id="catalogo">
+<div class="menuHeading" id="menuHeading"><h2>Cardápio</h2></div>
+<section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
 <div class="menuSocialArea">
 <nav class="menuSocial" aria-label="Instagram, avaliações e compartilhamento">
   <a href="https://www.instagram.com/ocaseiraocm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Caseirão Burger">
@@ -67,8 +70,7 @@
   <span class="publicReviewsArrow" aria-hidden="true">›</span>
 </button>
 </div>
-<div class="menuHeading" id="menuHeading"><h2>Cardápio</h2></div>
-<section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
+
 </div>
 <footer class="siteFooter"><a href="./privacidade.html">Privacidade</a></footer></main>
 <dialog class="feedbackDialog publicReviewsDialog" id="publicReviews" aria-labelledby="menuFeedbackTitle">
