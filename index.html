@@ -8,7 +8,8 @@
 <script defer src="./js/balcao-carrossel.js?v=balcao-v1"></script>
 <script defer src="./js/order-assistant-ai.js?v=20261122-chat-ia-v1"></script>
 <script defer src="./js/order-assistant.js?v=20261122-chat-fechamento-v3"></script>
-<script defer src="./js/customer-support.js?v=20261124-chat-v2"></script>
+<script defer src="./js/chat-media.js?v=20261205"></script>
+<script defer src="./js/customer-support.js?v=20261205"></script>
 <script defer src="./js/fidelidade.js?v=20261204-brinde-pedido"></script>
 <script defer src="./js/feedback-thread.js?v=20261128-avaliacoes-abertas"></script>
 <script defer src="./js/feedback.js?v=20261128-avaliacoes-abertas"></script>
@@ -19,7 +20,7 @@
 <link rel="stylesheet" href="./css/app.css?v=20261117-estoque-v1"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261120-combo-refrigerantes-v1">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=balcao-v1">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=balcao-mobile-v3">
-<link rel="stylesheet" href="./css/customer-support.css?v=20261124-chat-v2">
+<link rel="stylesheet" href="./css/customer-support.css?v=20261205">
 <link rel="stylesheet" href="./css/fidelidade.css?v=20261124-brindes-v1">
 <link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261126-v2">
 <link rel="stylesheet" href="./css/feedback.css?v=20261128-avaliacoes-abertas">
@@ -184,10 +185,15 @@
       <svg class="supportModeArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </button>
   </div>
+  <form id="customerSupportIdentification" class="chatIdentification" hidden>
+    <label for="customerSupportName">Seu nome</label>
+    <input id="customerSupportName" name="customer_name" autocomplete="name" required minlength="2" maxlength="80">
+    <button type="submit">Iniciar chat</button>
+  </form>
   <div class="customerSupportMessages" role="log" aria-label="Mensagens da conversa"></div>
   <div class="customerSupportMessages" id="orderAssistantLog" role="log" aria-label="Conversa com o assistente" hidden></div>
   <div id="orderAssistantChoices" aria-label="Opções do assistente" hidden></div>
-  <form>
+  <form id="customerSupportComposer">
     <textarea name="message" rows="2" maxlength="600" required aria-label="Escreva sua mensagem" placeholder="Escreva sua mensagem"></textarea>
     <button type="submit" aria-label="Enviar mensagem">
       <span>Enviar</span>
