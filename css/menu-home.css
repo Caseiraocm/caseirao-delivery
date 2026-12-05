@@ -1,0 +1,249 @@
+/* Atalhos da página inicial do cardápio */
+.cardapioBalcao.caseiraoPetroleo main > section.quick {
+  --shortcut-border: transparent;
+  --shortcut-ink: #fff;
+  --shortcut-icon: #ffd185;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick > .quickBenefits {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick :is(#repeatBtn, #promoBtn, #loyaltyBtn, #cashbackBtn, #caseiraoCardHome) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 9px 6px;
+  border: 1px solid var(--shortcut-border);
+  border-radius: 12px;
+  background: #29211d;
+  color: var(--shortcut-ink);
+  box-shadow: none;
+  font: inherit;
+  font-size: clamp(.75rem, 3.1vw, .875rem);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick > :is(#repeatBtn, #promoBtn, #loyaltyBtn) {
+  flex-direction: column;
+  min-height: 72px;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick :is(#cashbackBtn, #caseiraoCardHome) {
+  flex-direction: row;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick .quickIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--shortcut-icon);
+  background: transparent;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick .quickIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick .quickBenefits > #caseiraoCardHome {
+  --shortcut-icon: #ffd185;
+  border-color: #281d17;
+  background: #281d17;
+  color: #fff;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick :is(#repeatBtn, #promoBtn, #loyaltyBtn, #cashbackBtn, #caseiraoCardHome):focus-visible {
+  outline: 2px solid #85452f;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .cardapioBalcao.caseiraoPetroleo .quick :is(#repeatBtn, #promoBtn, #loyaltyBtn, #cashbackBtn):hover {
+    border-color: #aa8270;
+    filter: brightness(1.15);
+  }
+
+  .cardapioBalcao.caseiraoPetroleo .quick .quickBenefits > #caseiraoCardHome:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick > #promoBtn {
+  background: #b32d17;
+  --shortcut-icon: #fff0d9;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick > #loyaltyBtn {
+  background: #ffb747;
+  --shortcut-ink: #2b180d;
+  --shortcut-icon: #5e2915;
+}
+
+.cardapioBalcao.caseiraoPetroleo .quick .quickBenefits > #cashbackBtn {
+  background: #ffe5bd;
+  --shortcut-ink: #462516;
+  --shortcut-icon: #a2361d;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestSection .bestHead {
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTitle {
+  color: #281d17;
+  font-size: clamp(1.2rem, 4.8vw, 2rem);
+  letter-spacing: -.035em;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestSection .bestCatalogLink {
+  color: #a52c16;
+  white-space: nowrap;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack > .bestCard {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  border-radius: 20px;
+  scroll-snap-align: start;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack > .bestCard:not(.bestPointsCard) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  border: 1px solid #eaded4;
+  background: #fff;
+  overflow: hidden;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestPic {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f4e7da;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestPic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestBody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  height: auto;
+  padding: 16px;
+  min-width: 0;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestName {
+  color: #281d17;
+  font-size: clamp(1.25rem, 5.6vw, 2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestMeta {
+  color: #584b43;
+  line-height: 1.4;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestMeta:empty {
+  display: none;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestPrice {
+  margin-top: auto;
+  color: #a52c16;
+  font-size: 1.25rem;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestAdd {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: #b32d17;
+  color: #fff;
+  font-weight: 750;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack > .bestPointsCard {
+  background: #38231a;
+  color: #fff1da;
+  border-color: #38231a;
+}
+
+.cardapioBalcao.caseiraoPetroleo #bestTrack .bestPointsButton {
+  background: #ffb747;
+  color: #2b180d;
+}
+
+@media (min-width: 700px) {
+  .cardapioBalcao.caseiraoPetroleo #bestTrack > .bestCard {
+    flex-basis: min(84%, 880px);
+  }
+
+  .cardapioBalcao.caseiraoPetroleo #bestTrack > .bestCard:not(.bestPointsCard) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto;
+    min-height: 280px;
+  }
+
+  .cardapioBalcao.caseiraoPetroleo #bestTrack .bestPic {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .cardapioBalcao.caseiraoPetroleo #bestTrack .bestBody {
+    padding: 24px;
+  }
+}
+
+/* Mantém a marca ilustrada do cardápio no cabeçalho, inclusive no celular. */
+.cardapioBalcao.caseiraoPetroleo header.top .brandLockup > img.caseiraoPetroleoLogo {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(44px, 12vw, 68px);
+  height: auto;
+  aspect-ratio: 221 / 145;
+  object-fit: contain;
+}
