@@ -458,3 +458,141 @@ body.cardapioBalcao.caseiraoPetroleo {
     height: calc(100% - 14px);
   }
 }
+
+/* O tema legado usa !important nestes controles. A vitrine tem prioridade. */
+body.cardapioBalcao.caseiraoPetroleo main > .menuHomeFilters {
+  margin-bottom: 8px !important;
+  padding-bottom: 0 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > #bestSection {
+  margin-block: 10px 12px !important;
+  padding-block: 0 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack {
+  align-items: start !important;
+  min-height: 0 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestCard {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPic {
+  height: clamp(105px, 28vw, 146px) !important;
+  min-height: 0 !important;
+  aspect-ratio: auto;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestBody {
+  min-height: 0 !important;
+  gap: 5px 10px;
+  padding: 8px 12px 12px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestName {
+  font-size: clamp(1rem, 4.4vw, 1.35rem);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestMeta {
+  font-size: .875rem;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestPointsCard {
+  display: flex !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  padding: 14px 16px !important;
+  border: 1px solid #e6d8ff !important;
+  background: #f4efff !important;
+  color: #4d2a83 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestPointsCard :is(h2, h3, h4, p) {
+  margin-block: 0 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestPointsCard :is(h2, h3, h4) {
+  font-size: clamp(1.05rem, 4.8vw, 1.4rem) !important;
+  line-height: 1.18 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestPointsCard .bestPointsButton {
+  width: fit-content !important;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 12px !important;
+  background: #6237a1 !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  margin: 0 !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick {
+  gap: 7px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick > .quickBenefits {
+  display: contents !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, .quickBenefits > #caseiraoCardHome, #repeatBtn, #cashbackBtn) {
+  position: relative;
+  display: flex;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: var(--shortcut-bg) !important;
+  color: var(--shortcut-ink) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, .quickBenefits > #caseiraoCardHome) {
+  flex-direction: column !important;
+  min-height: 80px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, .quickBenefits > #caseiraoCardHome)::after {
+  position: absolute;
+  inset: 12px 8px auto auto;
+  content: "→" / "";
+  color: var(--shortcut-ink);
+  pointer-events: none;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, .quickBenefits > #caseiraoCardHome) .quickIcon {
+  border-radius: 9px !important;
+  background: var(--shortcut-chip) !important;
+  color: var(--shortcut-icon) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick .quickIcon svg {
+  stroke: currentColor !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 44px !important;
+  border-color: #e0e5ee !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(button, a) {
+  background: #fff !important;
+  color: #2d3955 !important;
+  border-radius: 11px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(.active, .selected, .on, [aria-pressed="true"], [aria-selected="true"], [aria-current="true"]) {
+  background: #18223d !important;
+  color: #fff !important;
+}
