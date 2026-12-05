@@ -999,3 +999,60 @@ body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote :is(.caseiraoQuoteDue, .
 body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteDue {
   border-color: var(--menu-borda);
 }
+
+/* Em telas largas, busca, categorias, atalhos e catálogo ocupam a largura útil. */
+@media (width > 700px) {
+  body.cardapioBalcao.caseiraoPetroleo main > .balcaoCatalog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 10px;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > .menuHomeFilters {
+    grid-template-areas: "search" "cats";
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    padding: 2px 2px 5px !important;
+    border: 0 !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats .chip {
+    white-space: nowrap;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome, #repeatBtn, #cashbackBtn) {
+    display: flex !important;
+    grid-column: auto;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 56px !important;
+    gap: 8px !important;
+    text-align: center !important;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome)::after {
+    content: none;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > section.quick > #installBtn {
+    grid-column: 1 / -1;
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo main > #catalogo {
+    grid-template-areas: "heading" "products" "social";
+  }
+
+  body.cardapioBalcao.caseiraoPetroleo #catalogo > .menuSocialArea {
+    grid-area: social;
+  }
+}
