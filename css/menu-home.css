@@ -395,25 +395,25 @@ body.cardapioBalcao.caseiraoPetroleo {
 }
 
 .cardapioBalcao.caseiraoPetroleo main > section.quick > #promoBtn {
-  --shortcut-bg: #fff5e8;
-  --shortcut-ink: #81350c;
-  --shortcut-icon: #81350c;
+  --shortcut-bg: var(--menu-promo-surface);
+  --shortcut-ink: var(--menu-promo-accent);
+  --shortcut-icon: var(--menu-promo-accent);
   --shortcut-chip: #ffe1b6;
   order: 1;
 }
 
 .cardapioBalcao.caseiraoPetroleo main > section.quick > #loyaltyBtn {
-  --shortcut-bg: #f4efff;
-  --shortcut-ink: #593295;
-  --shortcut-icon: #593295;
+  --shortcut-bg: var(--menu-points-surface);
+  --shortcut-ink: var(--menu-points-accent);
+  --shortcut-icon: var(--menu-points-accent);
   --shortcut-chip: #e6d8ff;
   order: 2;
 }
 
 .cardapioBalcao.caseiraoPetroleo main > section.quick .quickBenefits > #caseiraoCardHome {
-  --shortcut-bg: #eaf0ff;
-  --shortcut-ink: #2543a3;
-  --shortcut-icon: #2543a3;
+  --shortcut-bg: var(--menu-card-surface);
+  --shortcut-ink: var(--menu-card-accent);
+  --shortcut-icon: var(--menu-card-accent);
   --shortcut-chip: #d6e2ff;
   order: 3;
   border-color: transparent;
@@ -680,6 +680,13 @@ body.cardapioBalcao.caseiraoPetroleo {
   --delivery-warning-bg: #fff5e8;
   --delivery-warning-text: #713811;
   --delivery-warning-border: #b8834e;
+  --menu-promo-surface: #fff5e8;
+  --menu-promo-accent: #81350c;
+  --menu-points-surface: #f4efff;
+  --menu-points-accent: #593295;
+  --menu-card-surface: #eaf0ff;
+  --menu-card-accent: #2543a3;
+  --menu-overlay: rgb(23 29 44 / 62%);
   accent-color: var(--menu-ambar);
 }
 
@@ -766,4 +773,229 @@ body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashb
 
 body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) .quickIcon {
   color: var(--menu-terracota-escuro) !important;
+}
+
+/* Cada janela usa a cor do seu atalho e os mesmos tons de leitura do cardápio. */
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet:has(.promoHead) {
+  --menu-raised: var(--menu-promo-surface);
+  --menu-ambar: var(--menu-promo-accent);
+  --menu-terracota-escuro: var(--menu-promo-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #modal .sheet:has(.promoHead) .promoHead {
+  background: var(--menu-promo-surface) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(.caseiraoCardDialog, .caseiraoPoints, .caseiraoPointsReceipt, .feedbackDialog, #customerSupportDialog) {
+  color-scheme: light;
+  background: var(--menu-panel);
+  color: var(--menu-texto);
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(.caseiraoCardDialog, .caseiraoPoints, .caseiraoPointsReceipt, .feedbackDialog, #customerSupportDialog)::backdrop {
+  background: var(--menu-overlay);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog {
+  --card-action: var(--menu-card-accent);
+  --card-ink: var(--menu-texto);
+  --card-petrol: var(--menu-card-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog :is(.caseiraoCardHeader, .caseiraoCardPilotNotice, fieldset, .caseiraoCardBalance > div, .caseiraoCardAccount p, .caseiraoCardRequestDialog .caseiraoCardFeedback) {
+  background: var(--menu-card-surface);
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog :is(.caseiraoCardBrand, figcaption, #caseiraoCardAccessHint, .caseiraoCardFeedback, .caseiraoCardPilotNotice p, .caseiraoCardBalance dt) {
+  color: var(--menu-muted);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog :is(legend, .caseiraoCardBalance dd) {
+  color: var(--menu-card-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog .caseiraoCardAccess:hover {
+  background: var(--menu-terracota-escuro);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog :is(.caseiraoCardContact, .caseiraoCardSignout) {
+  background: var(--menu-card-surface);
+  border-color: var(--field-border);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardDialog :is(.caseiraoCardContact, .caseiraoCardSignout, .caseiraoCardClose):hover {
+  background: var(--menu-raised);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(.caseiraoCardDialog, .caseiraoPoints, .feedbackDialog, #customerSupportDialog) :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--menu-ambar);
+  outline-offset: 2px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardInvitation {
+  color: var(--menu-texto);
+  background: var(--menu-card-surface);
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardInvitation p {
+  color: var(--menu-muted);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardInvitationActions button {
+  color: var(--menu-gold-ink);
+  background: var(--menu-card-accent);
+  border-color: var(--menu-card-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoCardInvitationActions [data-dismiss] {
+  color: var(--menu-card-accent);
+  background: var(--menu-panel);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints {
+  --points-bg: var(--menu-panel);
+  --points-card: var(--menu-points-surface);
+  --points-text: var(--menu-texto);
+  --points-muted: var(--menu-muted);
+  --points-gold: var(--menu-points-accent);
+  --points-edge: var(--field-border);
+  --menu-ambar: var(--menu-points-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints :is(.pointsHeader, .pointsFooter, .pointsHistory) {
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints :is(.pointsHeader, .pointsBalance, .pointsNotice, button) {
+  background: var(--points-card);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints .pointsHeader img {
+  mix-blend-mode: normal;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints button {
+  color: var(--points-gold);
+  border-color: var(--points-edge);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints .pointsInvite {
+  color: var(--menu-gold-ink);
+  background: var(--points-gold);
+  border-color: var(--points-gold);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints progress {
+  background: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints progress::-webkit-progress-bar {
+  background: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints progress::-webkit-progress-value {
+  background: var(--points-gold);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPoints progress::-moz-progress-bar {
+  background: var(--points-gold);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog:has(#orderAssistantLog:not([hidden])) {
+  color-scheme: light;
+  --chat-bg: var(--menu-panel);
+  --chat-panel: var(--menu-raised);
+  --chat-text: var(--menu-texto);
+  --chat-muted: var(--menu-muted);
+  --chat-accent: var(--menu-ambar);
+  --chat-line: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog :is(header, .supportModeIcon, .supportBubble, .assistantTyping, .assistantChoice) {
+  background: var(--menu-raised);
+  color: var(--menu-texto);
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog :is(.supportModeAssistant, .supportBubble.outgoing, .assistantChoice:hover, #orderAssistantLog .supportBubble.outgoing, #orderAssistantChoices[data-layout=review] .assistantChoice:first-child, form button) {
+  background: var(--menu-ambar);
+  color: var(--menu-gold-ink);
+  border-color: var(--menu-ambar);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog :is(.supportModeAssistant small, .supportModeAssistant .supportModeArrow, .supportBubble.outgoing strong) {
+  color: var(--menu-gold-ink);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog :is(.supportMode:not(.supportModeAssistant), .supportMode:not(.supportModeAssistant) small, .supportEmpty, .supportBubble:not(.outgoing) strong, [role="status"]) {
+  color: var(--menu-muted);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(.caseiraoCardDialog, .caseiraoPoints, .feedbackDialog, #customerSupportDialog) button:disabled {
+  background: var(--menu-raised);
+  color: var(--menu-muted);
+  border-color: var(--field-border);
+  opacity: 1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPointsReceipt :is(.pointsReceiptStar, .pointsReceiptBalance) {
+  background: var(--menu-points-surface);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPointsReceipt :is(.pointsReceiptStar, .pointsReceiptClub, [data-receipt-earned]) {
+  color: var(--menu-points-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .caseiraoPointsReceipt p {
+  color: var(--menu-muted);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(.caseiraoPointsReceipt form, .trackCard .pointsTrackingNote) button {
+  background: var(--menu-points-accent);
+  color: var(--menu-gold-ink);
+}
+
+body.cardapioBalcao.caseiraoPetroleo .pointsReceiptBalance progress {
+  accent-color: var(--menu-points-accent);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog:has(#orderAssistantLog:not([hidden]))::backdrop {
+  background: var(--menu-overlay);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog :is(.supportQueue, .customerQueue, .supportMenuMark) {
+  background: var(--menu-raised);
+  border-color: var(--menu-borda);
+  color: var(--menu-terracota-escuro);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #customerSupportDialog #orderAssistantChoices .assistantChoice:disabled {
+  background: var(--menu-raised);
+  color: var(--menu-muted);
+  border-color: var(--field-border);
+  opacity: 1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote {
+  --quote-ink: var(--menu-texto);
+  --quote-muted: var(--menu-muted);
+  --quote-amber: var(--menu-card-accent);
+  background: var(--menu-card-surface);
+  border-color: var(--menu-borda);
+  box-shadow: none;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteHeader {
+  border-color: var(--menu-borda);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote :is(.caseiraoQuoteDue, .caseiraoQuoteRates, .caseiraoQuoteAmounts > div) {
+  background: var(--menu-panel);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #caseiraoCardQuote .caseiraoQuoteDue {
+  border-color: var(--menu-borda);
 }
