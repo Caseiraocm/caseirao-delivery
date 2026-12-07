@@ -20,7 +20,10 @@
   const includes = (text, term) => !!normalize(term) && words(text).includes(words(term));
   const brl = cents => (cents / 100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
   const cents = value => Math.round(Number(value || 0) * 100);
-  const price = item => cents(Number(item.promo_price)>0 ? item.promo_price : item.price);
+  const price = (item,payment) => cents(
+    Number(item.promo_price)>0 && (!payment || payment==='Pix' || payment==='Dinheiro')
+      ? item.promo_price : item.price
+  );
   const available = item => item && item.active!==false && !item.sold_out && (!item.stock_enabled || Number(item.stock_quantity)>0);
   const types = {delivery:'Entrega',pickup:'Retirada',local:'Consumo no local'};
   const numberWords = {um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10};
@@ -756,14 +759,14 @@
           lines.push(line.qty+'× '+line.name+' · indisponível');
           return;
         }
-        const value=price(product)+addons.reduce((sum,addon)=>sum+cents(addon.price),0);
+        const value=price(product,draft.payment)+addons.reduce((sum,addon)=>sum+cents(addon.price),0);
         unit.push(value); subtotal+=value*line.qty;
         const options=addons.map(addon=>{
           const name=selectedDrink?.id===addon.id ? selectedDrink.name : addon.name;
           return '+ '+line.qty+'× '+name+' · '+brl(cents(addon.price)*line.qty);
         });
-        items.push({product,line,options,basePrice:brl(price(product)*line.qty)});
-        lines.push([line.qty+'× '+product.name+' · '+brl(price(product)*line.qty),...options,
+        items.push({product,line,options,basePrice:brl(price(product,draft.payment)*line.qty)});
+        lines.push([line.qty+'× '+product.name+' · '+brl(price(product,draft.payment)*line.qty),...options,
           ...(line.note?['Observação: '+line.note]:[])].join('\n'));
       });
       const hood=catalog.neighborhoods.find(item=>item.id===draft.address.neighborhood_id);
