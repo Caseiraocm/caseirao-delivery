@@ -465,3 +465,81 @@ dialog.caseiraoCardDialog {
   font-size: .8rem;
   max-width: 100%;
 }
+
+.caseiraoCardAccount .caseiraoInvoiceHeading {
+  padding: 14px;
+  margin: 0;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #10254a, #113d88);
+  color: #fff;
+}
+.caseiraoCardAccount .caseiraoCardBalance > div:first-child {
+  background: linear-gradient(125deg, #10254a, #113d88);
+}
+.caseiraoCardAccount .caseiraoCardBalance > div:first-child :is(dt, dd) { color: #fff; }
+.caseiraoCardAccount .caseiraoCardBalance > div:first-child dd {
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.caseiraoCardAccount .caseiraoInvoice {
+  background: #244777;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px;
+}
+.caseiraoInvoice > summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.caseiraoInvoice > summary::-webkit-details-marker { display: none; }
+.caseiraoInvoice summary:focus-visible,
+.caseiraoInvoiceHistory summary:focus-visible { outline: 3px solid #81bfff; outline-offset: 3px; }
+.caseiraoInvoiceStatus {
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: .75rem;
+  font-weight: 800;
+  background: #ffd27a;
+  color: #3a2500;
+}
+.caseiraoInvoiceStatus[data-status="late"] { background: #ffd9db; color: #721c25; }
+.caseiraoInvoiceStatus[data-status="paid"] { background: #d4f3df; color: #14562d; }
+.caseiraoInvoiceDetailsLabel {
+  grid-column: 1 / -1;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+  background: #174fce;
+  font-weight: 800;
+}
+.caseiraoInvoice[open] .caseiraoInvoiceDetailsLabel { background: #18365d; }
+.caseiraoInvoiceBreakdown {
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #18365d;
+}
+.caseiraoInvoiceBreakdown h4 { margin: 0; }
+.caseiraoInvoiceBreakdown dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin: 10px 0;
+}
+.caseiraoInvoiceBreakdown dd { margin: 0; font-weight: 750; }
+.caseiraoInvoiceBreakdown small { overflow-wrap: anywhere; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess { background: #174fce; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess:hover { background: #103ca4; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardPixPanel { color: #10254a; }
+.caseiraoInvoiceHistory > summary { cursor: pointer; padding: 10px; font-weight: 750; }
+.caseiraoInvoiceHistory .caseiraoInvoice + .caseiraoInvoice { margin-top: 8px; }
+.caseiraoCardDialog:has(.caseiraoInvoiceHeading) .caseiraoCardHeader {
+  background: linear-gradient(125deg, #10254a, #113d88);
+}
+.caseiraoCardDialog:has(.caseiraoInvoiceHeading) .caseiraoCardHeader :is(h2, .caseiraoCardBrand) {
+  color: #fff;
+}
