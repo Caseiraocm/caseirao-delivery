@@ -249,12 +249,13 @@
         signout.hidden=false;
         content.replaceChildren();
         const heading=document.createElement('h3');
-        heading.textContent=card.name;
+        heading.textContent='Minhas faturas';
+        heading.className='caseiraoInvoiceHeading';
         const currentDebt=card.charges.reduce((total,charge)=>charge.cancelled_at||charge.payment_id
           ?total:total+charge.principal+charge.interest,0);
         const info=document.createElement('dl');
         info.className='caseiraoCardBalance';
-        for(const [label,amount] of [['Limite disponível',card.available],['Em aberto no vencimento',currentDebt]]){
+        for(const [label,amount] of [['Total em aberto no vencimento',currentDebt],['Limite disponível',card.available]]){
           const section=document.createElement('div');
           const term=document.createElement('dt');
           const value=document.createElement('dd');
@@ -286,20 +287,64 @@
           entry.orders.push('#'+charge.order_number);
           invoices.set(key,entry);
         }
+        const history=document.createElement('details');
+        history.className='caseiraoInvoiceHistory';
+        const historyLabel=document.createElement('summary');
+        historyLabel.textContent='Histórico de pagamentos';
+        history.append(historyLabel);
         for(const [key,bill] of invoices){
           const paid=settled.get(key);
-          const row=document.createElement('div');
-          const summary=document.createElement('p');
-          const status=paid?'Paga':bill.due<card.today?'Vencida':'Em aberto';
+          const row=document.createElement('details');
+          row.className='caseiraoInvoice';
+          const summary=document.createElement('summary');
+          const title=document.createElement('strong');
+          title.textContent=paid?'Fatura paga':'Fatura em aberto';
+          const badge=document.createElement('span');
+          badge.className='caseiraoInvoiceStatus';
+          badge.dataset.status=paid?'paid':bill.due<card.today?'late':'pending';
+          badge.textContent=paid?'Paga':bill.due<card.today?'Vencida':'Pendente';
+          const amount=document.createElement('span');
           const total=paid?paid.amount:bill.amount;
-          const interest=Math.max(0,total-bill.principal);
-          const estimate=!paid&&bill.due>card.today?' no vencimento':'';
-          summary.textContent=`${status} · ${due(bill.due)} · ${money(total)}${estimate} (juros ${money(interest)}) · pedidos ${bill.orders.join(', ')}`;
-          row.append(summary);
-          if(!paid)addPixButton(row,bill,()=>load(credential,'',true),dialog);
-          content.append(row);
-          if(bill.due===requestedDue)requestAnimationFrame(()=>row.scrollIntoView({block:'nearest'}));
+          amount.textContent=money(total);
+          const date=document.createElement('span');
+          date.textContent='Vencimento: '+due(bill.due);
+          const action=document.createElement('span');
+          action.className='caseiraoInvoiceDetailsLabel';
+          action.textContent='Ver fatura';
+          summary.append(title,badge,date,amount,action);
+
+          const breakdown=document.createElement('div');
+          breakdown.className='caseiraoInvoiceBreakdown';
+          const label=document.createElement('h4');
+          label.textContent='Compras da fatura';
+          const amounts=document.createElement('dl');
+          for(const [name,value] of [
+            ['Pedidos',money(bill.principal)],
+            ['Taxa do cartão',money(Math.max(0,total-bill.principal))]
+          ]){
+            const term=document.createElement('dt');
+            const valueCell=document.createElement('dd');
+            term.textContent=name;
+            valueCell.textContent=value;
+            amounts.append(term,valueCell);
+          }
+          const orders=document.createElement('small');
+          orders.textContent=bill.orders.join(', ');
+          breakdown.append(label,amounts,orders);
+          row.append(summary,breakdown);
+          if(paid){
+            history.append(row);
+          }else{
+            addPixButton(row,bill,()=>load(credential,'',true),dialog);
+            content.append(row);
+          }
+          if(bill.due===requestedDue){
+            row.open=true;
+            if(paid)history.open=true;
+            requestAnimationFrame(()=>row.scrollIntoView({block:'nearest'}));
+          }
         }
+        if(history.childElementCount>1)content.append(history);
         if(!invoices.size){
           const empty=document.createElement('p');empty.textContent='Nenhuma fatura registrada.';content.append(empty);
         }
