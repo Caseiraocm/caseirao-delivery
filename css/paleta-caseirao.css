@@ -1,45 +1,161 @@
-/* Cores oficiais da identidade visual do Caseirão Burger. */
+/* Caseirão Burger — cardápio branco com detalhes nas cores oficiais. */
 :root {
+  --caseirao-branco: #FFFFFF;
   --caseirao-dourado: #FFB400;
   --caseirao-laranja: #FF6A00;
   --caseirao-vermelho: #C62828;
   --caseirao-marrom: #3A1D0D;
   --caseirao-creme: #FFF3E0;
   --caseirao-preto: #000000;
+  --caseirao-borda: #E8E3DF;
 }
 
 body.cardapioBalcao.caseiraoPetroleo {
+  --menu-petroleo: var(--caseirao-branco);
+  --menu-fundo: var(--caseirao-branco);
+  --menu-panel: var(--caseirao-branco);
+  --menu-raised: var(--caseirao-branco);
+  --menu-borda: var(--caseirao-borda);
   --menu-texto: var(--caseirao-marrom);
-  --menu-ambar: var(--caseirao-marrom);
-  --menu-gold-ink: var(--caseirao-creme);
+  --menu-muted: var(--caseirao-marrom);
+  --menu-ambar: var(--caseirao-dourado);
+  --menu-gold-ink: var(--caseirao-preto);
   --menu-terracota-escuro: var(--caseirao-marrom);
-  --menu-promo-accent: var(--caseirao-marrom);
+  --menu-promo-surface: var(--caseirao-branco);
+  --menu-points-surface: var(--caseirao-branco);
+  --menu-card-surface: var(--caseirao-branco);
+  --menu-promo-accent: var(--caseirao-vermelho);
   --menu-points-accent: var(--caseirao-marrom);
   --menu-card-accent: var(--caseirao-marrom);
   --menu-error: var(--caseirao-vermelho);
+  background: var(--caseirao-branco) !important;
 }
 
+body.cardapioBalcao.caseiraoPetroleo :is(.top, .storeTicker, .locationBar, .searchShell, #search, #trackBtn, #bestSection, #catalogo) {
+  background: var(--caseirao-branco) !important;
+  border-color: var(--caseirao-borda) !important;
+  color: var(--caseirao-marrom) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(button, a) {
+  background: var(--caseirao-branco) !important;
+  border-color: var(--caseirao-borda) !important;
+  color: var(--caseirao-marrom) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo .menuHomeFilters #cats :is(.active, .selected, .on, [aria-pressed="true"], [aria-selected="true"], [aria-current="true"]) {
+  background: var(--caseirao-marrom) !important;
+  border-color: var(--caseirao-marrom) !important;
+  color: var(--caseirao-branco) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #automaticStoreNotice:not(.hidden) {
+  --delivery-warning-bg: var(--caseirao-branco);
+  --delivery-warning-text: var(--caseirao-vermelho);
+  --delivery-warning-border: var(--caseirao-borda);
+  position: relative;
+  padding-inline-start: 24px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #automaticStoreNotice:not(.hidden)::before {
+  content: "";
+  position: absolute;
+  inset: 10px auto 10px 8px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--caseirao-vermelho);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #automaticStoreNotice .automaticStoreIcon {
+  display: none;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #automaticStoreNotice .automaticStoreCopy small {
+  color: var(--caseirao-marrom) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, .quickBenefits > #caseiraoCardHome, #repeatBtn, #cashbackBtn) {
+  --shortcut-bg: var(--caseirao-branco);
+  --shortcut-ink: var(--caseirao-marrom);
+  --shortcut-chip: var(--caseirao-marrom);
+  --shortcut-icon: var(--caseirao-branco);
+  --shortcut-border: var(--caseirao-borda);
+  border-color: var(--caseirao-borda) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick > #promoBtn {
+  --shortcut-chip: var(--caseirao-laranja);
+  --shortcut-icon: var(--caseirao-preto);
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick > #loyaltyBtn {
+  --shortcut-chip: var(--caseirao-dourado);
+  --shortcut-icon: var(--caseirao-preto);
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick .quickBenefits > #cashbackBtn {
+  --shortcut-chip: var(--caseirao-vermelho);
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#promoBtn, #loyaltyBtn, #caseiraoCardHome)::after {
+  content: none;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) {
+  display: flex !important;
+  gap: 9px !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick :is(#repeatBtn, #cashbackBtn) .quickIcon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  background: var(--shortcut-chip) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack > .bestCard,
+body.cardapioBalcao.caseiraoPetroleo #products .card,
+body.cardapioBalcao.caseiraoPetroleo #products .card .body {
+  background: var(--caseirao-branco) !important;
+  border-color: var(--caseirao-borda) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection .bestCatalogLink,
+body.cardapioBalcao.caseiraoPetroleo #bestSection .bestCatalogLink span {
+  background: transparent !important;
+  color: var(--caseirao-vermelho) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestPrice,
+body.cardapioBalcao.caseiraoPetroleo #products .card .price {
+  color: var(--caseirao-preto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestBody {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestBody > * {
+  grid-column: 1 / -1;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack .bestAdd {
+  width: 100%;
+  min-height: 44px;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #bestSection #bestTrack :is(.bestAdd, .bestPointsButton):not(:disabled),
+body.cardapioBalcao.caseiraoPetroleo #products .card :is(.primary, .catalogQuickAdd):not(:disabled),
 body.cardapioBalcao.caseiraoPetroleo :is(#cartBtn, #menuSupport) {
   background: var(--caseirao-dourado) !important;
-  border-color: var(--caseirao-marrom) !important;
+  border-color: var(--caseirao-dourado) !important;
   color: var(--caseirao-preto) !important;
+  box-shadow: none !important;
 }
 
 body.cardapioBalcao.caseiraoPetroleo #cartBtn #cartLabel::before,
-body.cardapioBalcao.caseiraoPetroleo #cartBtn :is(#cartLabel, #cartTotal) {
-  color: var(--caseirao-preto) !important;
-}
-
-body.cardapioBalcao.caseiraoPetroleo main > section.quick > #promoBtn .quickIcon {
-  background: var(--caseirao-laranja) !important;
-  color: var(--caseirao-preto) !important;
-}
-
-body.cardapioBalcao.caseiraoPetroleo main > section.quick > #loyaltyBtn .quickIcon {
-  background: var(--caseirao-dourado) !important;
-  color: var(--caseirao-preto) !important;
-}
-
+body.cardapioBalcao.caseiraoPetroleo #cartBtn :is(#cartLabel, #cartTotal),
 body.cardapioBalcao.caseiraoPetroleo #menuSupport .supportEntryCopy {
   color: var(--caseirao-preto) !important;
 }
