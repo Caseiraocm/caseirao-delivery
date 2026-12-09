@@ -12,7 +12,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 2px 18px;
-  border-bottom: 1px solid rgb(98 133 123 / 45%);
+  border-bottom: 1px solid rgb(170 114 6 / 45%);
 }
 .menuSocial :is(a, button) {
   display: inline-flex;
@@ -99,7 +99,7 @@
 }
 .publicReviewCard {
   min-width: 0;
-  border: 1px solid rgb(98 133 123 / 60%);
+  border: 1px solid rgb(170 114 6 / 60%);
   border-radius: 12px;
   padding: 10px 12px;
   background: var(--menu-raised);
@@ -139,7 +139,7 @@
   color: var(--menu-texto);
   background: var(--menu-panel);
 }
-.feedbackDialog::backdrop { background: rgb(6 22 20 / 76%); }
+.feedbackDialog::backdrop { background: rgb(31 15 7 / 76%); }
 .feedbackDialog [data-close-feedback-dialog] { min-width: 44px; }
 .feedbackDialog p { margin: 8px 0 12px; }
 .feedbackDialog .field { display: grid; gap: 6px; margin: 12px 0; }
@@ -189,7 +189,7 @@
 .feedbackStars input:checked + span { color: var(--menu-gold-ink); background: var(--menu-ambar); }
 .feedbackConsent { display: flex; align-items: start; gap: 6px; margin: 12px 0; }
 .feedbackConsent input { flex: 0 0 auto; accent-color: var(--menu-ambar); }
-.menuShareStories { margin-top: 12px; border-top: 1px solid rgb(98 133 123 / 45%); }
+.menuShareStories { margin-top: 12px; border-top: 1px solid rgb(170 114 6 / 45%); }
 .menuShareStories summary { padding-block: 12px; cursor: pointer; color: var(--menu-texto); font-weight: 600; }
 .menuShareStories p { color: var(--menu-muted); }
 

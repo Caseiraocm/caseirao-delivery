@@ -1,30 +1,30 @@
 .cb-wheel {
-  --gold: #ffbd6c;
+  --gold: #ffbc85;
   padding: 19px clamp(12px, 4vw, 24px) 20px;
-  background: radial-gradient(ellipse at 50% 51%, #461c13, transparent 54%), repeating-linear-gradient(135deg, #1d1515 0 11px, #201716 11px 12px);
-  border: 1px solid #a75c375c;
+  background: radial-gradient(ellipse at 50% 51%, #3e2211, transparent 54%), repeating-linear-gradient(135deg, #251308 0 11px, #291409 11px 12px);
+  border: 1px solid #ba4f055c;
   border-radius: 20px;
-  color: #fff1dd;
+  color: #fef1df;
   text-align: center;
 }
 .cb-wheel [hidden] { display: none !important; }
 .cb-wheel header { display: grid; justify-items: center; gap: 2px; }
 .cb-wheel header img { width: 85px; height: 50px; object-fit: contain; }
-.cb-wheel header span { font-size: 12px; color: #f5a263; font-weight: 850; letter-spacing: .17em; }
-.cb-wheel header h2 { color: #fff1dd; font-size: clamp(34px, 9vw, 59px); line-height: 1; margin: 4px 0 1px; font-weight: 950; letter-spacing: -.078em; }
+.cb-wheel header span { font-size: 12px; color: #ff9d54; font-weight: 850; letter-spacing: .17em; }
+.cb-wheel header h2 { color: #fef1df; font-size: clamp(34px, 9vw, 59px); line-height: 1; margin: 4px 0 1px; font-weight: 950; letter-spacing: -.078em; }
 .cb-wheel header em { font-style: normal; color: var(--gold); }
-.cb-wheel-dial { margin: 18px auto 11px; width: min(100%, 345px); aspect-ratio: 1; position: relative; filter: drop-shadow(0 11px 15px #0c0606e0); }
-.cb-wheel-dial canvas { width: 100%; height: auto; display: block; border-radius: 50%; background: #241716; }
-.cb-wheel-dial i { position: absolute; left: 50%; top: -3%; transform: translateX(-50%); width: 11%; height: 13%; background: linear-gradient(90deg,#b9662b,#ffdc98 48%,#be7036); clip-path: polygon(0 0,100% 0,92% 50%,50% 100%,8% 50%); }
-.cb-wheel-dial b { position: absolute; inset: 39%; border-radius: 50%; display: grid; place-items: center; border: 3px solid #ffb763; background: linear-gradient(145deg,#54271b,#140e0e 72%); color: var(--gold); box-shadow: 0 0 0 5px #331c15, 0 4px 15px #000; font-size: clamp(20px, 6vw, 39px); font-weight: 1000; letter-spacing: -.09em; }
-.cb-wheel-win .cb-wheel-dial { filter: drop-shadow(0 0 22px #e4693599); }
-.cb-wheel [data-wheel-status] { min-height: 29px; margin: 0 0 8px; font-size: 17px; font-weight: 850; color: #ffd09b; }
+.cb-wheel-dial { margin: 18px auto 11px; width: min(100%, 345px); aspect-ratio: 1; position: relative; filter: drop-shadow(0 11px 15px #0d0603e0); }
+.cb-wheel-dial canvas { width: 100%; height: auto; display: block; border-radius: 50%; background: #2a1509; }
+.cb-wheel-dial i { position: absolute; left: 50%; top: -3%; transform: translateX(-50%); width: 11%; height: 13%; background: linear-gradient(90deg,#ce5703,#ffd9b6 48%,#db5c02); clip-path: polygon(0 0,100% 0,92% 50%,50% 100%,8% 50%); }
+.cb-wheel-dial b { position: absolute; inset: 39%; border-radius: 50%; display: grid; place-items: center; border: 3px solid #ffb57b; background: linear-gradient(145deg,#492d1d,#190c06 72%); color: var(--gold); box-shadow: 0 0 0 5px #361b0c, 0 4px 15px #000000; font-size: clamp(20px, 6vw, 39px); font-weight: 1000; letter-spacing: -.09em; }
+.cb-wheel-win .cb-wheel-dial { filter: drop-shadow(0 0 22px #ec630199); }
+.cb-wheel [data-wheel-status] { min-height: 29px; margin: 0 0 8px; font-size: 17px; font-weight: 850; color: #ffd0a6; }
 .cb-wheel-types { display: flex; gap: 6px; justify-content: center; margin: 0 0 10px; }
 .cb-wheel-types button, .cb-wheel-main, .cb-wheel-skip { min-height: 44px; font: inherit; cursor: pointer; }
-.cb-wheel-types button { border: 1px solid #805543; color: #fff0e3; background: #281c1b; border-radius: 9px; padding: 3px 9px; }
-.cb-wheel-types button[aria-pressed="true"] { background: #793523; border-color: #fac07b; }
-.cb-wheel-main { display: block; width: min(100%, 345px); border: 1px solid #ffe0a2; margin: 0 auto; border-radius: 11px; background: linear-gradient(135deg,#ffcc78,#ed8d42); color: #281509; font-weight: 950; }
-.cb-wheel-skip { border: 0; display: block; margin: 0 auto; background: transparent; color: #ffdfc7; }
-.cb-wheel small { display: block; margin-top: 8px; color: #e6c4af; font-size: 12px; }
-.cb-wheel button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cb-wheel-types button { border: 1px solid #9e4406; color: #fef1de; background: #31190b; border-radius: 9px; padding: 3px 9px; }
+.cb-wheel-types button[aria-pressed="true"] { background: #8a231d; border-color: #ffbe89; }
+.cb-wheel-main { display: block; width: min(100%, 345px); border: 1px solid #ffdebd; margin: 0 auto; border-radius: 11px; background: linear-gradient(135deg,#ffc99c,#ff8328); color: #291409; font-weight: 950; }
+.cb-wheel-skip { border: 0; display: block; margin: 0 auto; background: transparent; color: #f1e3d0; }
+.cb-wheel small { display: block; margin-top: 8px; color: #d8c9b6; font-size: 12px; }
+.cb-wheel button:focus-visible { outline: 2px solid #fff3e0; outline-offset: 2px; }
 .cb-wheel button:disabled { opacity: .6; cursor: wait; }

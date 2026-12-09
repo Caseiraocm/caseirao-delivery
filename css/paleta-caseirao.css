@@ -1,0 +1,45 @@
+/* Cores oficiais da identidade visual do Caseirão Burger. */
+:root {
+  --caseirao-dourado: #FFB400;
+  --caseirao-laranja: #FF6A00;
+  --caseirao-vermelho: #C62828;
+  --caseirao-marrom: #3A1D0D;
+  --caseirao-creme: #FFF3E0;
+  --caseirao-preto: #000000;
+}
+
+body.cardapioBalcao.caseiraoPetroleo {
+  --menu-texto: var(--caseirao-marrom);
+  --menu-ambar: var(--caseirao-marrom);
+  --menu-gold-ink: var(--caseirao-creme);
+  --menu-terracota-escuro: var(--caseirao-marrom);
+  --menu-promo-accent: var(--caseirao-marrom);
+  --menu-points-accent: var(--caseirao-marrom);
+  --menu-card-accent: var(--caseirao-marrom);
+  --menu-error: var(--caseirao-vermelho);
+}
+
+body.cardapioBalcao.caseiraoPetroleo :is(#cartBtn, #menuSupport) {
+  background: var(--caseirao-dourado) !important;
+  border-color: var(--caseirao-marrom) !important;
+  color: var(--caseirao-preto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #cartBtn #cartLabel::before,
+body.cardapioBalcao.caseiraoPetroleo #cartBtn :is(#cartLabel, #cartTotal) {
+  color: var(--caseirao-preto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick > #promoBtn .quickIcon {
+  background: var(--caseirao-laranja) !important;
+  color: var(--caseirao-preto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo main > section.quick > #loyaltyBtn .quickIcon {
+  background: var(--caseirao-dourado) !important;
+  color: var(--caseirao-preto) !important;
+}
+
+body.cardapioBalcao.caseiraoPetroleo #menuSupport .supportEntryCopy {
+  color: var(--caseirao-preto) !important;
+}

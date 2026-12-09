@@ -1,12 +1,12 @@
 .feedbackThread {
   margin-top: 8px;
-  border-top: 1px solid var(--menu-borda, #ccd4db);
+  border-top: 1px solid var(--menu-borda, #dfd1be);
   padding-top: 5px;
-  color: var(--menu-texto, #172a27);
+  color: var(--menu-texto, #3c1f0f);
 }
 .feedbackThread summary {
   padding: 8px 0;
-  color: var(--menu-ambar, #28584c);
+  color: var(--menu-ambar, #704609);
   font-weight: 700;
   cursor: pointer;
 }
@@ -19,17 +19,17 @@
 .feedbackThreadButton {
   min-height: 36px;
   padding: 5px 9px;
-  border: 1px solid var(--menu-borda, #a4b3af);
+  border: 1px solid var(--menu-borda, #bfad9b);
   border-radius: 8px;
-  background: var(--menu-panel, #f6faf9);
-  color: var(--menu-texto, #172a27);
+  background: var(--menu-panel, #fff3e0);
+  color: var(--menu-texto, #3c1f0f);
   font: inherit;
   font-size: .8125rem;
   cursor: pointer;
 }
 .feedbackThreadButton[aria-pressed="true"], .feedbackReplyForm [type="submit"] {
-  background: var(--menu-ambar, #28584c);
-  border-color: var(--menu-ambar, #28584c);
+  background: var(--menu-ambar, #704609);
+  border-color: var(--menu-ambar, #704609);
   color: var(--menu-gold-ink, white);
 }
 .feedbackThreadButton:disabled { opacity: .65; cursor: wait; }
@@ -37,15 +37,15 @@
 .feedbackReply {
   min-width: 0;
   padding: 8px;
-  border-left: 2px solid var(--menu-borda, #a4b3af);
-  background: var(--menu-panel, #f6faf9);
+  border-left: 2px solid var(--menu-borda, #bfad9b);
+  background: var(--menu-panel, #fff3e0);
   overflow-wrap: anywhere;
   font-size: .875rem;
 }
-.feedbackReplyTeam { border-left-color: var(--menu-ambar, #28584c); }
+.feedbackReplyTeam { border-left-color: var(--menu-ambar, #704609); }
 .feedbackReply time, .feedbackReply small {
   display: block;
-  color: var(--menu-muted, #485d57);
+  color: var(--menu-muted, #7b4f09);
   font-size: .75rem;
 }
 .feedbackThread .feedbackReply p { margin: 4px 0; white-space: pre-wrap; }
@@ -54,16 +54,16 @@
 .feedbackReplyForm :is(input, textarea):not(.feedbackThreadTrap) {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid var(--menu-borda, #a4b3af);
+  border: 1px solid var(--menu-borda, #bfad9b);
   border-radius: 8px;
   padding: 8px;
   background: var(--menu-petroleo, white);
-  color: var(--menu-texto, #172a27);
+  color: var(--menu-texto, #3c1f0f);
   -webkit-text-fill-color: currentColor;
   font: inherit;
   font-size: 16px;
 }
-.feedbackReplyForm :is(input, textarea)::placeholder { color: var(--menu-muted, #485d57); }
+.feedbackReplyForm :is(input, textarea)::placeholder { color: var(--menu-muted, #7b4f09); }
 .feedbackThreadTrap {
   position: absolute;
   width: 1px;

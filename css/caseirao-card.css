@@ -1,14 +1,14 @@
 #caseiraoCardQuote {
-  --quote-ink: #f8f9fa;
-  --quote-muted: #d6dbe0;
-  --quote-amber: #ffbd50;
+  --quote-ink: #fff3e0;
+  --quote-muted: #e7d9c6;
+  --quote-amber: #ffbb84;
   margin: 10px 0;
   padding: clamp(14px, 3vw, 24px);
-  border: 1px solid #424a54;
+  border: 1px solid #68410a;
   border-radius: 18px;
-  background: linear-gradient(155deg, #373e47, #242a31 55%, #20252c);
+  background: linear-gradient(155deg, #5a350b, #3f2212 55%, #3a1d0d);
   color: var(--quote-ink);
-  box-shadow: 0 8px 20px #1d232b24;
+  box-shadow: 0 8px 20px #371c0c24;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -17,7 +17,7 @@
   align-items: center;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid #69727c;
+  border-bottom: 1px solid #836c5b;
 }
 #caseiraoCardQuote .caseiraoQuoteCardIcon {
   position: relative;
@@ -50,9 +50,9 @@
 #caseiraoCardQuote .caseiraoQuoteDue {
   flex: 1 1 146px;
   padding: 8px 12px;
-  border: 1px solid #75808b;
+  border: 1px solid #907a69;
   border-radius: 11px;
-  background: #ffffff0d;
+  background: #fff3e00d;
 }
 #caseiraoCardQuote dt { color: var(--quote-muted); }
 #caseiraoCardQuote dd {
@@ -84,7 +84,7 @@
   gap: 8px;
   padding: 7px 10px;
   border-radius: 8px;
-  background: #ffffff12;
+  background: #fff3e012;
 }
 #caseiraoCardQuote .caseiraoQuoteAmounts dd { text-align: right; }
 #caseiraoCardQuote .caseiraoQuoteRates {
@@ -92,7 +92,7 @@
   padding: 8px 10px;
   border-inline-start: 3px solid var(--quote-amber);
   border-radius: 3px 8px 8px 3px;
-  background: #ffffff0d;
+  background: #fff3e00d;
   color: var(--quote-ink);
   font-size: 13px;
 }
@@ -105,23 +105,23 @@
 #caseiraoCardQuote .caseiraoQuoteTerms p { margin: 5px 0 0; }
 
 dialog.caseiraoCardDialog {
-  --card-action: #252830;
-  --card-ink: #1d2824;
-  --card-petrol: #0e3530;
-  --card-gold: #e6c564;
+  --card-action: #3e2111;
+  --card-ink: #3b1f0e;
+  --card-petrol: #452918;
+  --card-gold: #ffbd1e;
   width: min(calc(100% - 28px), 496px);
   max-width: none;
   max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   padding: 0;
-  border: 1px solid #dfe7e1;
+  border: 1px solid #f1e3d1;
   border-radius: 20px;
-  background: #fff;
+  background: #fff3e0;
   color: var(--card-ink);
   overflow: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 22px 70px #031b1970;
+  box-shadow: 0 22px 70px #25130870;
 }
-.caseiraoCardDialog::backdrop { background: #18131199; }
+.caseiraoCardDialog::backdrop { background: #20100799; }
 .caseiraoCardDialog [hidden], #caseiraoCardQuote[hidden] { display: none !important; }
 
 .caseiraoCardDialog .caseiraoCardHeader {
@@ -133,11 +133,11 @@ dialog.caseiraoCardDialog {
   min-height: 68px;
   padding: 18px 55px 18px 22px;
   border: 0;
-  border-bottom: 1px solid #e1e4e8;
-  background: #fff;
+  border-bottom: 1px solid #efe2cf;
+  background: #fff3e0;
 }
 .caseiraoCardHeaderCopy { min-width: 0; }
-.caseiraoCardDialog .caseiraoCardBrand { color: #505661; font-size: 12px; font-weight: 700; }
+.caseiraoCardDialog .caseiraoCardBrand { color: #695040; font-size: 12px; font-weight: 700; }
 .caseiraoCardDialog .caseiraoCardHeader h2 {
   margin: 4px 0 0;
   color: var(--card-action);
@@ -161,7 +161,7 @@ dialog.caseiraoCardDialog {
   font: 24px/1 system-ui,sans-serif;
   cursor: pointer;
 }
-.caseiraoCardDialog .caseiraoCardClose:hover { background: #f0f1f3; }
+.caseiraoCardDialog .caseiraoCardClose:hover { background: #fcefdd; }
 
 .caseiraoCardDialog .caseiraoCardBody { display: grid; gap: 14px; padding: 17px 20px 20px; }
 .caseiraoCardDialog form:not([hidden]), .caseiraoCardDialog label { display: grid; gap: 7px; }
@@ -173,15 +173,15 @@ dialog.caseiraoCardDialog {
   width: 100%;
   min-height: 44px;
   padding: 8px 10px;
-  border: 1px solid #cbd6cf;
+  border: 1px solid #e0d2bf;
   border-radius: 9px;
-  background: #fff;
+  background: #fff3e0;
   color: var(--card-ink);
   font-family: inherit; line-height: 1.25;
   font-size: 16px;
 }
 .caseiraoCardDialog #caseiraoCardAccessHint, .caseiraoCardDialog .caseiraoCardFeedback {
-  color: #52615b;
+  color: #715948;
   font-size: 12px;
   line-height: 1.4;
   margin: 0;
@@ -203,25 +203,25 @@ dialog.caseiraoCardDialog {
   text-decoration: none;
   cursor: pointer;
 }
-.caseiraoCardDialog .caseiraoCardAccess { width: 100%; background: var(--card-action); color: #fff; }
-.caseiraoCardDialog .caseiraoCardAccess:hover { background: #363b46; }
+.caseiraoCardDialog .caseiraoCardAccess { width: 100%; background: var(--card-action); color: #fff3e0; }
+.caseiraoCardDialog .caseiraoCardAccess:hover { background: #503424; }
 .caseiraoCardDialog .caseiraoCardAccess:disabled { opacity: .65; cursor: wait; }
 .caseiraoCardDialog .caseiraoCardPilotNotice {
   padding: 12px;
-  border: 1px solid #e9dfca;
+  border: 1px solid #ecdecb;
   border-radius: 11px;
-  background: #fcfaf4;
+  background: #fff3e0;
 }
 .caseiraoCardDialog .caseiraoCardPilotNotice h3 { font-size: 14px; }
-.caseiraoCardDialog .caseiraoCardPilotNotice p { margin: 4px 0 8px; color: #55594f; font-size: 12px; line-height: 1.4; }
-.caseiraoCardDialog .caseiraoCardContact { border-color: #858b95; color: var(--card-action); background: #fff; }
-.caseiraoCardDialog .caseiraoCardContact:hover, .caseiraoCardDialog .caseiraoCardSignout:hover { background: #f0f1f3; }
-.caseiraoCardDialog .caseiraoCardSignout { border-color: #858b95; color: var(--card-action); background: #fff; }
-.caseiraoCardDialog :is(button,a,input):focus-visible { outline: 2px solid #a27929; outline-offset: 2px; }
+.caseiraoCardDialog .caseiraoCardPilotNotice p { margin: 4px 0 8px; color: #6b5342; font-size: 12px; line-height: 1.4; }
+.caseiraoCardDialog .caseiraoCardContact { border-color: #9b8775; color: var(--card-action); background: #fff3e0; }
+.caseiraoCardDialog .caseiraoCardContact:hover, .caseiraoCardDialog .caseiraoCardSignout:hover { background: #fcefdd; }
+.caseiraoCardDialog .caseiraoCardSignout { border-color: #9b8775; color: var(--card-action); background: #fff3e0; }
+.caseiraoCardDialog :is(button,a,input):focus-visible { outline: 2px solid #d55a03; outline-offset: 2px; }
 .caseiraoCardDialog .caseiraoCardHeader :focus-visible { outline-color: var(--card-action); }
 .caseiraoCardDialog .caseiraoCardAccount:empty, .caseiraoCardDialog .caseiraoCardFeedback:empty { display: none; }
 .caseiraoCardDialog .caseiraoCardAccount { display: grid; gap: 8px; }
-.caseiraoCardDialog .caseiraoCardAccount p { margin: 0; padding: 10px; border-radius: 8px; background: #f0f5f1; font-size: 13px; line-height: 1.45; }
+.caseiraoCardDialog .caseiraoCardAccount p { margin: 0; padding: 10px; border-radius: 8px; background: #fff3e0; font-size: 13px; line-height: 1.45; }
 .caseiraoCardDialog .caseiraoCardAccount h3 + p { font-weight: 750; color: var(--card-petrol); }
 
 @media (max-width: 440px) {
@@ -237,7 +237,7 @@ dialog.caseiraoCardDialog {
   display: grid;
   gap: .65rem;
   padding: .75rem;
-  border: 1px solid #676b74;
+  border: 1px solid #7e6755;
   border-radius: .75rem;
   margin-bottom: .75rem;
 }
@@ -255,7 +255,7 @@ dialog.caseiraoCardDialog {
   max-width: 100%;
   margin: .5rem auto;
   padding: .5rem;
-  background: white;
+  background: #fff3e0;
 }
 
 .caseiraoCardInvitation {
@@ -266,29 +266,29 @@ dialog.caseiraoCardDialog {
   gap: 12px 18px;
   margin: 0 0 14px;
   padding: 14px 16px;
-  border: 1px solid #665437;
+  border: 1px solid #903f07;
   border-radius: 14px;
-  background: #211e19;
-  color: #fffaf2;
+  background: #30180b;
+  color: #fff3e0;
 }
 .caseiraoCardInvitation h2 { margin: 0 0 4px; font-size: 1rem; }
-.caseiraoCardInvitation p { margin: 0; color: #e2d8c8; font-size: .875rem; }
+.caseiraoCardInvitation p { margin: 0; color: #e5d7c5; font-size: .875rem; }
 .caseiraoCardInvitationActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .caseiraoCardInvitationActions button {
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid #e8b660;
+  border: 1px solid #ffac6b;
   border-radius: 9px;
   font: inherit;
   font-size: .875rem;
   font-weight: 700;
-  background: #e8b660;
-  color: #23190c;
+  background: #ffac6b;
+  color: #2b160a;
 }
 .caseiraoCardInvitationActions [data-dismiss] {
-  border-color: #8a795c;
+  border-color: #ce5703;
   background: transparent;
-  color: #fffaf2;
+  color: #fff3e0;
 }
 .caseiraoCardDialog [data-refresh][hidden] { display: none; }
 .caseiraoCardDialog [role="status"] a { color: inherit; text-decoration: underline; }
@@ -297,20 +297,20 @@ dialog.caseiraoCardDialog {
   min-inline-size: 0;
   margin: 0;
   padding: 10px 12px 12px;
-  border: 1px solid #e5ded2;
+  border: 1px solid #eaddca;
   border-radius: 12px;
-  background: #fcfaf6;
+  background: #fff3e0;
 }
 .caseiraoCardRequestDialog legend {
   padding: 0 5px;
-  color: #58431e;
+  color: #743409;
   font-size: 13px;
   font-weight: 750;
 }
 .caseiraoCardRequestDialog .caseiraoCardFeedback {
   padding: 10px 12px;
   border-radius: 8px;
-  background: #f7f1e6;
+  background: #fdf0dd;
   font-size: 14px;
 }
 .caseiraoCardRequestWide { grid-column: 1 / -1; }
@@ -332,14 +332,14 @@ dialog.caseiraoCardDialog {
   aspect-ratio: 1.62;
   min-height: 150px;
   padding: clamp(11px, 4.4vw, 23px);
-  border: 1px solid #957853;
+  border: 1px solid #d05803;
   border-radius: clamp(11px, 4vw, 17px);
   background:
-    repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at 22% -16%, #66615b 0, #2c2a29 30%, transparent 58%),
-    linear-gradient(156deg, #242424, #101010 57%, #22211f);
-  color: #f5d5a7;
-  box-shadow: inset 0 0 0 1px #070606, inset 0 2px 1px #fff3, 0 7px 15px #1b181734;
+    repeating-linear-gradient(0deg, #fff3e008 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 22% -16%, #755d4c 0, #402413 30%, transparent 58%),
+    linear-gradient(156deg, #391c0d, #1a0d06 57%, #351b0c);
+  color: #ffd2a9;
+  box-shadow: inset 0 0 0 1px #0b0602, inset 0 2px 1px #fff3e033, 0 7px 15px #27140934;
 }
 .caseiraoBlackIdentity {
   display: grid;
@@ -362,7 +362,7 @@ dialog.caseiraoCardDialog {
 }
 .caseiraoBlackIdentity strong, .caseiraoBlackIdentity span, .caseiraoBlackDetails {
   text-transform: uppercase;
-  text-shadow: 0 1px 2px #000b;
+  text-shadow: 0 1px 2px #000000bb;
 }
 .caseiraoBlackChip {
   display: block;
@@ -372,13 +372,13 @@ dialog.caseiraoCardDialog {
   left: clamp(11px, 4.4vw, 23px);
   width: clamp(32px, 13vw, 60px);
   aspect-ratio: 1.4;
-  border: 1px solid #906a38;
+  border: 1px solid #bc5004;
   border-radius: 5px;
   background:
-    linear-gradient(90deg, transparent 30%, #614828a0 30% 32%, transparent 32% 67%, #614828a0 67% 69%, transparent 69%),
-    repeating-linear-gradient(0deg, transparent 0 22%, #72562f8c 23% 25%),
-    linear-gradient(125deg, #cba367, #fff0c8 51%, #a4753f);
-  box-shadow: inset 0 1px 1px #fff8, 0 2px 5px #0009;
+    linear-gradient(90deg, transparent 30%, #7f3808a0 30% 32%, transparent 32% 67%, #7f3808a0 67% 69%, transparent 69%),
+    repeating-linear-gradient(0deg, transparent 0 22%, #9741078c 23% 25%),
+    linear-gradient(125deg, #ff8a35, #fcefdd 51%, #d35903);
+  box-shadow: inset 0 1px 1px #fff3e088, 0 2px 5px #00000099;
 }
 .caseiraoBlackDetails {
   display: grid;
@@ -394,7 +394,7 @@ dialog.caseiraoCardDialog {
   position: absolute;
   inset: -9px 0 auto;
   height: 11px;
-  background: linear-gradient(90deg, #8d6845, #e7bd88 55%, #af8254);
+  background: linear-gradient(90deg, #ba4f05, #ffb378 55%, #e96101);
   clip-path: polygon(0 90%, 43% 90%, 50% 0, 100% 0, 100% 10%, 50.5% 10%, 43.5% 100%, 0 100%);
 }
 .caseiraoBlackHolder {
@@ -417,7 +417,7 @@ dialog.caseiraoCardDialog {
 }
 .caseiraoBlackFigure figcaption {
   margin-top: 7px;
-  color: #53555b;
+  color: #69503f;
   font-size: 12px;
   text-align: center;
 }
@@ -430,15 +430,15 @@ dialog.caseiraoCardDialog {
 }
 .caseiraoCardBalance > div {
   padding: 10px;
-  background: #f6f3ef;
-  border: 1px solid #e5ded7;
+  background: #fef2df;
+  border: 1px solid #ebdecb;
   border-radius: 9px;
 }
-.caseiraoCardBalance dt { color: #53505a; font-size: 12px; line-height: 1.3; }
-.caseiraoCardBalance dd { color: #24252b; font-size: 17px; font-weight: 800; margin: 4px 0 0; }
+.caseiraoCardBalance dt { color: #664c3c; font-size: 12px; line-height: 1.3; }
+.caseiraoCardBalance dd { color: #3b1e0e; font-size: 17px; font-weight: 800; margin: 4px 0 0; }
 .caseiraoCardDialog .caseiraoCardAccount .caseiraoCardPixNotice {
-  background: #fbf1e7;
-  color: #573725;
+  background: #fef1de;
+  color: #672f0a;
 }
 .caseiraoCardPixPanel > p:empty { display: none; }
 
@@ -452,14 +452,14 @@ dialog.caseiraoCardDialog {
   height: 96px;
   object-fit: contain;
   border-radius: 12px;
-  background: #f3f4f6;
+  background: #fff3e0;
 }
 .caseiraoCardRequestDialog .caseiraoCardPhotoPreview button {
   padding: 8px 12px;
-  border: 1px solid #d5d7dc;
+  border: 1px solid #e4d5c3;
   border-radius: 10px;
-  background: #fff;
-  color: #222;
+  background: #fff3e0;
+  color: #371b0c;
 }
 .caseiraoCardRequestDialog input[type="file"] {
   font-size: .8rem;
@@ -470,20 +470,20 @@ dialog.caseiraoCardDialog {
   padding: 14px;
   margin: 0;
   border-radius: 14px;
-  background: linear-gradient(125deg, #10254a, #113d88);
-  color: #fff;
+  background: linear-gradient(125deg, #3b1f0e, #5e380b);
+  color: #fff3e0;
 }
 .caseiraoCardAccount .caseiraoCardBalance > div:first-child {
-  background: linear-gradient(125deg, #10254a, #113d88);
+  background: linear-gradient(125deg, #3b1f0e, #5e380b);
 }
-.caseiraoCardAccount .caseiraoCardBalance > div:first-child :is(dt, dd) { color: #fff; }
+.caseiraoCardAccount .caseiraoCardBalance > div:first-child :is(dt, dd) { color: #fff3e0; }
 .caseiraoCardAccount .caseiraoCardBalance > div:first-child dd {
   font-size: clamp(1.2rem, 5vw, 2rem);
   overflow-wrap: anywhere;
 }
 .caseiraoCardAccount .caseiraoInvoice {
-  background: #244777;
-  color: #fff;
+  background: #643e0a;
+  color: #fff3e0;
   border-radius: 14px;
   padding: 12px;
 }
@@ -497,31 +497,31 @@ dialog.caseiraoCardDialog {
 }
 .caseiraoInvoice > summary::-webkit-details-marker { display: none; }
 .caseiraoInvoice summary:focus-visible,
-.caseiraoInvoiceHistory summary:focus-visible { outline: 3px solid #81bfff; outline-offset: 3px; }
+.caseiraoInvoiceHistory summary:focus-visible { outline: 3px solid #f5ad01; outline-offset: 3px; }
 .caseiraoInvoiceStatus {
   border-radius: 999px;
   padding: 4px 8px;
   font-size: .75rem;
   font-weight: 800;
-  background: #ffd27a;
-  color: #3a2500;
+  background: #ffd0a6;
+  color: #3e2212;
 }
-.caseiraoInvoiceStatus[data-status="late"] { background: #ffd9db; color: #721c25; }
-.caseiraoInvoiceStatus[data-status="paid"] { background: #d4f3df; color: #14562d; }
+.caseiraoInvoiceStatus[data-status="late"] { background: #eee0ce; color: #6f2117; }
+.caseiraoInvoiceStatus[data-status="paid"] { background: #f6ead7; color: #6b420a; }
 .caseiraoInvoiceDetailsLabel {
   grid-column: 1 / -1;
   padding: 10px;
   text-align: center;
   border-radius: 10px;
-  background: #174fce;
+  background: #7d5109;
   font-weight: 800;
 }
-.caseiraoInvoice[open] .caseiraoInvoiceDetailsLabel { background: #18365d; }
+.caseiraoInvoice[open] .caseiraoInvoiceDetailsLabel { background: #4a2f1f; }
 .caseiraoInvoiceBreakdown {
   border-radius: 10px;
   padding: 12px;
   margin: 10px 0;
-  background: #18365d;
+  background: #4a2f1f;
 }
 .caseiraoInvoiceBreakdown h4 { margin: 0; }
 .caseiraoInvoiceBreakdown dl {
@@ -532,14 +532,14 @@ dialog.caseiraoCardDialog {
 }
 .caseiraoInvoiceBreakdown dd { margin: 0; font-weight: 750; }
 .caseiraoInvoiceBreakdown small { overflow-wrap: anywhere; }
-.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess { background: #174fce; }
-.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess:hover { background: #103ca4; }
-.caseiraoCardDialog .caseiraoInvoice .caseiraoCardPixPanel { color: #10254a; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess { background: #7d5109; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardAccess:hover { background: #643d0a; }
+.caseiraoCardDialog .caseiraoInvoice .caseiraoCardPixPanel { color: #3b1f0e; }
 .caseiraoInvoiceHistory > summary { cursor: pointer; padding: 10px; font-weight: 750; }
 .caseiraoInvoiceHistory .caseiraoInvoice + .caseiraoInvoice { margin-top: 8px; }
 .caseiraoCardDialog:has(.caseiraoInvoiceHeading) .caseiraoCardHeader {
-  background: linear-gradient(125deg, #10254a, #113d88);
+  background: linear-gradient(125deg, #3b1f0e, #5e380b);
 }
 .caseiraoCardDialog:has(.caseiraoInvoiceHeading) .caseiraoCardHeader :is(h2, .caseiraoCardBrand) {
-  color: #fff;
+  color: #fff3e0;
 }

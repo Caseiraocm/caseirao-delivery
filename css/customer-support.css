@@ -5,10 +5,10 @@
   gap: 8px;
   min-height: 44px;
   padding: 8px 13px;
-  border: 1px solid #31534d;
+  border: 1px solid #6c440a;
   border-radius: 12px;
-  background: #143d36;
-  color: #fff;
+  background: #4b3020;
+  color: #fff3e0;
   font: inherit;
   font-weight: 750;
   cursor: pointer;
@@ -17,9 +17,9 @@
 #menuSupport {
   position: relative;
   margin-inline-start: auto;
-  border-color: #e6be72;
-  background: #ffdfa0;
-  color: #12332d;
+  border-color: #ffb378;
+  background: #ffddbc;
+  color: #432616;
 }
 
 #menuSupport svg, .trackSupport svg, .supportMode svg {
@@ -41,11 +41,11 @@
   inset: calc(100% + 8px) 0 auto auto;
   width: max-content;
   padding: 7px 11px;
-  border: 1px solid #d9e1db;
+  border: 1px solid #ebdecb;
   border-radius: 9px;
-  background: #fff;
-  color: #12332d;
-  box-shadow: 0 3px 12px #0b302b18;
+  background: #fff3e0;
+  color: #432616;
+  box-shadow: 0 3px 12px #40241318;
   font-size: .79rem;
   line-height: 1.25;
   pointer-events: none;
@@ -80,10 +80,10 @@
     padding: 0;
     margin: 0;
     border-radius: 14px;
-    border-color: #254b42;
-    background: #103831;
-    color: #ffdf9e;
-    box-shadow: 0 3px 12px #12332d30;
+    border-color: #623b0a;
+    background: #472b1b;
+    color: #ffdcbb;
+    box-shadow: 0 3px 12px #43261630;
     touch-action: none;
     user-select: none;
   }
@@ -119,21 +119,21 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   max-height: 85dvh;
   box-sizing: border-box;
   padding: 0;
-  border: 1px solid #d9e2dc;
+  border: 1px solid #ecdecb;
   border-radius: 20px;
-  background: #fcfdfa;
-  color: #13332d;
-  box-shadow: 0 16px 56px #102e2840;
+  background: #fff3e0;
+  color: #432616;
+  box-shadow: 0 16px 56px #3e221240;
 }
 
-#customerSupportDialog::backdrop { background: #102c2764; }
+#customerSupportDialog::backdrop { background: #3c201064; }
 
 #customerSupportDialog header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 14px 16px;
-  border-bottom: 1px solid #e0e7e1;
+  border-bottom: 1px solid #f1e3d1;
 }
 
 #customerSupportDialog h2 { margin: 0; font-size: 1.1rem; }
@@ -170,15 +170,15 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: #ffe0a0;
-  color: #103831;
+  background: #ffddbd;
+  color: #472b1b;
   font-size: .82rem;
   font-weight: 850;
 }
 
 #customerSupportDialog:has(#customerSupportOptions:not([hidden])) [data-chat-close] {
   margin-inline-start: auto;
-  background: #edf2ee;
+  background: #fcefdd;
 }
 
 #customerSupportOptions {
@@ -196,37 +196,37 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   min-height: 64px;
   padding: 10px 12px;
   box-sizing: border-box;
-  border: 1px solid #d9e2dc;
+  border: 1px solid #ecdecb;
   border-radius: 13px;
-  background: #fff;
-  color: #143831;
+  background: #fff3e0;
+  color: #472b1b;
   text-align: start;
   font: inherit;
   line-height: 1.25;
   cursor: pointer;
 }
 
-.supportModeAssistant { border-color: #103831; background: #103831; color: #fff; }
+.supportModeAssistant { border-color: #472b1b; background: #472b1b; color: #fff3e0; }
 .supportModeIcon {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #edf4ef;
-  color: #25554a;
+  background: #fdf1de;
+  color: #6c440a;
 }
 
-.supportModeAssistant .supportModeIcon { background: #ffe0a0; color: #103831; }
+.supportModeAssistant .supportModeIcon { background: #ffddbd; color: #472b1b; }
 .supportMode strong, .supportMode small { display: block; }
 .supportMode strong { font-size: .96rem; }
-.supportMode small { margin-top: 3px; color: #49615a; font-size: .79rem; }
-.supportModeAssistant small { color: #d9e9e1; }
+.supportMode small { margin-top: 3px; color: #805208; font-size: .79rem; }
+.supportModeAssistant small { color: #f1e3d1; }
 .supportMode .supportModeArrow { width: 16px; height: 16px; }
-.supportModeAssistant .supportModeArrow { color: #ffe0a0; }
+.supportModeAssistant .supportModeArrow { color: #ffddbd; }
 
 .supportMode:focus-visible, #customerSupportDialog [data-chat-close]:focus-visible, #menuSupport:focus-visible {
-  outline: 2px solid #967032;
+  outline: 2px solid #c65404;
   outline-offset: 2px;
 }
 
@@ -239,36 +239,36 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   }
 }
 .customerSupportMessages{display:flex;flex-direction:column;gap:10px;overflow:auto;height:min(42dvh,360px);padding:14px 16px}
-.supportBubble{align-self:flex-start;background:#dceee8;border-radius:12px;padding:9px 12px;max-width:85%;overflow-wrap:anywhere}
-.supportBubble.outgoing{align-self:flex-end;background:#f5e8c3}
-.supportBubble strong{display:block;font-size:.74rem;color:#35504b}
+.supportBubble{align-self:flex-start;background:#f5e8d6;border-radius:12px;padding:9px 12px;max-width:85%;overflow-wrap:anywhere}
+.supportBubble.outgoing{align-self:flex-end;background:#f4e7d4}
+.supportBubble strong{display:block;font-size:.74rem;color:#6b420a}
 .supportBubble p{margin:3px 0 0;white-space:pre-wrap}
 #customerSupportDialog .supportTrackingButton{
   display:block;margin-top:9px;padding:9px 12px;min-height:44px;border:0;border-radius:9px;
-  background:#ffad16;color:#231608;font:inherit;font-weight:750;cursor:pointer;
+  background:#ffab69;color:#271409;font:inherit;font-weight:750;cursor:pointer;
 }
-.supportEmpty{color:#53635d}
-#customerSupportDialog form{display:flex;align-items:flex-end;gap:8px;padding:10px 16px 0;border-top:1px solid #ddd9cd}
-#customerSupportDialog textarea{flex:1;min-width:0;max-height:8em;resize:vertical;border:1px solid #a6aaa0;border-radius:8px;padding:10px;font:inherit}
-#customerSupportDialog form button{padding:10px 14px;border:0;border-radius:8px;background:#0b403d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-#customerSupportDialog [role=status]{min-height:1.45em;margin:4px 16px 8px;color:#65401a;font-size:.83rem}
+.supportEmpty{color:#735a4a}
+#customerSupportDialog form{display:flex;align-items:flex-end;gap:8px;padding:10px 16px 0;border-top:1px solid #e5d7c5}
+#customerSupportDialog textarea{flex:1;min-width:0;max-height:8em;resize:vertical;border:1px solid #b8a694;border-radius:8px;padding:10px;font:inherit}
+#customerSupportDialog form button{padding:10px 14px;border:0;border-radius:8px;background:#4e3222;color:#fff3e0;font:inherit;font-weight:700;cursor:pointer}
+#customerSupportDialog [role=status]{min-height:1.45em;margin:4px 16px 8px;color:#783509;font-size:.83rem}
 @media(max-width:640px){
   #customerSupportDialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:19px 19px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
-.customerQueue{margin:10px 0 0;border:1px solid #c39b50;border-radius:13px;background:#fff7e7;text-align:center;padding:12px 10px;color:#183b35}
+.customerQueue{margin:10px 0 0;border:1px solid #ff7b1d;border-radius:13px;background:#fff3e0;text-align:center;padding:12px 10px;color:#4a2f1e}
 .customerQueue small{display:block}
 .customerQueue strong{display:block;margin:3px 0;font-size:clamp(1.06rem,4vw,1.42rem);line-height:1.22}
-.customerQueue p{margin:7px 0 0;font-size:.8rem;color:#4d5752}
+.customerQueue p{margin:7px 0 0;font-size:.8rem;color:#69503f}
 .queueStops{margin:12px auto 3px;display:flex;align-items:center;justify-content:center;max-width:330px;padding-top:7px}
-.queueDot{display:grid;width:32px;height:34px;flex:0 0 32px;place-items:center;color:#185348;font-weight:800}
+.queueDot{display:grid;width:32px;height:34px;flex:0 0 32px;place-items:center;color:#69410a;font-weight:800}
 .queueDot svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.queueDot.done{color:#5d765e}
-.queueDot.next{color:#fff;background:#13725d;border-radius:50%;animation:queuePulse 2.6s ease-out infinite}
-.queueLine{height:2px;min-width:2px;flex:1 1 27px;max-width:32px;background:#c3ab73}
+.queueDot.done{color:#996507}
+.queueDot.next{color:#fff3e0;background:#8a5b08;border-radius:50%;animation:queuePulse 2.6s ease-out infinite}
+.queueLine{height:2px;min-width:2px;flex:1 1 27px;max-width:32px;background:#ff9241}
 .queueNextStep{position:relative}
 .queueBike{position:absolute;z-index:1;left:0;top:-17px;font-size:16px;animation:queueMotorbike 2.6s ease-out infinite}
 @keyframes queueMotorbike{0%{transform:translateX(-19px);opacity:.35}65%,100%{transform:translateX(6px);opacity:1}}
-@keyframes queuePulse{0%,100%{box-shadow:0 0 0 0 #13725d35}65%{box-shadow:0 0 0 6px #13725d00}}
+@keyframes queuePulse{0%,100%{box-shadow:0 0 0 0 #8a5b0835}65%{box-shadow:0 0 0 6px #8a5b0800}}
 @media(prefers-reduced-motion:reduce){.queueBike,.queueDot.next{animation:none}}
 
 #customerSupportDialog [hidden]{display:none!important}
@@ -276,12 +276,12 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
 #customerSupportDialog form svg { display: none; }
 
 #customerSupportDialog:has(#orderAssistantLog:not([hidden])) {
-  --chat-bg: #111011;
-  --chat-panel: #211d1e;
-  --chat-text: #fff3e7;
-  --chat-muted: #cfc0b7;
-  --chat-line: #4c4140;
-  --chat-accent: #ffad16;
+  --chat-bg: #1a0d06;
+  --chat-panel: #30180b;
+  --chat-text: #fff3e0;
+  --chat-muted: #d0c0ae;
+  --chat-line: #583e2d;
+  --chat-accent: #ffab69;
   display: none;
   width: min(100% - 32px, 480px);
   height: min(88dvh, 780px);
@@ -291,7 +291,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   color: var(--chat-text);
   border: 1px solid var(--chat-line);
   border-radius: 22px;
-  box-shadow: 0 24px 80px #000a;
+  box-shadow: 0 24px 80px #000000aa;
 }
 
 #customerSupportDialog[open]:has(#orderAssistantLog:not([hidden])) {
@@ -299,7 +299,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   grid-template-rows: auto minmax(0, 1fr) auto auto auto;
 }
 
-#customerSupportDialog:has(#orderAssistantLog:not([hidden]))::backdrop { background: #090606b3; }
+#customerSupportDialog:has(#orderAssistantLog:not([hidden]))::backdrop { background: #0b0602b3; }
 
 #customerSupportDialog:has(#orderAssistantLog:not([hidden])) header {
   display: grid;
@@ -365,7 +365,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
 
 #orderAssistantLog > * { flex-shrink: 0; }
 #orderAssistantLog .supportBubble {
-  background: #2d2728;
+  background: #3e2211;
   color: var(--chat-text);
   max-width: 87%;
   border-radius: 15px 15px 15px 4px;
@@ -375,7 +375,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
 }
 #orderAssistantLog .supportBubble.outgoing {
   background: var(--chat-accent);
-  color: #191107;
+  color: #1d0f07;
   border-radius: 15px 15px 4px 15px;
 }
 #orderAssistantLog .supportBubble strong {
@@ -390,7 +390,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
 .assistantOrder {
   padding: 14px;
   border-radius: 16px;
-  border: 1px solid #382f30;
+  border: 1px solid #462b1a;
   background: var(--chat-panel);
   overflow-wrap: anywhere;
 }
@@ -459,7 +459,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   grid-column: 1 / -1;
   min-height: 45px;
   background: var(--chat-accent);
-  color: #191107;
+  color: #1d0f07;
   font-size: 1rem;
   font-weight: 800;
 }
@@ -473,7 +473,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   align-items: center;
   gap: 5px;
   align-self: flex-start;
-  background: #2d2728;
+  background: #3e2211;
   color: var(--chat-muted);
   border-radius: 12px;
   padding: 7px 10px;
@@ -551,7 +551,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   outline-offset: -2px;
 }
 #orderAssistantChoices[data-layout=review] .assistantChoice:first-child:focus-visible {
-  outline-color: #191107;
+  outline-color: #1d0f07;
   outline-offset: -4px;
 }
 #customerSupportDialog [type=submit]:disabled,
@@ -584,10 +584,10 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
   width: auto;
   min-height: 40px;
   padding: .4rem .65rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #e0d2bf;
   border-radius: .6rem;
-  color: #182230;
-  background: #f8fafc;
+  color: #351b0c;
+  background: #fff3e0;
 }
 .chatMediaPreview, .chatMediaTools audio { display: block; max-width: 100%; }
 .chatMediaPreview { margin-top: .35rem; border-radius: .5rem; }
@@ -601,7 +601,7 @@ body:has(#customerSupportDialog[open]) #menuSupport { visibility: hidden; }
 #customerSupportDialog .chatIdentification input {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #e0d2bf;
   border-radius: .65rem;
   padding-inline: .75rem;
   font: inherit;
