@@ -159,3 +159,7 @@ body.cardapioBalcao.caseiraoPetroleo #cartBtn :is(#cartLabel, #cartTotal),
 body.cardapioBalcao.caseiraoPetroleo #menuSupport .supportEntryCopy {
   color: var(--caseirao-preto) !important;
 }
+
+.caseiraoCardDialog .caseiraoCardHeader #caseiraoCardHeading {
+  color: var(--caseirao-marrom);
+}
