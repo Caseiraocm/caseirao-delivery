@@ -154,8 +154,8 @@
   async function storefront() {
     const data=await api('view');
     if(!data.id&&!data.winner)return;
-    const section=el('section',null,{className:'desafio-bairros desafio-banner'});
-    const anchor=document.querySelector('.searchShell')||document.querySelector('main > section.quick');
+    const section=el(data.winner?'section':'details',null,{className:'desafio-bairros desafio-banner'});
+    const anchor=document.querySelector('#cats')||document.querySelector('.searchShell')||document.querySelector('main > section.quick');
     if(anchor)anchor.after(section);
     else (document.querySelector('main')||document.body).prepend(section);
     if(data.winner) {
@@ -168,13 +168,30 @@
     }
     const [savedCampaign,savedNeighborhood]=(takeStorage('desafio_invite')||'').split('|');
     const invite=savedCampaign===data.id?data.neighborhoods.find(n=>n.id===savedNeighborhood):null;
-    section.append(el('h2',invite?'Bora torcer por '+invite.name+'?':'Desafio dos Bairros'));
+    const title=invite?'Bora torcer por '+invite.name+'?':'Desafio dos Bairros';
+    const summary=el('summary',null,{className:'desafio-summary'});
+    const trophy=el('span',null,{className:'desafio-trophy'});
+    trophy.setAttribute('aria-hidden','true');
+    trophy.append(el('span','🏆'));
+    const heading=el('span',null,{className:'desafio-heading'});
+    heading.append(el('strong',title),el('small','Frete grátis pro bairro campeão'));
+    const action=el('span',data.finished?'Ver resultado':'Participar',{className:'desafio-action'});
+    const chevron=el('span','⌄',{className:'desafio-chevron'});
+    chevron.setAttribute('aria-hidden','true');
+    action.append(chevron);
+    summary.append(trophy,heading,action);
+    const panel=el('div',null,{className:'desafio-panel'});
+    section.append(summary,panel);
     const lead=data.finished?'Resultado em breve':data.leader?data.leader+' está na liderança':'Desafio em andamento';
-    section.append(el('strong',lead),el('p','Frete grátis para o bairro campeão. Resultado em '+date(data.ends_at)+'.'));
+    panel.append(el('strong',lead),el('p','Encerramento em '+date(data.ends_at)+'.'));
     if(data.finished)return;
-    if(invite)section.append(el('p','Seu pedido conta para o bairro da entrega.'));
-    const select=label(section,'Seu bairro',choice(data.neighborhoods,'Selecione seu bairro'));
-    if(invite)select.value=invite.id;
+    if(invite)panel.append(el('p','Seu pedido conta para o bairro da entrega.'));
+    const select=label(panel,'Seu bairro',choice(data.neighborhoods,'Selecione seu bairro'));
+    const storageKey='desafio_bairro_entrega';
+    const [selectedCampaign,storedId]=(takeStorage(storageKey)||'').split('|');
+    let selectedId=selectedCampaign===data.id&&data.neighborhoods.some(n=>n.id===storedId)?storedId:'';
+    select.value=selectedId||invite?.id||'';
+    window.caseiraoChallengeDeliveryNeighborhood=()=>Date.now()<Date.parse(data.ends_at)?selectedId:'';
     const share=el('a','Convidar no WhatsApp',{className:'desafio-share',target:'_blank',rel:'noopener noreferrer'});
     function updateLink() {
       const selected=data.neighborhoods.find(n=>n.id===select.value);
@@ -182,9 +199,14 @@
       else share.removeAttribute('href');
       share.setAttribute('aria-disabled',String(!selected));
     }
-    select.addEventListener('change',updateLink); updateLink();
-    section.append(share);
-    const progress=el('p'); progress.setAttribute('role','status'); section.append(progress);
+    select.addEventListener('change',()=>{
+      selectedId=select.value;
+      takeStorage(storageKey,data.id+'|'+selectedId);
+      updateLink();
+    });
+    updateLink();
+    panel.append(share);
+    const progress=el('p'); progress.setAttribute('role','status'); panel.append(progress);
     async function refresh() {
       const tracking=takeStorage('desafio_tracking');
       if(!tracking)return;
