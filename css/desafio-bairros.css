@@ -16,3 +16,70 @@ dialog.desafio-dialog{width:min(570px,calc(100% - 24px));max-height:calc(100dvh 
 .desafio-dialog fieldset{border:1px solid #e4cfb4;border-radius:9px;margin:10px 0}
 .desafio-dialog input[type=checkbox]{margin-left:10px}
 .desafio-fallback{padding:4px 16px}
+
+details.desafio-banner {
+  padding: 0;
+  border: 1px solid #efdbad;
+  background: #fffbf2;
+}
+.desafio-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 74px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.desafio-summary::-webkit-details-marker { display: none; }
+.desafio-summary:focus-visible {
+  outline: 2px solid #9b5500;
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+.desafio-trophy {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #ffe6a1;
+  font-size: 23px;
+}
+.desafio-trophy span { animation: desafio-trophy 3s ease-in-out infinite; }
+.desafio-heading { flex: 1; min-width: 0; }
+.desafio-heading strong, .desafio-heading small { display: block; line-height: 1.2; }
+.desafio-heading strong { font-size: 1rem; }
+.desafio-heading small { margin-top: 4px; color: #6b472f; font-size: .78rem; }
+.desafio-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: #ffbf21;
+  font-size: .75rem;
+  font-weight: 800;
+}
+.desafio-chevron { transition: transform .2s; }
+.desafio-banner[open] .desafio-chevron { transform: rotate(180deg); }
+.desafio-panel {
+  border-top: 1px solid #efdbad;
+  padding: 12px 14px 15px;
+  animation: desafio-panel .22s ease-out;
+}
+@keyframes desafio-trophy {
+  0%, 75%, 100% { transform: rotate(0); }
+  82% { transform: translateY(-3px) rotate(-9deg); }
+  90% { transform: translateY(-3px) rotate(8deg); }
+}
+@keyframes desafio-panel {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desafio-trophy span, .desafio-panel { animation: none; }
+  .desafio-chevron { transition: none; }
+}
