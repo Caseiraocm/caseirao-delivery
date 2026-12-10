@@ -1,0 +1,33 @@
+.caseirao-watermark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  color: #62676e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.caseirao-watermark img {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .72;
+}
+
+.caseirao-watermark--central {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+@media print {
+  .caseirao-watermark {
+    display: none;
+  }
+}
