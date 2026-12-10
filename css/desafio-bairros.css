@@ -1,0 +1,18 @@
+.desafio-bairros{--desafio-ink:#3a1d0d;--desafio-gold:#ffb400;--desafio-paper:#fff3e0;color:var(--desafio-ink);font:inherit}
+.desafio-banner{background:var(--desafio-paper);border:1px solid #ead3ae;border-left:5px solid var(--desafio-gold);border-radius:16px;padding:14px 16px;margin:12px 0}
+.desafio-bairros h2{font-size:clamp(1.2rem,4.2vw,1.65rem);line-height:1.2;color:inherit;margin:0 0 5px}
+.desafio-bairros p{margin:5px 0 9px;color:inherit}
+.desafio-bairros label{display:block;margin:8px 0}
+.desafio-bairros select,.desafio-bairros input:not([type=checkbox]){display:block;width:100%;min-height:42px;margin-top:4px;padding:8px;border:1px solid #aa8b6c;border-radius:8px;background:white;color:inherit;font:inherit}
+.desafio-bairros button,.desafio-share{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 14px;border:0;border-radius:9px;background:var(--desafio-gold);color:#321907;text-decoration:none;font:inherit;font-weight:750;cursor:pointer;margin:4px 4px 4px 0}
+.desafio-share[aria-disabled=true]{opacity:.5;cursor:default}
+.desafio-bairros [role=status]:empty{display:none}
+.desafio-bairros [role=status]{font-weight:700;margin-top:8px}
+dialog.desafio-dialog{width:min(570px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:16px;overflow:auto;border:0;border-radius:16px;background:#fff9f0}
+.desafio-dialog::backdrop{background:#221308a6}
+.desafio-dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.desafio-dialog table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}
+.desafio-dialog :is(th,td){padding:6px 4px;border-bottom:1px solid #e4cfb4}
+.desafio-dialog fieldset{border:1px solid #e4cfb4;border-radius:9px;margin:10px 0}
+.desafio-dialog input[type=checkbox]{margin-left:10px}
+.desafio-fallback{padding:4px 16px}
