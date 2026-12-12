@@ -1,22 +1,55 @@
 .accountEntry {
   display: flex;
   justify-content: flex-end;
-  padding: .5rem 1rem;
+  margin: .75rem 0;
 }
 
+#openCustomerAccount,
+.checkoutAccountLink,
+#customerAccount .accountPrimary {
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #3a1d0d;
+  border-radius: .75rem;
+  background: #3a1d0d;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#openCustomerAccount:focus-visible,
+.checkoutAccountLink:focus-visible,
+#customerAccount button:focus-visible {
+  outline: 2px solid #a44b00;
+  outline-offset: 3px;
+}
+
+.checkoutAccountLink { margin: .5rem 0; }
+
 #customerAccount {
+  box-sizing: border-box;
   width: min(30rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
-  border: 1px solid #dce3e3;
+  overflow: auto;
+  border: 1px solid #dcd5cf;
   border-radius: 1rem;
-  background: white;
-  color: #193238;
+  background: #fff;
+  color: #3a1d0d;
   padding: 1rem;
 }
 
-#customerAccount::backdrop { background: #10242680; }
+#customerAccount::backdrop { background: rgb(30 16 10 / 60%); }
 #customerAccount [hidden] { display: none !important; }
 #customerAccount fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#customerAccount .field { display: grid; gap: .35rem; margin: .65rem 0; }
+#customerAccount .input,
+#customerAccount .select { min-height: 44px; color: #3a1d0d; background: #fff; }
 #customerAccount [role="status"]:empty { display: none; }
-#customerAccount [data-account-signout] { margin-top: .5rem; }
-.checkoutAccountLink { margin: .5rem 0; }
+#customerAccount [data-account-signout] {
+  min-height: 44px;
+  margin-top: .5rem;
+  color: #3a1d0d;
+  border-color: #3a1d0d;
+}
+#customerAccount button:disabled { cursor: wait; opacity: .75; }
