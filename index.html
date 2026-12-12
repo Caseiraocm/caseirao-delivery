@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="./css/roleta.css?v=20261209-paleta-caseirao">
 <script defer src="./js/roleta.js?v=2"></script>
 <script defer src="./js/change-credit.js?v=20261130-troco"></script>
-<script defer src="./js/customer-account.js?v=3"></script>
-<script defer src="./js/app.js?v=20261212-minha-conta-v3"></script>
+<script defer src="./js/customer-account.js?v=4"></script>
+<script defer src="./js/app.js?v=20261212-minha-conta-email"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261209-paleta-caseirao"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=20261209-paleta-caseirao">
@@ -224,10 +224,11 @@
 <dialog id="customerAccount" aria-labelledby="customerAccountTitle">
   <form>
     <div class="head"><h2 id="customerAccountTitle">Minha conta</h2><button type="button" class="x" data-account-close aria-label="Fechar">×</button></div>
-    <label class="field">Celular com DDD<input name="phone" class="input" type="tel" autocomplete="tel" maxlength="20" required></label>
-    <label class="field" hidden>Código recebido por SMS<input name="code" disabled class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+    <label class="field">E-mail<input name="email" class="input" type="email" autocomplete="email" maxlength="254" required></label>
+    <label class="field" hidden>Código recebido por e-mail<input name="code" disabled class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
     <fieldset data-account-profile hidden disabled>
       <label class="field">Nome<input name="name" class="input" autocomplete="name" required maxlength="100"></label>
+      <label class="field">Celular com DDD para contato do pedido<input name="phone" class="input" type="tel" autocomplete="tel" maxlength="20" required></label>
       <p>Salve um endereço se quiser preenchê-lo automaticamente nas entregas.</p>
       <label class="field">Rua ou avenida<input name="street" class="input" autocomplete="address-line1" maxlength="150"></label>
       <label class="field">Número<input name="number" class="input" maxlength="20"></label>
@@ -236,8 +237,8 @@
       <label class="field">Ponto de referência<input name="reference" class="input" maxlength="150"></label>
     </fieldset>
     <p role="status"></p>
-    <button type="submit" class="accountPrimary" disabled>Enviar código por SMS</button>
-    <button type="button" class="ghost" data-account-signout hidden>Trocar número</button>
+    <button type="submit" class="accountPrimary" disabled>Enviar código por e-mail</button>
+    <button type="button" class="ghost" data-account-signout hidden>Trocar e-mail</button>
   </form>
 </dialog>
 </body></html>

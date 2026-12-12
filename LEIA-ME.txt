@@ -1,12 +1,21 @@
-CASEIRÃO BURGER · Clube Pontos nos Destaques
+CASEIRÃO BURGER • MINHA CONTA POR E-MAIL
 
-Publique index.html, sw.js e os arquivos das pastas css e js na
-raiz da branch main do repositório Caseiraocm/caseirao-delivery.
-Mantenha os caminhos css/ e js/. Depois, reabra o cardápio.
+Atualize os arquivos somente no cardápio Delivery, mantendo as pastas
+css e js. O ZIP é uma atualização para a versão que já tem Minha Conta.
 
-O Clube Pontos entra depois do primeiro destaque quando a campanha
-está ativa. Os destaques de produtos continuam no carrossel.
-O botão abre a mesma tela do atalho Clube Pontos.
+No Supabase, confira se Email está ativo e se novos cadastros estão
+permitidos. Em Authentication > Email Templates, inclua o mesmo trecho
+abaixo nos modelos Confirm signup e Magic Link, mantendo quaisquer
+instruções e links que já existam para outros fluxos do projeto.
 
-Esse pacote é só para o cardápio. A Central e o Supabase dispensam
-atualizações para esta mudança.
+<p>Seu código da Minha Conta do Caseirão Burger é <strong>{{ .Token }}</strong>.</p>
+<p>Volte ao cardápio para digitar o código. Se você não pediu acesso, ignore este e-mail.</p>
+
+Para clientes externos à equipe do projeto, configure um serviço SMTP
+no Supabase. O serviço padrão só entrega para membros da equipe e tem
+limite de envio. Consulte as condições do serviço SMTP que escolher.
+
+Teste no cardápio publicado: Minha Conta > enviar código por e-mail >
+confirmar o código > salvar nome, celular e endereço > abrir um pedido
+de entrega e conferir se os campos aparecem preenchidos. Valide também
+um e-mail fora da equipe antes de anunciar o recurso aos clientes.
