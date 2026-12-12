@@ -2,6 +2,7 @@
   const dialog = document.querySelector('#customerAccount');
   const form = dialog.querySelector('form');
   const status = dialog.querySelector('[role="status"]');
+  const emailField = form.elements.email;
   const phoneField = form.elements.phone;
   const codeField = form.elements.code;
   const submit = form.querySelector('[type="submit"]');
@@ -10,38 +11,41 @@
   const addressKeys = ['street', 'number', 'hood', 'complement', 'reference'];
   let client;
   let user;
-  let pendingPhone;
+  let pendingEmail;
   let busy = false;
   let checkout;
 
   function brazilianPhone(value) {
     const digits = value.replace(/\D/g, '');
     const local = digits.startsWith('55') && digits.length === 13 ? digits.slice(2) : digits;
-    return /^[1-9]{2}9\d{8}$/.test(local) ? '+55' + local : null;
+    return /^[1-9]{2}9\d{8}$/.test(local) ? local : null;
   }
 
   function savedProfile() {
-    if (!user?.phone) return null;
+    if (!user?.email && !user?.phone) return null;
     const profile = user.user_metadata?.delivery_profile ?? {};
     const fields = Object.fromEntries(['name', ...addressKeys].map(key =>
       [key, typeof profile[key] === 'string' ? profile[key].slice(0, 150) : '']
     ));
-    return { ...fields, phone: user.phone.replace(/^\+?55/, '') };
+    return { ...fields, phone: brazilianPhone(typeof profile.phone === 'string' ? profile.phone : user.phone || '') || '' };
   }
 
   function render(draft = {}) {
     const profile = savedProfile();
-    phoneField.readOnly = Boolean(profile || pendingPhone);
-    phoneField.value = profile?.phone || pendingPhone || draft.phone || phoneField.value;
-    codeField.closest('label').hidden = !pendingPhone;
-    codeField.required = Boolean(pendingPhone);
-    codeField.disabled = !pendingPhone;
+    emailField.closest('label').hidden = Boolean(profile && !user.email);
+    emailField.disabled = Boolean(profile && !user.email);
+    emailField.readOnly = Boolean(profile || pendingEmail);
+    emailField.value = user?.email || pendingEmail || emailField.value;
+    codeField.closest('label').hidden = !pendingEmail;
+    codeField.required = Boolean(pendingEmail);
+    codeField.disabled = !pendingEmail;
     profileFields.hidden = !profile;
     profileFields.disabled = !profile;
-    signOut.hidden = !profile && !pendingPhone;
-    signOut.textContent = profile ? 'Sair da conta' : 'Trocar número';
-    submit.textContent = profile ? 'Salvar meus dados' : pendingPhone ? 'Confirmar código' : 'Enviar código por SMS';
+    signOut.hidden = !profile && !pendingEmail;
+    signOut.textContent = profile ? 'Sair da conta' : 'Trocar e-mail';
+    submit.textContent = profile ? 'Salvar meus dados' : pendingEmail ? 'Confirmar código' : 'Enviar código por e-mail';
     if (profile) {
+      phoneField.value = profile.phone || draft.phone || '';
       for (const key of ['name', ...addressKeys]) {
         form.elements[key].value = profile[key] || draft[key] || '';
       }
@@ -74,7 +78,7 @@
     if (busy || dialog.open) return;
     checkout = context;
     const draft = context?.draft ?? {};
-    phoneField.value = '';
+    emailField.value = '';
     refreshNeighborhoods(savedProfile()?.hood || draft.hood || '');
     render(draft);
     submit.disabled = true;
@@ -90,7 +94,7 @@
     refreshNeighborhoods(savedProfile()?.hood || draft.hood || '');
     render(draft);
     submit.disabled = !available;
-    if (available) (user ? form.elements.name : pendingPhone ? codeField : phoneField).focus();
+    if (available) (user ? form.elements.name : pendingEmail ? codeField : emailField).focus();
     status.textContent = available ? '' : 'Minha conta está indisponível. Você pode continuar seu pedido.';
   }
 
@@ -110,6 +114,8 @@
         const profile = Object.fromEntries(['name', ...addressKeys].map(key =>
           [key, form.elements[key].value.trim()]
         ));
+        profile.phone = brazilianPhone(phoneField.value);
+        if (!profile.phone) throw new Error('Informe um celular com DDD e nove dígitos.');
         if (!profile.name) throw new Error('Informe seu nome.');
         if (addressKeys.some(key => profile[key]) && !(profile.street && profile.number && profile.hood)) {
           throw new Error('Para salvar o endereço, informe rua, número e bairro.');
@@ -120,35 +126,30 @@
         checkout?.apply(savedProfile());
         render();
         status.textContent = 'Dados salvos para seus próximos pedidos.';
-      } else if (pendingPhone) {
+      } else if (pendingEmail) {
         const { data, error } = await client.auth.verifyOtp({
-          phone: pendingPhone, token: codeField.value.trim(), type: 'sms'
+          email: pendingEmail, token: codeField.value.trim(), type: 'email'
         });
-        if (error || !data.user?.phone) throw new Error('Código inválido ou expirado. Confira ou solicite outro.');
+        if (error || !data.user?.email) throw new Error('Código inválido ou expirado. Confira ou solicite outro.');
         user = data.user;
-        pendingPhone = null;
+        pendingEmail = null;
         codeField.value = '';
         if (user.user_metadata?.delivery_profile?.name) checkout?.apply(savedProfile());
-        else if (checkout) checkout.apply({ ...checkout.draft, phone: savedProfile().phone });
         const draft = user.user_metadata?.delivery_profile?.name ? {} : checkout?.draft;
         refreshNeighborhoods(savedProfile().hood || draft?.hood || '');
         render(draft);
         form.elements.name.focus();
       } else {
-        const phone = brazilianPhone(phoneField.value);
-        if (!phone) throw new Error('Informe um celular com DDD e nove dígitos.');
-        const { error } = await client.auth.signInWithOtp({ phone, options: { channel: 'sms' } });
+        const email = emailField.value.trim();
+        const { error } = await client.auth.signInWithOtp({ email });
         if (error) {
-          if (error.code === 'phone_provider_disabled' || error.code === 'sms_send_failed' || /phone.*(disabled|enabled)/i.test(error.message)) {
-            throw new Error('O acesso por SMS está indisponível no momento. Você pode continuar seu pedido pelo cardápio.');
-          }
-          if (error.status === 429) throw new Error('Aguarde um minuto antes de pedir outro código.');
-          throw new Error('Não foi possível enviar o código. Tente novamente em instantes.');
+          if (error.status === 429) throw new Error('Aguarde alguns minutos antes de pedir outro código.');
+          throw new Error('Não foi possível enviar o e-mail agora. Você pode continuar seu pedido pelo cardápio.');
         }
-        pendingPhone = phone;
+        pendingEmail = email;
         render();
         codeField.focus();
-        status.textContent = 'Código enviado por SMS.';
+        status.textContent = 'Código enviado por e-mail. Confira também a caixa de spam.';
       }
     } catch (error) {
       status.textContent = error instanceof Error ? error.message : 'Tente novamente.';
@@ -167,12 +168,12 @@
         user = null;
         checkout?.clear();
       }
-      pendingPhone = null;
+      pendingEmail = null;
       codeField.value = '';
-      phoneField.value = '';
+      emailField.value = '';
       render();
       status.textContent = '';
-      phoneField.focus();
+      emailField.focus();
     } catch {
       status.textContent = 'Não foi possível sair da conta. Tente novamente.';
     } finally {
