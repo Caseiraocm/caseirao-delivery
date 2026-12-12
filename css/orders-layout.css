@@ -1,0 +1,190 @@
+/* Central de pedidos: hierarquia compacta. Nenhuma regra é aplicada à impressão. */
+@media screen {
+body.teamApp .proAdmin.ca-orders-page .proMain{padding:22px 26px!important}
+body.teamApp .proAdmin.ca-orders-page .proPageTitle{align-items:center!important;margin-bottom:14px!important;gap:12px!important}
+body.teamApp .proAdmin.ca-orders-page .proPageTitle small{display:none!important}
+body.teamApp .proAdmin.ca-orders-page .proPageTitle h1{font-size:26px!important;line-height:1.2!important;margin:0!important}
+body.teamApp .proAdmin.ca-orders-page #proManualOrder{min-height:44px!important;padding:0 18px!important;border-radius:10px!important;background:var(--ca-accent,#ffd23e)!important;color:var(--ca-accent-ink,#20252d)!important;box-shadow:none!important;font-weight:750!important}
+body.teamApp .proAdmin.ca-orders-page .proContent{padding:0 0 20px!important}
+/* Uma única ação de novo pedido, no cabeçalho. O comando original continua disponível. */
+body.teamApp .proAdmin.ca-orders-page #manualOrder{display:none!important}
+body.teamApp .proAdmin.ca-orders-page .proToolbar{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .proToolbar #orderSearch{flex:1!important;min-width:0!important;width:100%!important;min-height:46px!important;height:46px!important;border:1px solid #d9dfe6!important;border-radius:10px!important;padding:0 15px!important;font-size:14px!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .proToolbar .alertControl{flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .alertControlTop{padding:0!important;gap:0!important}
+body.teamApp .proAdmin.ca-orders-page .alertControlTop>div{display:none!important}
+body.teamApp .proAdmin.ca-orders-page #enableAdminAlerts{min-height:42px!important;font-size:11px!important;padding:8px 12px!important;border-radius:9px!important;margin:0!important;box-shadow:none!important;white-space:nowrap!important}
+body.teamApp .proAdmin.ca-orders-page .proFilters{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:0 0 14px!important;margin:0 0 16px!important;border-bottom:1px solid #dfe4eb!important}
+body.teamApp .proAdmin.ca-orders-page .proFilters button{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:40px!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#526174!important;font-size:12px!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .proFilters button:hover{background:#e8edf3!important}
+body.teamApp .proAdmin.ca-orders-page .proFilters button.on{background:#202c3c!important;color:#fff!important;border-color:#202c3c!important}
+body.teamApp .proAdmin.ca-orders-page .ca-filter-count{display:inline-grid!important;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;background:#e6ebf1!important;color:#445369!important;font-size:10px;font-weight:800}
+body.teamApp .proAdmin.ca-orders-page .proFilters button.on .ca-filter-count{background:#ffffff26!important;color:#fff!important}
+body.teamApp .proAdmin.ca-orders-page .cleanEmpty{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:150px!important;padding:30px 18px!important;margin:0 0 16px!important;border:1px dashed #d8dfe7!important;border-radius:12px!important;background:var(--ca-panel,#fff)!important;box-shadow:none!important;text-align:center!important}
+body.teamApp .proAdmin.ca-orders-page .cleanEmpty b{font-size:15px!important;color:var(--ca-panel-ink,#263342)!important}
+body.teamApp .proAdmin.ca-orders-page .cleanEmpty span{font-size:13px!important;color:var(--ca-panel-ink,#738093)!important}
+body.teamApp .proAdmin.ca-orders-page .caseiraoV11Settings{margin:16px 0 0!important;border:1px solid #dfe4eb!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .caseiraoV11SettingsToggle{min-height:46px!important;font-size:12px!important;font-weight:700!important}
+body.teamApp .proAdmin.ca-orders-page .caseiraoV11SettingsBody .ordersTools{display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 0!important;margin:0!important}
+body.teamApp .proAdmin.ca-orders-page .ordersTools button{flex:1 1 180px!important;min-height:42px!important;font-size:11px!important;box-shadow:none!important}
+body.teamApp .proAdmin.ca-orders-page .caseiraoV11SettingsBody .operationHint{font-size:11px!important;line-height:1.5!important;margin:0!important;padding:8px 0!important;border:0!important;background:transparent!important}
+body.teamApp .proAdmin.ca-orders-page :is(.proFilters button,#proManualOrder,#enableAdminAlerts):focus-visible{outline:3px solid #2563eb!important;outline-offset:2px!important}
+@media(max-width:1050px){body.teamApp .proAdmin.ca-orders-page .proMain{padding:18px!important}}
+@media(max-width:540px){body.teamApp .proAdmin.ca-orders-page .proMain{padding:14px 12px!important}body.teamApp .proAdmin.ca-orders-page .proToolbar{flex-wrap:wrap!important;gap:8px!important}body.teamApp .proAdmin.ca-orders-page .proToolbar #orderSearch{flex-basis:100%!important}body.teamApp .proAdmin.ca-orders-page .proPageTitle h1{font-size:23px!important}body.teamApp .proAdmin.ca-orders-page .proFilters{gap:4px!important}body.teamApp .proAdmin.ca-orders-page .proFilters button{padding:7px 9px!important;font-size:11px!important}body.teamApp .proAdmin.ca-orders-page .caseiraoV11SettingsHint{font-size:9px!important;max-width:65%;text-align:right}}
+}
+
+/* Mouse no tablet: controle horizontal sempre visível e botões alinhados. */
+@media screen {
+body.teamApp .proAdmin.ca-orders-page .proContent{min-width:0!important}
+body.teamApp .proAdmin.ca-orders-page .proFilters{position:static!important;inset:auto!important;z-index:auto!important}
+body.teamApp .proAdmin.ca-orders-page .ordersKanban{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;grid-template-columns:repeat(4,minmax(310px,1fr))!important;overflow-x:auto!important;scroll-snap-type:none!important;scrollbar-width:auto!important;scrollbar-color:#7c8ba0 #e4e9f0!important;padding-bottom:14px!important}
+body.teamApp .proAdmin.ca-orders-page .ordersKanban::-webkit-scrollbar{height:14px}
+body.teamApp .proAdmin.ca-orders-page .ordersKanban::-webkit-scrollbar-track{background:#e4e9f0;border-radius:8px}
+body.teamApp .proAdmin.ca-orders-page .ordersKanban::-webkit-scrollbar-thumb{background:#7c8ba0;border:3px solid #e4e9f0;border-radius:8px}
+body.teamApp .ca-board-scroll{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:auto 44px minmax(60px,1fr) 44px;align-items:center;gap:12px;padding:10px 12px;margin:0 0 12px;border:1px solid #dce3ec;border-radius:10px;background:#fff;box-sizing:border-box;color:#334155}
+.ca-board-scroll-label b{display:block;font-size:12px;color:#334155!important}.ca-board-scroll-label small{display:block;margin-top:3px;font-size:10px;color:#64748b!important}
+body.teamApp .proAdmin .ca-board-scroll button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;border:1px solid #d7dfe9;border-radius:8px;background:#f1f5f9;color:#334155!important;font:700 28px/1 system-ui;box-shadow:none;cursor:pointer}
+body.teamApp .proAdmin .ca-board-scroll button:disabled{opacity:.35;cursor:default}
+body.teamApp .proAdmin .ca-board-scroll input[type=range]{appearance:none!important;-webkit-appearance:none!important;display:block;width:100%;min-width:0;min-height:44px!important;height:44px!important;padding:0!important;margin:0!important;box-sizing:border-box;background:transparent!important;border:0!important;cursor:ew-resize;accent-color:#536d91}
+.ca-board-scroll input[type=range]::-webkit-slider-runnable-track{height:10px;border:1px solid #cad4e1;border-radius:8px;background:#e2e8f0}
+.ca-board-scroll input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:48px;height:24px;margin-top:-8px;border:2px solid #fff;border-radius:8px;background:#536d91;box-shadow:0 1px 4px #33415533}
+.ca-board-scroll input[type=range]::-moz-range-track{height:10px;border:1px solid #cad4e1;border-radius:8px;background:#e2e8f0}
+.ca-board-scroll input[type=range]::-moz-range-thumb{width:48px;height:24px;border:2px solid #fff;border-radius:8px;background:#536d91}
+.ca-board-scroll input:disabled{opacity:.4;cursor:default}
+.ca-board-scroll :is(button,input):focus-visible{outline:3px solid #2563eb!important;outline-offset:2px}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:0!important;box-sizing:border-box!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow[hidden]{display:none!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;width:100%!important;min-height:48px!important;height:auto!important;margin:0!important;padding:10px!important;box-sizing:border-box!important;border-radius:9px!important;box-shadow:none!important;font-size:12px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow .statusIcon{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 18px!important;width:18px!important;font-size:17px!important;margin:0!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow .statusText{display:block!important;min-width:0!important;text-align:left!important;font-size:12px!important;line-height:1.35!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow .statusText small{display:none!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusWorkflow .cancelAction{grid-column:1/-1!important;justify-content:center!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .smartOrderFlow{padding:12px!important;border-radius:12px!important;box-sizing:border-box!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .smartFlowTop{flex-wrap:wrap!important;gap:6px!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .smartNextAction{min-width:0!important;width:100%!important;min-height:50px!important;height:auto!important;padding:12px 10px!important;font-size:13px!important;line-height:1.4!important;white-space:normal!important;box-sizing:border-box!important;box-shadow:none!important;border-radius:10px!important}
+body.teamApp .proAdmin.ca-orders-page .orderDetailed .statusAdvancedOptions>summary{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:8px 4px!important;box-sizing:border-box!important}
+@media(max-width:600px){body.teamApp .ca-board-scroll{grid-template-columns:44px minmax(60px,1fr) 44px;gap:8px;padding:8px}.ca-board-scroll-label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.ca-board-scroll-label small{margin:0}}
+}
+
+/* Avisos passivos: sem camada de bloqueio e sem interceptar o mouse/toque. */
+#caseiraoNotices{position:fixed;z-index:2147483000;right:16px;bottom:18px;width:min(360px,calc(100vw - 32px));display:grid;gap:8px;pointer-events:none!important}
+.caseiraoNotice{padding:13px 16px;border:1px solid #d5dde5;border-left:4px solid #4a789e;border-radius:13px;background:#fff;color:#233240;box-shadow:0 5px 22px #18283824;font:600 14px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;pointer-events:none!important}
+.caseiraoNotice.ok{border-left-color:#29945c;background:#f0fbf4;color:#165232}
+.caseiraoNotice.err{border-left-color:#c74343;background:#fff4f4;color:#802828}
+
+@media screen {
+  body.teamApp .proAdmin .ca-order-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0 0;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts > button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid #d9e1eb;
+    border-radius: 10px;
+    background: var(--ca-panel, #fff);
+    color: var(--ca-panel-ink, #263342);
+    box-shadow: none;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts > button > span {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts :is(span, strong, small, i) {
+    color: inherit !important;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts i {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background: #8195ad26;
+    font-size: 16px;
+    font-style: normal;
+  }
+
+  .ca-shortcut-label, .ca-shortcut-detail { font-size: 11px; line-height: 1.2; }
+  .ca-shortcut-label { font-weight: 650; }
+  .ca-shortcut-detail:empty { display: none; }
+  .ca-shortcut-value { font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  [data-order-shortcut="alerts"] .ca-shortcut-value { font-size: 16px; }
+
+  body.teamApp .proAdmin .ca-order-shortcuts > button:hover:enabled,
+  body.teamApp .proAdmin .ca-order-shortcuts > button[aria-pressed="true"] {
+    border-color: #5c7eac;
+    box-shadow: inset 0 0 0 1px #5c7eac;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts > button:disabled { cursor: default; opacity: .65; }
+
+  body.teamApp .proAdmin .ca-order-shortcuts[data-alert-tone="near"] > [data-order-shortcut="alerts"] {
+    background: #fff3cc;
+    color: #664100;
+    border-color: #e8c66f;
+  }
+
+  body.teamApp .proAdmin .ca-order-shortcuts[data-alert-tone="late"] > [data-order-shortcut="alerts"] {
+    background: #ffeded;
+    color: #8e2929;
+    border-color: #eaa3a3;
+  }
+
+  body.teamApp .proAdmin .ca-shortcut-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 10px;
+    padding: 4px 10px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    background: var(--ca-panel, #f3f6fb);
+    color: var(--ca-panel-ink, #263342);
+    font-size: 13px;
+    font-weight: 700;
+    scroll-margin-top: 8px;
+  }
+
+  body.teamApp .proAdmin .ca-shortcut-filter > span { color: inherit !important; }
+
+  body.teamApp .proAdmin .ca-shortcut-filter > button {
+    min-height: 40px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    font-size: 12px;
+  }
+
+  body.teamApp .proAdmin :is(.ca-order-shortcuts button,.ca-shortcut-filter button):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  body.teamApp .proAdmin .orderDetailed.ca-shortcut-hidden { display: none !important; }
+
+  @media (max-width: 700px) {
+    body.teamApp .proAdmin .ca-order-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.teamApp .proAdmin .ca-order-shortcuts > button { padding: 8px; }
+  }
+
+  @media (max-width: 410px) {
+    body.teamApp .proAdmin .ca-order-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
