@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="./css/roleta.css?v=20261209-paleta-caseirao">
 <script defer src="./js/roleta.js?v=2"></script>
 <script defer src="./js/change-credit.js?v=20261130-troco"></script>
-<script defer src="./js/customer-account.js?v=4"></script>
-<script defer src="./js/app.js?v=20261212-minha-conta-email"></script>
+<script defer src="./js/customer-account-email.js"></script>
+<script defer src="./js/app.js?v=20261212-minha-conta-email-r2"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261209-paleta-caseirao"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=20261209-paleta-caseirao">
@@ -224,7 +224,8 @@
 <dialog id="customerAccount" aria-labelledby="customerAccountTitle">
   <form>
     <div class="head"><h2 id="customerAccountTitle">Minha conta</h2><button type="button" class="x" data-account-close aria-label="Fechar">×</button></div>
-    <label class="field">E-mail<input name="email" class="input" type="email" autocomplete="email" maxlength="254" required></label>
+    <label class="field">E-mail<input name="email" aria-describedby="customerAccountEmailHint" class="input" type="email" autocomplete="email" maxlength="254" required></label>
+    <p id="customerAccountEmailHint">Você vai receber um código de acesso neste e-mail.</p>
     <label class="field" hidden>Código recebido por e-mail<input name="code" disabled class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
     <fieldset data-account-profile hidden disabled>
       <label class="field">Nome<input name="name" class="input" autocomplete="name" required maxlength="100"></label>

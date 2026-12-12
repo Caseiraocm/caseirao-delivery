@@ -1,7 +1,13 @@
 CASEIRÃO BURGER • MINHA CONTA POR E-MAIL
 
 Atualize os arquivos somente no cardápio Delivery, mantendo as pastas
-css e js. O ZIP é uma atualização para a versão que já tem Minha Conta.
+css e js. Publique todos os arquivos do ZIP juntos. O index.html aponta
+para js/customer-account-email.js, um caminho novo que evita reaproveitar
+o JavaScript do SMS que ficou guardado no cache.
+
+Depois de publicar, abra o cardápio com internet e atualize a página.
+Em Minha conta, confira se aparece “Enviar código por e-mail”. O celular
+só aparece depois de entrar, como contato para os pedidos.
 
 No Supabase, confira se Email está ativo e se novos cadastros estão
 permitidos. Em Authentication > Email Templates, inclua o mesmo trecho
