@@ -1,248 +1,97 @@
-<!doctype html><html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#3A1D0D"><meta name="description" content="O Caseirão Burger - pedidos online">
-<title>O Caseirão Burger | Peça online</title><link rel="manifest" href="./manifest.webmanifest?v=20261209-paleta-caseirao">
-<script defer src="./js/caseirao-card.js?v=20261207-faturas-azul"></script>
-<link rel="stylesheet" href="./css/caseirao-card.css?v=20261209-paleta-caseirao">
-<script defer src="./js/combo-refrigerantes.js?v=20261120-combo-refrigerantes-v2"></script>
-<script defer src="./js/balcao-carrossel.js?v=balcao-v1"></script>
-<script defer src="./js/order-assistant-ai.js?v=20261122-chat-ia-v1"></script>
-<script defer src="./js/order-assistant.js?v=20261207-promocao-total-v2"></script>
-<script defer src="./js/chat-media.js?v=20261205"></script>
-<script defer src="./js/customer-support.js?v=20261205"></script>
-<script defer src="./js/fidelidade.js?v=20261204-brinde-pedido"></script>
-<script defer src="./js/feedback-thread.js?v=20261128-avaliacoes-abertas"></script>
-<script defer src="./js/feedback.js?v=20261128-avaliacoes-abertas"></script>
-<link rel="stylesheet" href="./css/roleta.css?v=20261209-paleta-caseirao">
-<script defer src="./js/roleta.js?v=2"></script>
-<script defer src="./js/change-credit.js?v=20261130-troco"></script>
-<script defer src="./js/customer-account.js?v=1"></script>
-<script defer src="./js/app.js?v=20261212-minha-conta"></script>
-<link rel="stylesheet" href="./css/customer-account.css?v=1">
-<link rel="stylesheet" href="./css/app.css?v=20261209-paleta-caseirao"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/balcao-carrossel.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/balcao-cardapio.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/customer-support.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/fidelidade.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/fidelidade-aviso.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/feedback.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/feedback-thread.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/cardapio-petroleo.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/menu-home.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/paleta-caseirao.css?v=20261209-paleta-caseirao">
-<link rel="stylesheet" href="./css/oficina-caseirao.css?v=1">
-<script defer data-mode="cardapio" src="./js/oficina-caseirao.js?v=1"></script>
-<link rel="stylesheet" href="./css/desafio-bairros.css?v=2">
-<script defer data-mode="cardapio" src="./js/desafio-bairros.js?v=2"></script>
-<link rel="stylesheet" href="./css/marca-dagua.css?v=1">
-</head><body class="cardapioBalcao caseiraoPetroleo">
-<header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
-  <span class="supportEntryCopy">Falar com o Caseirão</span>
-  <span class="supportInvite" aria-hidden="true">Peça pelo chat</span>
-</button><button id="cartBtn" class="cart" data-empty><span id="cartLabel">Carrinho • 0 itens</span><b id="cartTotal">R$ 0,00</b></button></div></header>
-<div class="storeTicker" role="region" aria-label="Localização e contato"><div class="locationBar"><button type="button" id="storeLocationBtn" class="locationTrigger" aria-haspopup="dialog"><span aria-hidden="true">⌖</span><span><strong>Av. Monsenhor Matheus, 340 · Flores</strong><small>Campo Maior · Veja como chegar e fale com a gente</small></span><span class="locationArrow" aria-hidden="true">›</span></button><a class="contactLink" href="https://wa.me/5586995653888" target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div></div>
-<section id="automaticStoreNotice" class="automaticStoreNotice hidden" role="status" aria-live="polite"></section>
-<main>
-<div class="accountEntry"><button type="button" id="openCustomerAccount" class="ghost" aria-haspopup="dialog" aria-controls="customerAccount">Minha conta</button></div>
-<div class="balcaoCatalog menuHomeFilters">
-<div class="searchShell"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span><input id="search" class="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></div>
-<nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#101720"/>
+<meta name="caseirao-build" content="2026-11-12-modelo2-premium"/>
+<meta name="description" content="Aplicativo interno da equipe e Central ADM do O Caseirão Burger."/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Caseirão"/>
+<link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png"/>
+<link rel="manifest" href="./manifest.webmanifest?v=20261003-professional-v2.1"/>
+<title>Caseirão Equipe</title>
+<link rel="stylesheet" href="./css/base.css?v=20261003-professional-v2.1"/>
+<link rel="stylesheet" href="./css/admin.css?v=20261116-mesas-itens"/>
+<link rel="stylesheet" href="./css/premium-v52.css?v=20261003-professional-v2.1"/>
+<link rel="stylesheet" href="./css/professional.css?v=20261003-professional-v2.2"/>
+<link rel="stylesheet" href="./css/central-compacta.css?v=20261005-v27"/>
+<link rel="stylesheet" href="./css/owner-header.css?v=20261012-proprietarios-v1"/>
+<link rel="stylesheet" href="./css/caseirao-signature-60.css?v=20261020-signature-60"/>
+<link rel="stylesheet" href="./css/login-option2-fix.css?v=20261020-login-option2-v61"/>
+<link rel="stylesheet" href="./css/order-items-v7.css?v=20261117-editar-itens"/>
+<link rel="stylesheet" href="./css/alertas-sonoros-v8.css?v=20261022-v10"/>
+<link rel="stylesheet" href="./css/central-pedidos-primeiro-v11.css?v=20261022-v11"/>
+<link rel="stylesheet" href="./css/pedido-selecionado-v13.css?v=20261022-v13"/>
+<link rel="stylesheet" href="./css/premium-modelo2.css?v=20261113-vibrante-alinhado"/>
+<link rel="stylesheet" href="./css/appearance.css?v=20261116-1"/>
+<link rel="stylesheet" href="./css/orders-layout.css?v=20261118-atalhos"/>
+<link rel="stylesheet" href="./css/finance.css?v=20261117-divisao-vales-v2">
+<link rel="stylesheet" href="./css/staff-consumo.css?v=20261117-divisao-vales-v2">
+<link rel="stylesheet" href="./css/stock.css?v=20261117-estoque-v2">
+<link rel="stylesheet" href="./css/payroll.css?v=20261117-semanal-v1">
+<link rel="stylesheet" href="./css/central-menu.css?v=20261118-menu-v1">
+</head>
+<body class="teamApp">
+<section aria-label="Acesso interno do Caseirão" class="teamLauncher" id="teamHome">
+<div class="teamLauncherCard">
+<div aria-hidden="true" class="teamLogo">CB</div>
+<h1>Caseirão Equipe</h1>
+<p>Escolha sua área para iniciar o expediente.</p>
+<button class="teamChoice" id="teamAdminBtn" type="button"><span class="teamChoiceIcon">⚙️</span><span><strong>Central ADM</strong><small>Gestão completa, relatórios, cardápio e configurações.</small></span></button>
+<button class="teamChoice" id="teamEmployeeBtn" type="button"><span class="teamChoiceIcon">👥</span><span><strong>Acesso da equipe</strong><small>Produção, caixa, entregas e operação do dia.</small></span></button>
+<button class="teamChoice dispatcherAccessChoice" id="teamDispatcherBtn" type="button"><span class="teamChoiceIcon">📦</span><span><strong>Área da despachante</strong><small>Veja os pedidos e avise à central quando estiverem no ponto.</small></span></button>
+<button class="teamInstall" id="teamInstallBtn" type="button">↓ Instalar este aplicativo</button>
+<div class="teamVersion">CENTRAL PROFISSIONAL • MODELO 2 • © O Caseirão Burger</div>
 </div>
-<section class="quick"><button id="promoBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8l8 8-7 7-8-8Z"/><circle cx="8.5" cy="8.5" r=".8"/></svg></span><span>Promoções</span></button><button id="loyaltyBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z"/></svg></span><span>Clube Pontos</span></button><div class="quickBenefits"><button type="button" id="caseiraoCardHome" aria-label="Meu Cartão Caseirão"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span>Meu Cartão</span></button><button id="repeatBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7m-2-7V5m0 5h5"/></svg></span><span>Pedir de novo</span></button><button id="cashbackBtn"><span class="quickIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h14m-3-3 3 3-3 3M20 17H6m3-3-3 3 3 3"/></svg></span><span>Cashback</span></button></div><button id="installBtn" class="hidden">⬇ Instalar</button></section>
-<section id="bestSection" class="best hidden" aria-label="Destaques do cardápio"><div class="bestHead"><div><b id="bestTitle">Destaques</b></div><a class="bestCatalogLink" href="#catalogo">Ver todos <span aria-hidden="true">→</span></a></div><div id="bestTrack" class="bestTrack" tabindex="0" role="group" aria-label="Itens em destaque"></div><div id="bestDots" class="bestDots" aria-hidden="true"></div></section>
-<div hidden inert style="display:none!important">
-<section id="banner" class="balcao-hero" aria-label="Destaques do Caseirão" hidden></section>
-</div>
-
-<div class="balcaoCatalog" id="catalogo">
-<div class="menuHeading" id="menuHeading"><h2>Cardápio</h2></div>
-<section id="products" class="products" aria-labelledby="menuHeading"><div class="loading">Carregando produtos…</div></section>
-<div class="menuSocialArea">
-<nav class="menuSocial" aria-label="Instagram, avaliações e compartilhamento">
-  <a href="https://www.instagram.com/ocaseiraocm/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Caseirão Burger">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
-    Instagram
-  </a>
-  <button type="button" id="openCustomerReview" aria-haspopup="dialog" aria-controls="menuReviewDialog">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9Z"/></svg>
-    Avaliar o Caseirão
-  </button>
-  <button type="button" id="openMenuShare" aria-haspopup="dialog" aria-controls="menuShareDialog">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M6 12H5a1 1 0 0 0-1 1v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a1 1 0 0 0-1-1h-1"/></svg>
-    Compartilhar
-  </button>
-</nav>
-<button type="button" id="openPublicReviews" class="feedbackButton publicReviewsTrigger" aria-haspopup="dialog" aria-controls="publicReviews" hidden>
-  <span class="publicReviewsStar" aria-hidden="true">★</span>
-  <span>Ver avaliações dos clientes</span>
-  <span class="publicReviewsArrow" aria-hidden="true">›</span>
-</button>
-</div>
-
-</div>
-<footer class="siteFooter">
-<div class="caseirao-watermark">
-  <img src="./assets/caseirao-logo-petroleo.webp" width="32" height="32" alt="" decoding="async">
-  <span>Sistema exclusivo do Caseirão Burger</span>
-</div>
-<a href="./privacidade.html?v=20261209-paleta-caseirao">Privacidade</a></footer></main>
-<dialog class="feedbackDialog publicReviewsDialog" id="publicReviews" aria-labelledby="menuFeedbackTitle">
-  <div class="feedbackDialogHeader">
-    <h2 id="menuFeedbackTitle">Avaliações dos clientes</h2>
-    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar avaliações" autofocus>×</button>
-  </div>
-  <div id="publicReviewList" hidden></div>
-  <p id="publicReviewStatus" role="status"></p>
-  <button type="button" id="morePublicReviews" class="feedbackButton" hidden>Ver mais avaliações</button>
-</dialog>
-<dialog id="menuReviewDialog" class="feedbackDialog" aria-labelledby="menuReviewTitle">
-  <div class="feedbackDialogHeader">
-    <h2 id="menuReviewTitle">Avaliar o Caseirão</h2>
-    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar avaliação">×</button>
-  </div>
-  <form id="menuReviewForm">
-    <fieldset>
-      <legend>Nota geral</legend>
-      <div class="feedbackStars">
-        <label><input type="radio" name="rating" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label>
-        <label><input type="radio" name="rating" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label>
-        <label><input type="radio" name="rating" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label>
-        <label><input type="radio" name="rating" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label>
-        <label><input type="radio" name="rating" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label>
-      </div>
-    </fieldset>
-    <label class="field">Comentário (opcional)
-      <textarea name="comment" class="input" rows="3" maxlength="500" placeholder="Conte o que você achou"></textarea>
-    </label>
-    <label class="field">Nome ou apelido (opcional)
-      <input type="text" name="public_name" class="input" maxlength="40" placeholder="Em branco para ficar anônimo">
-    </label>
-    <div class="feedbackHoneypot" aria-hidden="true">
-      <label>Site<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-    </div>
-    <p class="menuReviewNotice">Se aprovada pela equipe, sua avaliação aparece no cardápio com a data, a hora e o nome que você informar.</p>
-    <button type="submit" class="feedbackButton accent">Enviar avaliação</button>
-  </form>
-  <p id="menuReviewStatus" class="feedbackStatus" role="status"></p>
-</dialog>
-<dialog id="reviewDialog" class="feedbackDialog" aria-labelledby="reviewTitle">
-  <div class="feedbackDialogHeader">
-    <h2 id="reviewTitle">Avaliar meu pedido</h2>
-    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar avaliação">×</button>
-  </div>
-  <form id="reviewForm">
-    <div id="reviewCredentials">
-      <p>Confirme os dados abaixo. As notas ficam disponíveis após a entrega ou a retirada do pedido.</p>
-      <label class="field">Código do pedido<input type="text" name="tracking_code" class="input" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: código da confirmação" data-review-step="verify" required></label>
-      <label class="field">WhatsApp usado na compra<input type="tel" name="phone" class="input" maxlength="24" autocomplete="tel" placeholder="DDD + número" data-review-step="verify" required></label>
-    </div>
-    <div id="reviewRatings" hidden>
-      <fieldset><legend>Produtos</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_products" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_products" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
-      <fieldset><legend>Qualidade do lanche</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_quality" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_quality" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
-      <fieldset><legend>Atendimento</legend><div class="feedbackStars"><label><input type="radio" data-review-step="submit" name="rating_service" value="1" aria-label="1 estrela" required><span aria-hidden="true">1 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="2" aria-label="2 estrelas" required><span aria-hidden="true">2 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="3" aria-label="3 estrelas" required><span aria-hidden="true">3 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="4" aria-label="4 estrelas" required><span aria-hidden="true">4 ★</span></label><label><input type="radio" data-review-step="submit" name="rating_service" value="5" aria-label="5 estrelas" required><span aria-hidden="true">5 ★</span></label></div></fieldset>
-      <label class="field">Tipo de feedback
-        <select name="category" class="input" data-review-step="submit">
-          <option value="">Selecione se quiser</option>
-          <option value="elogio">Elogio</option>
-          <option value="sugestao">Sugestão</option>
-          <option value="problema">Problema</option>
-        </select>
-      </label>
-      <label class="field">Comentário opcional
-        <textarea name="comment" class="input" rows="3" maxlength="500" data-review-step="submit" placeholder="Conte como foi, sem incluir telefone ou endereço"></textarea>
-      </label>
-      <label class="field">Primeiro nome ou apelido (opcional)
-        <input type="text" name="public_name" class="input" maxlength="40" autocomplete="off" data-review-step="submit" placeholder="Deixe em branco para ficar anônimo">
-      </label>
-      <label class="feedbackConsent">
-        <input type="checkbox" name="allow_public" data-review-step="submit">
-        <span>Autorizo publicar minhas notas, meu comentário, a data e a hora da avaliação e o nome que informei acima, se tiver preenchido.</span>
-      </label>
-    </div>
-    <p id="reviewStatus" role="status"></p>
-    <button type="submit" class="feedbackButton accent">Consultar meu pedido</button>
-  </form>
-</dialog>
-<dialog id="menuShareDialog" class="feedbackDialog" aria-labelledby="menuShareTitle">
-  <div class="feedbackDialogHeader">
-    <h2 id="menuShareTitle">Compartilhar cardápio</h2>
-    <button type="button" class="feedbackButton" data-close-feedback-dialog aria-label="Fechar compartilhamento">×</button>
-  </div>
-  <div class="menuFeedbackActions">
-    <a id="shareMenuWhatsApp" class="feedbackButton accent" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <button type="button" class="feedbackButton" data-copy-menu>Copiar link</button>
-  </div>
-  <p id="shareStatus" role="status"></p>
-  <details class="menuShareStories">
-    <summary>Instagram Stories</summary>
-    <p>Baixe a arte e use a figurinha Link dos Stories para colar o endereço do cardápio.</p>
-    <a class="feedbackButton" href="./assets/caseirao-cardapio-story.png" download>Baixar arte para Stories</a>
-  </details>
-</dialog>
-<div id="modal"></div>
-<dialog id="customerSupportDialog" aria-labelledby="customerSupportTitle">
-  <header>
-    <span class="assistantBrand" aria-hidden="true"><span class="assistantMark">C</span><span class="assistantBrandName">Caseirão Burger</span></span>
-    <span class="supportMenuMark" aria-hidden="true">CB</span>
-    <h2 id="customerSupportTitle">Atendimento Caseirão</h2>
-    <button type="button" data-chat-close aria-label="Fechar conversa">×</button>
-  </header>
-  <div id="customerSupportOptions" hidden>
-    <button type="button" class="supportMode supportModeAssistant" data-support-mode="assistant">
-      <span class="supportModeIcon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M7 8h10l2 12H5L7 8Z"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/></svg>
-      </span>
-      <span class="supportModeCopy"><strong>Pedir pelo chat</strong><small>Monte seu pedido com o assistente.</small></span>
-      <svg class="supportModeArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
-    <button type="button" class="supportMode" data-support-mode="human">
-      <span class="supportModeIcon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l1.4-4A8 8 0 1 1 21 12Z"/><path d="M9 12h7"/></svg>
-      </span>
-      <span class="supportModeCopy"><strong>Falar com a equipe</strong><small>Converse com um atendente.</small></span>
-      <svg class="supportModeArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
-  </div>
-  <form id="customerSupportIdentification" class="chatIdentification" hidden>
-    <label for="customerSupportName">Seu nome</label>
-    <input id="customerSupportName" name="customer_name" autocomplete="name" required minlength="2" maxlength="80">
-    <button type="submit">Iniciar chat</button>
-  </form>
-  <div class="customerSupportMessages" role="log" aria-label="Mensagens da conversa"></div>
-  <div class="customerSupportMessages" id="orderAssistantLog" role="log" aria-label="Conversa com o assistente" hidden></div>
-  <div id="orderAssistantChoices" aria-label="Opções do assistente" hidden></div>
-  <form id="customerSupportComposer">
-    <textarea name="message" rows="2" maxlength="600" required aria-label="Escreva sua mensagem" placeholder="Escreva sua mensagem"></textarea>
-    <button type="submit" aria-label="Enviar mensagem">
-      <span>Enviar</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
-    </button>
-  </form>
-  <p role="status"></p>
-</dialog>
-<dialog id="customerAccount" aria-labelledby="customerAccountTitle">
-  <form>
-    <div class="head"><h2 id="customerAccountTitle">Minha conta</h2><button type="button" class="x" data-account-close aria-label="Fechar">×</button></div>
-    <label class="field">Celular com DDD<input name="phone" class="input" type="tel" autocomplete="tel" maxlength="20" required></label>
-    <label class="field" hidden>Código recebido por SMS<input name="code" class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
-    <fieldset data-account-profile hidden disabled>
-      <label class="field">Nome<input name="name" class="input" autocomplete="name" required maxlength="100"></label>
-      <p>Salve um endereço se quiser preenchê-lo automaticamente nas entregas.</p>
-      <label class="field">Rua ou avenida<input name="street" class="input" autocomplete="address-line1" maxlength="150"></label>
-      <label class="field">Número<input name="number" class="input" maxlength="20"></label>
-      <label class="field">Bairro<select name="hood" class="select"></select></label>
-      <label class="field">Complemento<input name="complement" class="input" autocomplete="address-line2" maxlength="100"></label>
-      <label class="field">Ponto de referência<input name="reference" class="input" maxlength="150"></label>
-    </fieldset>
-    <p role="status"></p>
-    <button type="submit" class="primary">Enviar código por SMS</button>
-    <button type="button" class="ghost" data-account-signout hidden>Trocar número</button>
-  </form>
-</dialog>
-</body></html>
-
-
-
-
-
+</section>
+<header class="top"><div class="topin"><div class="brand"><div aria-hidden="true" class="brandMark">CB</div><h1 id="storeName">O Caseirão Burger</h1><div class="status" id="storeStatus">Carregando cardápio...</div></div><button class="headbtn" id="trackBtn">Acompanhar</button><button class="headbtn" id="adminBtn">ADM</button></div></header>
+<main class="wrap">
+<div class="banner hide" id="banner"></div>
+<input autocomplete="off" class="search" id="search" placeholder="Buscar no cardápio"/>
+<nav aria-label="Atalhos" class="quicknav"><button class="quickbtn" id="homeBtn">⌂ Início</button><button class="quickbtn promoQuick" id="promotionsBtn">🔥 Promoções</button><button class="quickbtn" id="loyaltyBtn">★ Minha fidelidade</button><button class="quickbtn" id="installBtn">↓ Instalar</button></nav>
+<div class="cats" id="cats"></div>
+<div class="grid" id="products"><div aria-label="Carregando" class="card skeleton"><div class="pic"></div><div class="pc"><div class="name">Carregando...</div><div class="desc">Preparando o cardápio</div></div></div></div>
+<footer class="siteFooter">© 2026 O Caseirão Burger — Todos os direitos reservados.</footer>
+</main>
+<div class="cartbar"><button class="cartbtn" id="cartBtn"><span id="cartLabel">Carrinho • 0 itens</span><span id="cartTotal">R$ 0,00</span></button></div>
+<div id="modalRoot"></div>
+<div aria-hidden="true" class="loadingBar hide" id="loadingBar"></div>
+<script src="./js/config.js?v=20260927-adicionar-itens-v37"></script>
+<script src="./js/foundation.js?v=20261117-estoque-v2"></script>
+<script src="./js/admin.js?v=20261117-avisos-passivos"></script>
+<script src="./js/tables.js?v=20260930-abertura-organizada-v54"></script>
+<script src="./js/team.js?v=20261117-avisos-passivos"></script>
+<script src="./js/delivery.js?v=20260929-remover-finalizadas-v41"></script>
+<script src="./js/operations.js?v=20261117-avisos-passivos"></script>
+<script src="./js/management.js?v=20260930-mesa-addons-v43"></script>
+<script src="./js/runtime-bridge.js?v=20261113-vibrante-alinhado"></script>
+<script src="./js/printing.js?v=20261116-agendamentos"></script>
+<script src="./js/admin-ui.js?v=20261117-semanal-v1"></script>
+<script src="./js/whatsapp-coexistence.js?v=20261012-whatsapp-web-v1"></script>
+<script src="./js/professional-shell.js?v=20261118-menu-v1"></script>
+<script src="./js/central-compacta.js?v=20261113-vibrante-alinhado"></script>
+<script src="./js/owner-header.js?v=20261012-proprietarios-v1"></script>
+<script src="./js/order-items-v7.js?v=20261117-editar-itens"></script>
+<script src="./js/alertas-sonoros-v8.js?v=20261117-editar-itens"></script>
+<script src="./js/central-pedidos-primeiro-v11.js?v=20261022-v11"></script>
+<script src="./js/printing-auto-final-fix.js?v=20261023-auto-print-fix-v1"></script>
+<script src="./js/premium-modelo2.js?v=20261113-imprimir-comanda-bt"></script>
+<script src="./js/appearance.js?v=20261116-1"></script>
+<script src="./js/orders-layout.js?v=20261118-atalhos"></script>
+<script src="./js/agendamentos.js?v=20261116-agendamentos"></script>
+<script src="./js/mesa-pagar-itens.js?v=20261117-avisos-passivos"></script>
+<script src="./js/finance-core.js?v=20261117-semanal-v1"></script>
+<script src="./js/finance-ui.js?v=20261117-recibo-venda-v1"></script>
+<script src="./js/staff-core.js?v=20261117-semanal-v1"></script>
+<script src="./js/staff-consumo.js?v=20261117-semanal-v1"></script>
+<script src="./js/stock-core.js?v=20261117-estoque-v1"></script>
+<script src="./js/stock-ui.js?v=20261117-estoque-v2"></script>
+<script src="./js/payroll-core.js?v=20261118-recibos-rapidos-v2"></script>
+<script src="./js/payroll-ui.js?v=20261118-recibos-rapidos-v1"></script>
+<script src="./js/sale-receipt.js?v=20261118-recibos-rapidos-v1"></script>
+<script src="./js/driver-earnings.js?v=20261117-ganhos-v2"></script>
+</body>
+</html>
