@@ -35,6 +35,7 @@
     phoneField.value = profile?.phone || pendingPhone || draft.phone || phoneField.value;
     codeField.closest('label').hidden = !pendingPhone;
     codeField.required = Boolean(pendingPhone);
+    codeField.disabled = !pendingPhone;
     profileFields.hidden = !profile;
     profileFields.disabled = !profile;
     signOut.hidden = !profile && !pendingPhone;
@@ -42,7 +43,7 @@
     submit.textContent = profile ? 'Salvar meus dados' : pendingPhone ? 'Confirmar código' : 'Enviar código por SMS';
     if (profile) {
       for (const key of ['name', ...addressKeys]) {
-        form.elements[key].value = draft[key] || profile[key];
+        form.elements[key].value = profile[key] || draft[key] || '';
       }
     }
   }
@@ -59,24 +60,37 @@
       return true;
     }).catch(() => false);
 
-  async function open(context) {
-    if (busy) return;
-    checkout = context;
-    const draft = context?.draft ?? {};
+  function refreshNeighborhoods(initialValue) {
     const hood = form.elements.hood;
+    const selected = initialValue ?? (hood.options.length > 1 ? hood.value : savedProfile()?.hood || checkout?.draft?.hood || '');
     hood.replaceChildren(new Option('Selecione o bairro', ''));
     for (const neighborhood of window.caseiraoAccountNeighborhoods?.() ?? []) {
       hood.add(new Option(neighborhood.name, neighborhood.id));
     }
+    hood.value = selected;
+  }
+
+  async function open(context) {
+    if (busy || dialog.open) return;
+    checkout = context;
+    const draft = context?.draft ?? {};
     phoneField.value = '';
+    refreshNeighborhoods(savedProfile()?.hood || draft.hood || '');
     render(draft);
     submit.disabled = true;
     status.textContent = 'Carregando sua conta…';
     dialog.showModal();
-    const available = await ready;
+    let timeout;
+    const available = await Promise.race([
+      ready,
+      new Promise(resolve => { timeout = setTimeout(() => resolve(false), 8000); })
+    ]);
+    clearTimeout(timeout);
     if (!dialog.open) return;
+    refreshNeighborhoods(savedProfile()?.hood || draft.hood || '');
     render(draft);
     submit.disabled = !available;
+    if (available) (user ? form.elements.name : pendingPhone ? codeField : phoneField).focus();
     status.textContent = available ? '' : 'Minha conta está indisponível. Você pode continuar seu pedido.';
   }
 
@@ -110,19 +124,27 @@
         const { data, error } = await client.auth.verifyOtp({
           phone: pendingPhone, token: codeField.value.trim(), type: 'sms'
         });
-        if (error || !data.user) throw new Error('Código inválido ou expirado. Confira ou solicite outro.');
+        if (error || !data.user?.phone) throw new Error('Código inválido ou expirado. Confira ou solicite outro.');
         user = data.user;
         pendingPhone = null;
         codeField.value = '';
         if (user.user_metadata?.delivery_profile?.name) checkout?.apply(savedProfile());
-        else checkout?.apply({ phone: savedProfile().phone }, true);
-        render(user.user_metadata?.delivery_profile?.name ? {} : checkout?.draft);
+        else if (checkout) checkout.apply({ ...checkout.draft, phone: savedProfile().phone });
+        const draft = user.user_metadata?.delivery_profile?.name ? {} : checkout?.draft;
+        refreshNeighborhoods(savedProfile().hood || draft?.hood || '');
+        render(draft);
         form.elements.name.focus();
       } else {
         const phone = brazilianPhone(phoneField.value);
         if (!phone) throw new Error('Informe um celular com DDD e nove dígitos.');
         const { error } = await client.auth.signInWithOtp({ phone, options: { channel: 'sms' } });
-        if (error) throw new Error('Não foi possível enviar o código. Tente novamente em instantes.');
+        if (error) {
+          if (error.code === 'phone_provider_disabled' || error.code === 'sms_send_failed' || /phone.*(disabled|enabled)/i.test(error.message)) {
+            throw new Error('O acesso por SMS está indisponível no momento. Você pode continuar seu pedido pelo cardápio.');
+          }
+          if (error.status === 429) throw new Error('Aguarde um minuto antes de pedir outro código.');
+          throw new Error('Não foi possível enviar o código. Tente novamente em instantes.');
+        }
         pendingPhone = phone;
         render();
         codeField.focus();
@@ -163,5 +185,5 @@
   });
   dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
   document.querySelector('#openCustomerAccount').addEventListener('click', () => open());
-  window.caseiraoCustomerAccount = { savedProfile, open };
+  window.caseiraoCustomerAccount = { savedProfile, open, refreshNeighborhoods };
 })();
