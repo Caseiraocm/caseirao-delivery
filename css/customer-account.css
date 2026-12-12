@@ -1,0 +1,22 @@
+.accountEntry {
+  display: flex;
+  justify-content: flex-end;
+  padding: .5rem 1rem;
+}
+
+#customerAccount {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 1px solid #dce3e3;
+  border-radius: 1rem;
+  background: white;
+  color: #193238;
+  padding: 1rem;
+}
+
+#customerAccount::backdrop { background: #10242680; }
+#customerAccount [hidden] { display: none !important; }
+#customerAccount fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#customerAccount [role="status"]:empty { display: none; }
+#customerAccount [data-account-signout] { margin-top: .5rem; }
+.checkoutAccountLink { margin: .5rem 0; }
