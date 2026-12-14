@@ -944,6 +944,50 @@ body.caseiraoClassico .overlay > .sheet > .productDetail > .productHero {
   height: clamp(104px, 20dvh, 148px) !important;
 }
 
+
+
+/* Old mobile sheet translations must not survive the centered layout. */
+html body.caseiraoClassico dialog.caseiraoCardDialog[open],
+html body.caseiraoClassico .overlay > .sheet:has(> .productDetail) {
+  box-sizing: border-box !important;
+  inset: 0 !important;
+  margin: auto !important;
+  inline-size: min(420px, calc(100vw - 32px)) !important;
+  block-size: fit-content !important;
+  max-block-size: min(520px, 70vh) !important;
+  max-block-size: min(520px, 70dvh) !important;
+  min-block-size: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  animation: none !important;
+  transition: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+html body.caseiraoClassico dialog.caseiraoCardDialog[open] {
+  position: fixed !important;
+}
+
+html body.caseiraoClassico .overlay:has(> .sheet > .productDetail) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html body.caseiraoClassico .overlay > .sheet:has(> .productDetail) {
+  position: absolute !important;
+}
+
 </style>
 </head><body class="cardapioBalcao caseiraoPetroleo caseiraoClassico">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
