@@ -1,0 +1,153 @@
+.caseiraoCardDialog:has(.caseiraoInvoice) {
+  --invoice-ink: #172841;
+  --invoice-muted: #44566e;
+  --invoice-border: #ccd7e4;
+  --invoice-blue: #17457e;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 20px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff !important;
+  color: var(--invoice-ink) !important;
+  border: 1px solid var(--invoice-border);
+  border-radius: 20px;
+}
+
+.caseiraoCardDialog:has(.caseiraoInvoice) :is(.caseiraoCardHeader, .caseiraoCardBody) {
+  background: #fff !important;
+  color: var(--invoice-ink) !important;
+  padding-inline: clamp(12px, 4vw, 24px);
+}
+
+.caseiraoCardDialog:has(.caseiraoInvoice) .caseiraoCardHeader {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--invoice-border);
+}
+
+.caseiraoCardDialog:has(.caseiraoInvoice) .caseiraoCardHeader :is(h2, span, button) {
+  color: var(--invoice-ink) !important;
+}
+
+.caseiraoCardDialog .caseiraoInvoice {
+  min-width: 0;
+  padding: clamp(10px, 3vw, 16px);
+  background: #fff !important;
+  color: var(--invoice-ink) !important;
+  border: 1px solid var(--invoice-border);
+  border-radius: 16px;
+}
+
+.caseiraoCardDialog .caseiraoInvoice > summary {
+  background: #fff !important;
+  color: var(--invoice-ink) !important;
+}
+
+.caseiraoCardDialog .caseiraoInvoiceBreakdown,
+.caseiraoCardDialog .caseiraoCardPixPanel {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-block: 12px;
+  padding: clamp(12px, 3.5vw, 18px);
+  background: #f4f7fc !important;
+  color: var(--invoice-ink) !important;
+  border: 1px solid var(--invoice-border);
+  border-radius: 12px;
+}
+
+.caseiraoCardDialog .caseiraoInvoiceBreakdown :is(h4, dt, dd, small) {
+  color: inherit !important;
+}
+
+.caseiraoCardDialog .caseiraoInvoiceBreakdown dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 8px 12px;
+}
+
+.caseiraoCardDialog .caseiraoInvoiceBreakdown dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.caseiraoCardDialog .caseiraoInvoiceBreakdown small {
+  overflow-wrap: anywhere;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel [hidden],
+.caseiraoCardDialog .caseiraoCardPixPanel[hidden],
+.caseiraoCardDialog .caseiraoCardPixPanel p:empty {
+  display: none !important;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel form,
+.caseiraoCardDialog .caseiraoCardPixPanel label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel form {
+  gap: 14px;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel label {
+  color: var(--invoice-ink) !important;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #869bb6 !important;
+  border-radius: 9px;
+  background: #fff !important;
+  color: var(--invoice-ink) !important;
+  font-size: 16px;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel p,
+.caseiraoCardDialog .caseiraoCardPixNotice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #e8effa !important;
+  color: var(--invoice-ink) !important;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.caseiraoCardDialog .caseiraoCardPixPanel > p:first-child {
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.caseiraoCardDialog .caseiraoInvoice :is(.caseiraoCardPixAction, .caseiraoCardPixPanel .caseiraoCardAccess) {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 9px;
+  background: var(--invoice-blue) !important;
+  color: #fff !important;
+}
+
+.caseiraoCardDialog .caseiraoInvoice :is(button, input, select):focus-visible {
+  outline: 2px solid #17457e;
+  outline-offset: 2px;
+}
