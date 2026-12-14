@@ -242,14 +242,9 @@
     const phone=form.elements.namedItem('phone');
     const submit=form.querySelector('button');
     const signout=dialog.querySelector('[data-card-signout]');
-    const cardLimit=dialog.querySelector('[data-black-limit]');
-    const sampleCaption=dialog.querySelector('[data-black-sample]');
-    const sampleLimit=cardLimit.textContent;
+    const sampleCaption=dialog.querySelector('[data-card-preview-caption]');
 
-    function renderBlackCard(account){
-      cardLimit.textContent=account
-        ? (Number.isSafeInteger(account.credit_limit)?money(account.credit_limit):'—')
-        : sampleLimit;
+    function showCardPreview(account){
       sampleCaption.hidden=Boolean(account);
     }
 
@@ -267,7 +262,7 @@
         if(!result.ok){
           if(result.status===401&&!usingCode&&token===code){
             remember('');
-            renderBlackCard(null);
+            showCardPreview(null);
             form.hidden=false;
             content.replaceChildren();
             signout.hidden=true;
@@ -278,7 +273,7 @@
         const credential=usingCode?card.session_token:code;
         if(!tokenPattern.test(credential))throw new Error('Não foi possível abrir o cartão agora.');
         remember(credential);
-        renderBlackCard(card);
+        showCardPreview(card);
         input.value='';
         phone.value='';
         form.hidden=true;
@@ -438,7 +433,7 @@
     };
     signout.onclick=()=>{
       remember('');
-      renderBlackCard(null);
+      showCardPreview(null);
       form.hidden=false;
       pilotNotice.hidden=false;
       signout.hidden=true;
@@ -470,17 +465,16 @@
     <button type="button" class="caseiraoCardClose" data-card-close aria-label="Fechar">×</button>
   </header>
   <div class="caseiraoCardBody">
-    <figure class="caseiraoBlackFigure">
-      <div class="caseiraoBlackCard">
-        <div class="caseiraoBlackIdentity"><strong>Caseirão</strong><span>Burger</span></div>
-        <i class="caseiraoBlackChip" aria-hidden="true"></i>
-        <svg class="classicContactless" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9a5 5 0 0 1 0 6m4-9a10 10 0 0 1 0 12m4-15a15 15 0 0 1 0 18"/></svg>
-        <div class="caseiraoBlackDetails">
-          <span class="caseiraoBlackHolder" aria-label="Nome oculto">•••• ••••</span>
-          <span class="caseiraoBlackLimit"><small>Limite</small><strong data-black-limit>R$ 300,00</strong></span>
+    <figure class="classicCardPreview">
+      <div class="classicCardFace" role="img" aria-label="Cartão Caseirão preto com chip dourado e nome oculto">
+        <div class="classicCardWordmark" aria-hidden="true"><strong>Caseirão</strong><span>Burger</span></div>
+        <div class="classicCardHardware" aria-hidden="true">
+          <span class="classicCardChip"></span>
+          <svg class="classicCardWave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9a5 5 0 0 1 0 6m4-9a10 10 0 0 1 0 12m4-15a15 15 0 0 1 0 18"/></svg>
         </div>
+        <span class="classicCardMasked" aria-hidden="true">•••• ••••</span>
       </div>
-      <figcaption data-black-sample>Modelo ilustrativo</figcaption>
+      <figcaption data-card-preview-caption>Modelo ilustrativo</figcaption>
     </figure>
     <form aria-labelledby="caseiraoCardAccessTitle">
       <h3 id="caseiraoCardAccessTitle">Acesse seu cartão</h3>
