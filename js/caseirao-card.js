@@ -43,13 +43,13 @@
     history.replaceState(history.state,'',location.pathname+location.search);
   }
 
-  const pixNotice='Após a confirmação do pagamento, seu limite será liberado automaticamente para novas compras.';
+  const pixNotice='O limite usado na fatura é liberado após a quitação.';
 
   function addPixButton(row,bill,refresh,dialog){
     const start=document.createElement('button');
     start.type='button';
     start.className='caseiraoCardAccess caseiraoCardPixAction';
-    start.textContent='Pagar com Pix';
+    start.textContent=bill.paidCents?'Pagar valor restante':'Pagar com Pix';
     start.setAttribute('aria-expanded','false');
     const panel=document.createElement('div');
     panel.className='caseiraoCardPixPanel';
@@ -64,7 +64,7 @@
       }
 
       const form=document.createElement('form');
-      form.innerHTML='<label>E-mail para gerar o Pix<input required name="email" type="email" autocomplete="email" maxlength="254"></label><button class="caseiraoCardAccess" type="submit">Gerar Pix</button>';
+      form.innerHTML='<label data-pix-mode hidden>Quanto você quer pagar?<select name="mode"><option value="full">Pagar saldo total</option><option value="partial">Pagar parte da fatura</option></select></label><label data-pix-amount hidden>Valor em reais<input name="amount" inputmode="decimal" placeholder="0,00" maxlength="12"></label><label>E-mail para gerar o Pix<input required name="email" type="email" autocomplete="email" maxlength="254"></label><button class="caseiraoCardAccess" type="submit">Gerar Pix</button>';
       const status=document.createElement('p');
       status.setAttribute('role','status');
       const codePanel=document.createElement('div');
@@ -79,6 +79,29 @@
 
       const submit=form.querySelector('button');
       const email=form.elements.namedItem('email');
+      const mode=form.elements.namedItem('mode');
+      const amount=form.elements.namedItem('amount');
+      let balance=0;
+      const paymentNotice=document.createElement('p');
+      paymentNotice.className='caseiraoCardPixNotice';
+      paymentNotice.hidden=true;
+      form.insertBefore(paymentNotice,submit);
+      const updatePaymentNotice=()=>{
+        paymentNotice.hidden=!amount.required;
+        const match=amount.value.trim().match(/^(\d+)(?:[,.](\d{1,2}))?$/);
+        const cents=match?Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')):0;
+        paymentNotice.textContent=cents>0&&cents<balance
+          ?'Você vai pagar '+money(cents)+'. Restarão '+money(balance-cents)+', com vencimento em '+due(bill.due)+'. '+pixNotice
+          :'O saldo restante continua com vencimento em '+due(bill.due)+'. '+pixNotice;
+      };
+      amount.oninput=updatePaymentNotice;
+      const updateAmountField=()=>{
+        const visible=!mode.parentElement.hidden&&mode.value==='partial';
+        amount.parentElement.hidden=!visible;
+        amount.required=visible;
+        updatePaymentNotice();
+      };
+      mode.onchange=updateAmountField;
       const session=token;
       let timer;
       let checking=false;
@@ -137,8 +160,9 @@
         codePanel.replaceChildren();
         form.hidden=true;
         if(pix.state==='paid'){
-          status.textContent='Pix confirmado. Atualizando seu limite…';
-          refresh();
+          status.textContent='Pix confirmado. Atualizando sua fatura…';
+          refresh(pix.amount);
+          document.dispatchEvent(new Event('caseirao:card-payment-confirmed'));
           return;
         }
         if(pix.state==='review'){
@@ -148,7 +172,9 @@
         if(pix.state==='closed'&&pix.ready===undefined){
           quote.textContent='';
           status.textContent='Este Pix encerrou. Gere um novo código para pagar a fatura.';
-          form.hidden=false;
+          pixRequest('customer_pix_quote').then(updated=>{
+            if(panel.isConnected&&token===session)showPix(updated);
+          }).catch(error=>{status.textContent=error.message;});
           return;
         }
         if(!pix.ready||pix.amount<=0){
@@ -156,7 +182,10 @@
           return;
         }
         status.textContent='';
-        quote.textContent='Valor para pagar hoje: '+money(pix.amount);
+        balance=pix.amount;
+        mode.parentElement.hidden=pix.partial_available!==true||balance<2;
+        updateAmountField();
+        quote.textContent=(pix.state==='pending'?'Pix em andamento: ':'Saldo da fatura: ')+money(balance);
         form.hidden=false;
         if(!panel.hidden)email.focus();
       }
@@ -178,10 +207,20 @@
       form.onsubmit=async event=>{
         event.preventDefault();
         if(submit.disabled)return;
+        let partial;
+        if(amount.required){
+          const match=amount.value.trim().match(/^(\d+)(?:[,.](\d{1,2}))?$/);
+          partial=match?Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')):0;
+          if(!Number.isSafeInteger(partial)||partial<1||partial>=balance){
+            status.textContent='Para pagar parte da fatura, informe um valor entre R$ 0,01 e '+money(balance-1)+'.';
+            amount.focus();
+            return;
+          }
+        }
         submit.disabled=true;
         status.textContent='Consultando o Mercado Pago…';
         try{
-          const pix=await pixRequest('customer_pix',{email:email.value.trim()});
+          const pix=await pixRequest('customer_pix',{email:email.value.trim(),amount:partial});
           if(panel.isConnected&&token===session)showPix(pix);
         }catch(error){status.textContent=error.message;}
         finally{submit.disabled=false;}
@@ -217,7 +256,7 @@
     }
 
     let pending=false;
-    async function load(code,phoneNumber='',pixPaid=false){
+    async function load(code,phoneNumber='',pixPaid=null){
       if(pending)return;
       const usingCode=Boolean(phoneNumber);
       const payload=usingCode?{action:'customer_access_code',payload:{phone:phoneNumber,code}}:
@@ -252,7 +291,7 @@
         heading.textContent='Minhas faturas';
         heading.className='caseiraoInvoiceHeading';
         const currentDebt=card.charges.reduce((total,charge)=>charge.cancelled_at||charge.payment_id
-          ?total:total+charge.principal+charge.interest,0);
+          ?total:total+charge.principal+charge.interest-(charge.paid_cents||0),0);
         const info=document.createElement('dl');
         info.className='caseiraoCardBalance';
         for(const [label,amount] of [['Total em aberto no vencimento',currentDebt],['Limite disponível',card.available]]){
@@ -281,9 +320,10 @@
         for(const charge of card.charges){
           const key=charge.payment_id||charge.due_date;
           if(charge.cancelled_at)continue;
-          const entry=invoices.get(key)||{amount:0,principal:0,due:charge.due_date,orders:[]};
+          const entry=invoices.get(key)||{amount:0,principal:0,paidCents:0,due:charge.due_date,orders:[]};
           entry.amount+=charge.principal+charge.interest;
           entry.principal+=charge.principal;
+          entry.paidCents+=charge.paid_cents||0;
           entry.orders.push('#'+charge.order_number);
           invoices.set(key,entry);
         }
@@ -292,20 +332,24 @@
         const historyLabel=document.createElement('summary');
         historyLabel.textContent='Histórico de pagamentos';
         history.append(historyLabel);
+        let recentPartial;
         for(const [key,bill] of invoices){
           const paid=settled.get(key);
           const row=document.createElement('details');
           row.className='caseiraoInvoice';
           const summary=document.createElement('summary');
           const title=document.createElement('strong');
-          title.textContent=paid?'Fatura paga':'Fatura em aberto';
+          title.textContent=paid?'Fatura paga':bill.paidCents?'Fatura parcialmente paga':'Fatura em aberto';
           const badge=document.createElement('span');
           badge.className='caseiraoInvoiceStatus';
           badge.dataset.status=paid?'paid':bill.due<card.today?'late':'pending';
-          badge.textContent=paid?'Paga':bill.due<card.today?'Vencida':'Pendente';
+          badge.textContent=paid?'Paga':bill.paidCents
+            ?(bill.due<card.today?'Parcialmente paga · Vencida':'Parcialmente paga')
+            :bill.due<card.today?'Vencida':'Pendente';
           const amount=document.createElement('span');
-          const total=paid?paid.amount:bill.amount;
-          amount.textContent=money(total);
+          const total=bill.amount;
+          const remaining=total-bill.paidCents;
+          amount.textContent=money(paid?total:remaining);
           const date=document.createElement('span');
           date.textContent='Vencimento: '+due(bill.due);
           const action=document.createElement('span');
@@ -320,7 +364,10 @@
           const amounts=document.createElement('dl');
           for(const [name,value] of [
             ['Pedidos',money(bill.principal)],
-            ['Taxa do cartão',money(Math.max(0,total-bill.principal))]
+            ['Taxa do cartão',money(Math.max(0,total-bill.principal))],
+            ...(!paid&&bill.paidCents?[
+              ['Valor já pago',money(bill.paidCents)],['Saldo restante',money(remaining)]
+            ]:[])
           ]){
             const term=document.createElement('dt');
             const valueCell=document.createElement('dd');
@@ -335,10 +382,18 @@
           if(paid){
             history.append(row);
           }else{
-            addPixButton(row,bill,()=>load(credential,'',true),dialog);
+            if(bill.paidCents){
+              const notice=document.createElement('p');
+              notice.className='caseiraoCardPixNotice';
+              notice.textContent='Pagamento parcial confirmado. Você já pagou '+money(bill.paidCents)
+                +' e faltam '+money(remaining)+'. Vencimento: '+due(bill.due)+'. '+pixNotice;
+              row.append(notice);
+              if(pixPaid?.due===bill.due)recentPartial={remaining,due:bill.due};
+            }
+            addPixButton(row,bill,amount=>load(credential,'',{amount,due:bill.due}),dialog);
             content.append(row);
           }
-          if(bill.due===requestedDue){
+          if(bill.due===requestedDue||bill.due===pixPaid?.due){
             row.open=true;
             if(paid)history.open=true;
             requestAnimationFrame(()=>row.scrollIntoView({block:'nearest'}));
@@ -352,8 +407,9 @@
         if(cancelled.length){
           const item=document.createElement('p');item.textContent='Compras estornadas · '+cancelled.map(charge=>'#'+charge.order_number).join(', ');content.append(item);
         }
-        feedback.textContent=pixPaid?
-          `Pix confirmado. Limite disponível atualizado: ${money(card.available)}.`:
+        feedback.textContent=recentPartial
+          ?`Pagamento parcial confirmado. Você pagou ${money(pixPaid.amount)}. Faltam ${money(recentPartial.remaining)} até ${due(recentPartial.due)}. ${pixNotice}`
+          :pixPaid?`Pix confirmado. Limite disponível atualizado: ${money(card.available)}.`:
           'Você pode pagar por Pix antes, no dia ou depois do vencimento.';
       }catch(error){
         if(!form.hidden)pilotNotice.hidden=false;
@@ -797,13 +853,48 @@
     terms.className='caseiraoQuoteTerms';
     for(const text of [
       'Credor: O Caseirão Burger · Av. Monsenhor Mateus, 340, Campo Maior–PI · caseiraopedidos.api.br',
-      'Pagamento integral no vencimento. Antecipação reduz proporcionalmente os juros. Em atraso, novas compras ficam bloqueadas.'
+      'Você pode pagar parte da fatura por Pix. O saldo restante mantém o vencimento. Em atraso, novas compras ficam bloqueadas.'
     ]){
       const row=document.createElement('p');
       row.textContent=text;
       terms.append(row);
     }
     panel.replaceChildren(header,highlights,amounts,rates,terms);
+    panel.hidden=false;
+  }
+
+  async function checkoutNotice(panel,isCurrent){
+    const session=token;
+    if(!session)return;
+    const {result,card}=await requestCard({action:'customer',payload:{token:session}});
+    if(!isCurrent()||session!==token||!result.ok)return;
+    const partials=new Map();
+    for(const charge of card.charges){
+      if(charge.cancelled_at||charge.payment_id)continue;
+      const bill=partials.get(charge.due_date)||{paid:0,total:0};
+      bill.paid+=charge.paid_cents||0;
+      bill.total+=charge.principal+charge.interest;
+      partials.set(charge.due_date,bill);
+    }
+    panel.replaceChildren();
+    for(const [date,bill] of [...partials].sort(([a],[b])=>a.localeCompare(b))){
+      const remaining=bill.total-bill.paid;
+      if(!bill.paid||remaining<=0)continue;
+      const line=document.createElement('p');
+      line.textContent='Pagamento parcial confirmado. Você já pagou '+money(bill.paid)
+        +' e faltam '+money(remaining)+'. Vencimento: '+due(date)+'.'
+        +(date<card.today?' Esta fatura está vencida. Quite o saldo para voltar a usar o cartão.':'');
+      panel.append(line);
+    }
+    if(!panel.childElementCount)return;
+    const limit=document.createElement('p');
+    limit.textContent='Limite disponível agora: '+money(card.available)+'. '+pixNotice;
+    const open=document.createElement('button');
+    open.type='button';
+    open.className='caseiraoCardAccess';
+    open.textContent='Ver faturas e pagar';
+    open.onclick=show;
+    panel.append(limit,open);
     panel.hidden=false;
   }
 
@@ -815,7 +906,8 @@
       cardOption.hidden=!token;
       cardOption.disabled=!token;
     },
-    describe
+    describe,
+    checkoutNotice
   };
 })();
 
