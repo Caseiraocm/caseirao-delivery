@@ -1179,6 +1179,112 @@ html body.caseiraoClassico .overlay > .sheet:has(> .productDetail) {
   </form>
   <p role="status"></p>
 </dialog>
+<script>
+(() => {
+  const modal = document.getElementById('modal');
+  const viewport = window.visualViewport;
+  const cardSelector = 'dialog.caseiraoCardDialog[open]';
+  const positionReset = {
+    'box-sizing': 'border-box',
+    'writing-mode': 'horizontal-tb',
+    zoom: '1',
+    scale: 'none',
+    rotate: 'none',
+    translate: 'none',
+    animation: 'none',
+    transition: 'none',
+    margin: '0',
+  };
+
+  function applyStyles(element, styles) {
+    for (const [name, value] of Object.entries(styles)) {
+      if (element.style.getPropertyValue(name) !== value ||
+          element.style.getPropertyPriority(name) !== 'important') {
+        element.style.setProperty(name, value, 'important');
+      }
+    }
+  }
+
+  function updateLayout() {
+    const sheet = modal.querySelector('.overlay > .sheet:has(> .productDetail)');
+    const cards = document.querySelectorAll(cardSelector);
+    if (!sheet && !cards.length) return;
+
+    const width = viewport?.width || document.documentElement.clientWidth;
+    const height = viewport?.height || document.documentElement.clientHeight;
+    const left = viewport?.offsetLeft || 0;
+    const top = viewport?.offsetTop || 0;
+    const panelWidth = Math.min(420, width - 24);
+    const panelHeight = Math.min(520, height * 0.78);
+    const panelStyles = {
+      ...positionReset,
+      width: panelWidth + 'px',
+      'min-width': '0',
+      'max-width': 'none',
+      height: 'fit-content',
+      'min-height': '0',
+      'max-height': panelHeight + 'px',
+      'overflow-x': 'hidden',
+      'overflow-y': 'auto',
+      'overscroll-behavior': 'contain',
+      'border-radius': '14px',
+    };
+
+    if (sheet) {
+      const overlay = sheet.parentElement;
+      applyStyles(overlay, {
+        ...positionReset,
+        position: 'fixed',
+        inset: 'auto',
+        top: top + 'px',
+        left: left + 'px',
+        width: width + 'px',
+        height: height + 'px',
+        'max-width': 'none',
+        'max-height': 'none',
+        transform: 'none',
+        padding: '0',
+        border: '0',
+        display: 'grid',
+        'place-items': 'center',
+      });
+      applyStyles(sheet, {
+        ...panelStyles,
+        position: 'relative',
+        inset: 'auto',
+        transform: 'none',
+      });
+      if (overlay.showPopover && !overlay.hasAttribute('popover')) {
+        overlay.setAttribute('popover', 'manual');
+        overlay.showPopover();
+      }
+    }
+
+    for (const card of cards) {
+      applyStyles(card, {
+        ...panelStyles,
+        position: 'fixed',
+        inset: 'auto',
+        left: left + (width - panelWidth) / 2 + 'px',
+        top: top + height / 2 + 'px',
+        transform: 'translateY(-50%)',
+      });
+    }
+  }
+
+  new MutationObserver(updateLayout).observe(modal, { childList: true, subtree: true });
+  new MutationObserver(records => {
+    if (records.some(record => record.target.matches?.('dialog.caseiraoCardDialog') ||
+      Array.from(record.addedNodes).some(node => node.matches?.(cardSelector)))) {
+      updateLayout();
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open'] });
+  window.addEventListener('resize', updateLayout);
+  viewport?.addEventListener('resize', updateLayout);
+  viewport?.addEventListener('scroll', updateLayout);
+  updateLayout();
+})();
+</script>
 </body></html>
 
 
