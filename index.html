@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3A1D0D"><meta name="description" content="O Caseirão Burger - pedidos online">
 <title>O Caseirão Burger | Peça online</title><link rel="manifest" href="./manifest.webmanifest?v=20261209-paleta-caseirao">
-<script defer src="./js/caseirao-card.js?v=20261207-faturas-azul"></script>
+<script defer src="./js/caseirao-card.js?v=20261213-aviso-pix-parcial"></script>
 <link rel="stylesheet" href="./css/caseirao-card.css?v=20261209-paleta-caseirao">
 <script defer src="./js/combo-refrigerantes.js?v=20261120-combo-refrigerantes-v2"></script>
 <script defer src="./js/balcao-carrossel.js?v=balcao-v1"></script>
@@ -16,8 +16,7 @@
 <link rel="stylesheet" href="./css/roleta.css?v=20261209-paleta-caseirao">
 <script defer src="./js/roleta.js?v=2"></script>
 <script defer src="./js/change-credit.js?v=20261130-troco"></script>
-<script defer src="./js/customer-account-email.js"></script>
-<script defer src="./js/app.js?v=20261212-minha-conta-email-r2"></script>
+<script defer src="./js/app.js?v=20261213-aviso-pix-parcial"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261209-paleta-caseirao"><link rel="stylesheet" href="./css/combo-refrigerantes.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-carrossel.css?v=20261209-paleta-caseirao">
 <link rel="stylesheet" href="./css/balcao-cardapio.css?v=20261209-paleta-caseirao">
@@ -34,7 +33,6 @@
 <link rel="stylesheet" href="./css/desafio-bairros.css?v=2">
 <script defer data-mode="cardapio" src="./js/desafio-bairros.js?v=2"></script>
 <link rel="stylesheet" href="./css/marca-dagua.css?v=1">
-<link rel="stylesheet" href="./css/customer-account.css?v=3">
 </head><body class="cardapioBalcao caseiraoPetroleo">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.6-4.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 11.5h7m-7 3h4"/></svg>
@@ -44,7 +42,6 @@
 <div class="storeTicker" role="region" aria-label="Localização e contato"><div class="locationBar"><button type="button" id="storeLocationBtn" class="locationTrigger" aria-haspopup="dialog"><span aria-hidden="true">⌖</span><span><strong>Av. Monsenhor Matheus, 340 · Flores</strong><small>Campo Maior · Veja como chegar e fale com a gente</small></span><span class="locationArrow" aria-hidden="true">›</span></button><a class="contactLink" href="https://wa.me/5586995653888" target="_blank" rel="noopener">Falar no WhatsApp ↗</a></div></div>
 <section id="automaticStoreNotice" class="automaticStoreNotice hidden" role="status" aria-live="polite"></section>
 <main>
-<div class="accountEntry"><button type="button" id="openCustomerAccount" aria-haspopup="dialog" aria-controls="customerAccount">Minha conta</button></div>
 <div class="balcaoCatalog menuHomeFilters">
 <div class="searchShell"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></span><input id="search" class="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></div>
 <nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
@@ -220,27 +217,6 @@
     </button>
   </form>
   <p role="status"></p>
-</dialog>
-<dialog id="customerAccount" aria-labelledby="customerAccountTitle">
-  <form>
-    <div class="head"><h2 id="customerAccountTitle">Minha conta</h2><button type="button" class="x" data-account-close aria-label="Fechar">×</button></div>
-    <label class="field">E-mail<input name="email" aria-describedby="customerAccountEmailHint" class="input" type="email" autocomplete="email" maxlength="254" required></label>
-    <p id="customerAccountEmailHint">Você vai receber um código de acesso neste e-mail.</p>
-    <label class="field" hidden>Código recebido por e-mail<input name="code" disabled class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
-    <fieldset data-account-profile hidden disabled>
-      <label class="field">Nome<input name="name" class="input" autocomplete="name" required maxlength="100"></label>
-      <label class="field">Celular com DDD para contato do pedido<input name="phone" class="input" type="tel" autocomplete="tel" maxlength="20" required></label>
-      <p>Salve um endereço se quiser preenchê-lo automaticamente nas entregas.</p>
-      <label class="field">Rua ou avenida<input name="street" class="input" autocomplete="address-line1" maxlength="150"></label>
-      <label class="field">Número<input name="number" class="input" maxlength="20"></label>
-      <label class="field">Bairro<select name="hood" class="select"></select></label>
-      <label class="field">Complemento<input name="complement" class="input" autocomplete="address-line2" maxlength="100"></label>
-      <label class="field">Ponto de referência<input name="reference" class="input" maxlength="150"></label>
-    </fieldset>
-    <p role="status"></p>
-    <button type="submit" class="accountPrimary" disabled>Enviar código por e-mail</button>
-    <button type="button" class="ghost" data-account-signout hidden>Trocar e-mail</button>
-  </form>
 </dialog>
 </body></html>
 
