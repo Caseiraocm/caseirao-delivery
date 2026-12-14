@@ -645,6 +645,127 @@ body.caseiraoClassico main #catalogo #products > article.card :is(.name, .desc) 
   }
 }
 
+/* Explicit placements override the original storefront grid areas. */
+body.caseiraoClassico main #catalogo.balcaoCatalog {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+body.caseiraoClassico main #catalogo #menuHeading {
+  order: 0 !important;
+  margin: 4px 0 0 !important;
+}
+
+body.caseiraoClassico main #catalogo #menuHeading h2 {
+  margin: 0 !important;
+  color: #181818 !important;
+  font-size: 22px !important;
+}
+
+body.caseiraoClassico main #catalogo #products {
+  order: 1 !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)) !important;
+  grid-auto-rows: auto !important;
+  align-items: start !important;
+  gap: 8px !important;
+}
+
+body.caseiraoClassico main #catalogo #bestSection { order: 2 !important; }
+body.caseiraoClassico main #catalogo .menuSocialArea { order: 3 !important; }
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] {
+  display: grid !important;
+  grid-template-columns: clamp(68px, 21vw, 96px) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  grid-template-areas: "photo detail" "photo actions" !important;
+  align-items: center !important;
+  align-content: center !important;
+  gap: 4px 10px !important;
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 8px !important;
+  margin: 0 !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] > .pic {
+  grid-area: photo !important;
+  align-self: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 7px !important;
+  overflow: hidden !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] > .pic img {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] > .body {
+  grid-area: detail !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] .name {
+  margin: 0 0 2px !important;
+  font-size: 16px !important;
+  line-height: 1.12 !important;
+  font-weight: 800 !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] .desc {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  color: #343434 !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] > .cardBottom {
+  grid-area: actions !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 6px !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] .price {
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+  color: #ae0911 !important;
+}
+
+body.caseiraoClassico main #catalogo #products > article.card[data-product-category] .primary {
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+
 </style>
 </head><body class="cardapioBalcao caseiraoPetroleo caseiraoClassico">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
