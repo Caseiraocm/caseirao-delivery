@@ -884,6 +884,66 @@ body.caseiraoClassico .sheet .productDetail .productDescription {
   line-height: 1.45 !important;
 }
 
+
+/* Both overlays stay within a compact viewport, including on short phones. */
+body.caseiraoClassico .caseiraoCardDialog,
+body.caseiraoClassico .overlay > .sheet:has(> .productDetail) {
+  width: min(420px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: min(520px, 70vh) !important;
+  max-height: min(520px, 70dvh) !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  border-radius: 14px !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .caseiraoCardHeader {
+  min-height: 0 !important;
+  padding: 8px 12px !important;
+  gap: 8px !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .caseiraoCardHeader h2 {
+  font-size: clamp(16px, 4.5vw, 20px) !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .caseiraoCardBrand {
+  font-size: 11px !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .caseiraoCardBody {
+  min-height: 0 !important;
+  padding: 10px 12px 14px !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .classicCardPreview {
+  width: min(100%, 255px) !important;
+  margin: 0 auto 12px !important;
+}
+
+body.caseiraoClassico .caseiraoCardDialog .classicCardFace {
+  padding: 14px !important;
+}
+
+body.caseiraoClassico .overlay:has(> .sheet > .productDetail) {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+body.caseiraoClassico .overlay > .sheet > .productDetail > .productHero {
+  height: clamp(104px, 20dvh, 148px) !important;
+}
+
 </style>
 </head><body class="cardapioBalcao caseiraoPetroleo caseiraoClassico">
 <header class="top"><div class="brandLockup"><img class="caseiraoPetroleoLogo" src="./assets/caseirao-logo-petroleo.webp" width="221" height="145" alt="" decoding="async" fetchpriority="high"><div><h1 id="storeName">O Caseirão Burger</h1><span id="storeStatus">Carregando cardápio…</span></div></div><div class="balcaoHeaderActions"><button id="trackBtn" class="ghost" aria-label="Acompanhar meu pedido" title="Acompanhar pedido"><span class="menuActionIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span> Acompanhar</button><button type="button" id="menuSupport" aria-label="Falar com o Caseirão" aria-haspopup="dialog" aria-controls="customerSupportDialog">
