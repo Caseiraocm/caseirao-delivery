@@ -242,9 +242,16 @@
     const phone=form.elements.namedItem('phone');
     const submit=form.querySelector('button');
     const signout=dialog.querySelector('[data-card-signout]');
-    const sampleCaption=dialog.querySelector('[data-card-preview-caption]');
+    const cardHolder=dialog.querySelector('[data-black-holder]');
+    const cardLimit=dialog.querySelector('[data-black-limit]');
+    const sampleCaption=dialog.querySelector('[data-black-sample]');
+    const sample={name:cardHolder.textContent,limit:cardLimit.textContent};
 
-    function showCardPreview(account){
+    function renderBlackCard(account){
+      cardHolder.textContent=account?account.name:sample.name;
+      cardLimit.textContent=account
+        ? (Number.isSafeInteger(account.credit_limit)?money(account.credit_limit):'—')
+        : sample.limit;
       sampleCaption.hidden=Boolean(account);
     }
 
@@ -262,7 +269,7 @@
         if(!result.ok){
           if(result.status===401&&!usingCode&&token===code){
             remember('');
-            showCardPreview(null);
+            renderBlackCard(null);
             form.hidden=false;
             content.replaceChildren();
             signout.hidden=true;
@@ -273,7 +280,7 @@
         const credential=usingCode?card.session_token:code;
         if(!tokenPattern.test(credential))throw new Error('Não foi possível abrir o cartão agora.');
         remember(credential);
-        showCardPreview(card);
+        renderBlackCard(card);
         input.value='';
         phone.value='';
         form.hidden=true;
@@ -287,7 +294,7 @@
           ?total:total+charge.principal+charge.interest-(charge.paid_cents||0),0);
         const info=document.createElement('dl');
         info.className='caseiraoCardBalance';
-        for(const [label,amount] of [['Limite disponível',card.available],['Limite total',card.credit_limit],['Total em aberto',currentDebt]]){
+        for(const [label,amount] of [['Total em aberto no vencimento',currentDebt],['Limite disponível',card.available]]){
           const section=document.createElement('div');
           const term=document.createElement('dt');
           const value=document.createElement('dd');
@@ -433,7 +440,7 @@
     };
     signout.onclick=()=>{
       remember('');
-      showCardPreview(null);
+      renderBlackCard(null);
       form.hidden=false;
       pilotNotice.hidden=false;
       signout.hidden=true;
@@ -465,16 +472,16 @@
     <button type="button" class="caseiraoCardClose" data-card-close aria-label="Fechar">×</button>
   </header>
   <div class="caseiraoCardBody">
-    <figure class="classicCardPreview">
-      <div class="classicCardFace" role="img" aria-label="Cartão Caseirão preto com chip dourado e nome oculto">
-        <div class="classicCardWordmark" aria-hidden="true"><strong>Caseirão</strong><span>Burger</span></div>
-        <div class="classicCardHardware" aria-hidden="true">
-          <span class="classicCardChip"></span>
-          <svg class="classicCardWave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9a5 5 0 0 1 0 6m4-9a10 10 0 0 1 0 12m4-15a15 15 0 0 1 0 18"/></svg>
+    <figure class="caseiraoBlackFigure">
+      <div class="caseiraoBlackCard">
+        <div class="caseiraoBlackIdentity"><strong>Caseirão</strong><span>Black</span></div>
+        <i class="caseiraoBlackChip" aria-hidden="true"></i>
+        <div class="caseiraoBlackDetails">
+          <span class="caseiraoBlackHolder" data-black-holder>Romário Caseirão</span>
+          <span class="caseiraoBlackLimit"><small>Limite</small><strong data-black-limit>R$ 300,00</strong></span>
         </div>
-        <span class="classicCardMasked" aria-hidden="true">•••• ••••</span>
       </div>
-      <figcaption data-card-preview-caption>Modelo ilustrativo</figcaption>
+      <figcaption data-black-sample>Modelo ilustrativo</figcaption>
     </figure>
     <form aria-labelledby="caseiraoCardAccessTitle">
       <h3 id="caseiraoCardAccessTitle">Acesse seu cartão</h3>
