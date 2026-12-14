@@ -474,7 +474,7 @@
   <div class="caseiraoCardBody">
     <figure class="caseiraoBlackFigure">
       <div class="caseiraoBlackCard">
-        <div class="caseiraoBlackIdentity"><strong>Caseirão</strong><span>Black</span></div>
+        <div class="caseiraoBlackIdentity"><span>Cartão</span><strong>Caseirão</strong></div>
         <i class="caseiraoBlackChip" aria-hidden="true"></i>
         <div class="caseiraoBlackDetails">
           <span class="caseiraoBlackHolder" data-black-holder>Romário Caseirão</span>
