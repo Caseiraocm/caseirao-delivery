@@ -1,38 +1,9 @@
-CARTÃO CASEIRÃO — PAGAMENTO PARCIAL POR PIX
+Caseirão Burger — cartão online
 
-O pacote usa a versão Faturas Azul da tela do cartão e os arquivos
-index.html e sw.js da atualização Delivery Sem Minha Conta.
+O servidor Supabase já foi atualizado. Estes dois arquivos atualizam o cardápio no repositório Caseiraocm/caseirao-delivery.
 
-INSTALAÇÃO
+Publique index.html na raiz e js/app.js na pasta js, mantendo os demais arquivos. O endereço alternativo publicado é https://caseirao-delivery.vercel.app/.
 
-1. No ambiente de teste, aplique a migração em supabase/migrations.
-2. Publique a função caseirao-card com seu arquivo compartilhado
-   _shared/card-pix.ts. Mantenha a configuração JWT atual da função.
-   O webhook Mercado Pago existente usa a mesma rotina de conciliação.
-3. No Delivery, publique js/caseirao-card.js e js/app.js e atualize a versão das
-   referências a esses arquivos no index.html e o identificador CACHE no
-   sw.js. O pacote inclui os dois arquivos da versão Delivery Sem Minha
-   Conta com essa atualização. Se já houver uma versão mais nova, altere
-   integre a alteração de setupCardCheckout de js/app.js e atualize
-   esses identificadores nos arquivos que estiverem no ar.
+O checkout abre no Mercado Pago. A aprovação é consultada pelo servidor. Crédito e débito dependem da disponibilidade na conta Mercado Pago. Para entrega, são exigidos nome completo e CPF válido.
 
-CONFERÊNCIA ANTES DE LIBERAR
-
-Com uma fatura de teste de R$ 80,00, gere um Pix de R$ 30,00. Antes da
-confirmação, o saldo deve permanecer em R$ 80,00. Após a confirmação,
-confira o aviso de pagamento parcial, o saldo de R$ 50,00, o vencimento
-original, o recebimento de R$ 30,00 no caixa e o limite ainda reservado.
-Antes de gerar o Pix parcial, confira a prévia do saldo e do vencimento.
-Com a fatura parcialmente paga, selecione Cartão Caseirão no checkout e
-confira se o aviso mostra o saldo, o limite disponível e o botão de faturas
-mesmo quando o pedido excede o limite. Ao trocar a forma de pagamento,
-confira se o aviso some.
-Confirme que reconsultar o mesmo Pix não duplica o recebimento. Quite os
-R$ 50,00 restantes e confira a fatura paga, o segundo recebimento no caixa
-e a liberação do limite referente à fatura. Teste também quitar uma fatura
-integral pelo Pix e pelo recebimento da Central.
-
-VALIDAÇÃO REALIZADA
-
-Sintaxe JavaScript e TypeScript verificada. Migração, fluxo completo de
-Pix e publicação ainda precisam ser validados em ambiente de teste.
+Nenhuma cobrança real ou nota fiscal foi emitida durante a verificação.
