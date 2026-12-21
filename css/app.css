@@ -1488,3 +1488,12 @@ main{max-width:1100px!important;padding:24px 22px 0!important;margin:0 auto!impo
 .sheet.checkoutSheet>.checkoutFooter #send{min-width:0!important;width:100%!important;white-space:normal!important}
 
 .scheduleChoice{background:#fff3e0;border:1px solid #e7d9c6;border-radius:16px;padding:18px;margin:16px 0}.scheduleChoice small{display:block;line-height:1.6;color:#944007}.scheduleChoice [hidden]{display:none!important}
+
+/* Pagamento presencial no checkout de entrega. */
+.machinePaymentPanel[hidden],.machinePaymentNotice[hidden]{display:none!important}
+.machinePaymentPanel{margin-top:10px;padding:12px;border:1px solid #e7d9c6;border-radius:14px;background:#fff9f1;color:#4a2f1f}
+.machinePaymentPanel p,.machinePaymentNotice{font-size:13px;line-height:1.4;margin:0 0 9px}
+.machinePaymentModes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.machinePaymentModes button{min-height:44px;border:1px solid #e7d9c6;border-radius:10px;background:#fff;color:#662e0a;font-weight:700}
+.machinePaymentModes button.on{border:2px solid #dd5d02;background:#fef1de;color:#8c3d08}
+.machinePaymentNotice{margin:10px 0 0;color:#85400e}
